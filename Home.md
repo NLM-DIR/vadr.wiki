@@ -1,5 +1,7 @@
 # **initial checkout**
 
+THIS IS A TEST
+
 dnaorg_scripts depends on epn-options and Bio-Easel, also at github. To clone a dnaorg_scripts repository for the first time, and get it set up:
 
 ```bash
