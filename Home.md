@@ -200,7 +200,7 @@ ________________________________________________________________
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
 hotfix release is named accordingly: for example, if we screwed up
-ribotyper 0.03, `hotfix-0.04` is the updated 0.04 release.
+dnaorg_scripts 0.03, `hotfix-0.04` is the updated 0.04 release.
 
 A hotfix branch comes off `master`, but otherwise is much like a
 release branch.
