@@ -1,30 +1,69 @@
 # **initial checkout**
 
-THIS IS A TEST
+dnaorg_scripts depends on several other repositories at github:
 
-dnaorg_scripts depends on epn-options and Bio-Easel, also at github. To clone a dnaorg_scripts repository for the first time, and get it set up:
+* epn-options
+* esl-fetch-cds
+* esl-epn-translate
+* Bio-Easel
 
+Further, Bio-Easel also depends on easel.
+
+To clone a dnaorg_scripts repository for the first time, and get it
+set up *for development* follow the steps below. Alternatively, if
+you're only interested in installing and using dnaorg_scripts, see the
+installataion script at
+https://github.com/nawrockie/dnaorg_install_script.git which
+simplifies the installation of dnaorg_scripts and all of its
+dependencies).
+
+
+First, move into a directory that you want to keep all the code
+in. Below, you will define the $DNAORGDIR environment variable to this
+directory. That directory is referred to as !PATH-TO-DNAORG-DIR! below:
 ```bash
+   $ cd !PATH-TO-DNAORG-DIR!
    $ git clone https://github.com/nawrockie/dnaorg_scripts.git
    $ git clone https://github.com/nawrockie/epn-options.git
+   $ git clone https://github.com/nawrockie/esl-fetch-cds.git
+   $ git clone https://github.com/nawrockie/esl-epn-translate.git
    $ git clone https://github.com/nawrockie/Bio-Easel.git
+   $ (cd Bio-Easel; mkdir src; cd src; git clone https://github.com/EddyRivasLab/easel.git easel)
+```
+and to set up your environment, if you use bash shell, add the following to your ~/.bashrc file:
+
+```bash
+export DNAORGDIR="!PATH-TO-DNAORG-DIR!"
+export PERL5LIB="$DNAORGDIR/dnaorg_scripts:$DNAORGDIR/epn-options:$DNAORGDIR/Bio-Easel/blib/lib:$DNAORGDIR/Bio-Easel/blib/arch:$PERL5LIB"
+export PATH="$DNAORGDIR/dnaorg_scripts:$PATH"
+```
+or if you use C shell, add the following to your ~/.cshrc file:
+
+```bash
+setenv DNAORGDIR "!PATH-TO-DNAORG-DIR!"
+setenv PERL5LIB "$DNAORGDIR/dnaorg_scripts:$DNAORGDIR/epn-options:$DNAORGDIR/Bio-Easel/blib/lib:$DNAORGDIR/Bio-Easel/blib/arch:$PERL5LIB"
+setenv PATH "$DNAORGDIR/dnaorg_scripts:$PATH"
+```
+With the actual path replacing !PATH-TO-DNAORG-DIR! above.
+
+Then, source one of those files with
+```bash
+source ~/.bashrc
+```
+Or:
+```bash
+source ~/.cshrc
 ```
 
-and to set up your environment:
-
-TODO: figure out the appropriate scope for this section and write it. How does dnaorg_install_script fit in here?
-```
-
-You're set up on the stable master branches for all three packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches.
+You're set up on the stable master branches for all five packages. To
+do any development, you need to work on the `develop` branch(es),
+generally by creating and merging feature branches.
 
 To switch to develop branches:
 ```bash
-   $ cd dnaorg_scripts
-   $ git checkout develop
-   $ cd ../epn-options
-   $ git checkout develop
-   $ cd ../Bio-Easel
-   $ git checkout develop
+   $ cd dnaorg_scripts; git checkout develop
+   $ cd ../epn-options; git checkout develop
+   $ cd ../Bio-Easel; git checkout develop
 ```   
 
 For information about our git workflow, read on.
@@ -99,13 +138,30 @@ stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
-For example, here's the git flow for a dnaorg_scripts release, depending on
-epn-options and Bio-Easel. Suppose dnaorg_scripts is currently at 0.16, epn-options is currently at
-0.02 and Bio-Easel is currently at 0.05. Suppose we decide this release will be dnaorg_scripts 0.2, and it does not
-depend on any new features in epn-options or Bio-Easel, so we can use the last stable epn-options and Bio-Easel releases as they are (this will be the head of the master epn-options and Bio-Easel git repos, which is what you should be using unless you made changes in epn-options or Bio-Easel). To proceed we first go over to epn-options and Bio-Easel and just make a tag: 
+For example, here's the git flow for a dnaorg_scripts release,
+depending on esl-fetch-cds, esl-epn-translate, epn-options and
+Bio-Easel. Suppose dnaorg_scripts is currently at 0.16, esl-fetch-cds,
+esl-epn-translate and epn-options are all currently at 0.02 and
+Bio-Easel is currently at 0.05. Suppose we decide this release will be
+dnaorg_scripts 0.2, and it does not depend on any new features in
+esl-fetch-cds, esl-epn-translate, epn-options or Bio-Easel, so we can
+use the last stable esl-fetch-cds, esl-epn-translate, epn-options and
+Bio-Easel releases as they are (this will be the head of the master
+epn-options and Bio-Easel git repos, which is what you should be using
+unless you made changes in epn-options or Bio-Easel). To proceed we
+first go over to esl-fetch-cds, esl-epn-translate, epn-options and
+Bio-Easel and just make a tag:
 
 ```bash
-   $ cd epn-options
+   $ cd esl-fetch-cds
+   $ git checkout master
+   $ git tag -a -m "Tags esl-fetch-cds 0.02 for dnaorg_scripts-0.2 release" dnaorg_scripts-0.2
+   $ git push origin dnaorg_scripts-0.2
+   $ cd ../esl-epn-translate
+   $ git checkout master
+   $ git tag -a -m "Tags esl-epn-translate 0.02 for dnaorg_scripts-0.2 release" dnaorg_scripts-0.2
+   $ git push origin dnaorg_scripts-0.2
+   $ cd ../epn-options
    $ git checkout master
    $ git tag -a -m "Tags epn-options 0.02 for dnaorg_scripts-0.2 release" dnaorg_scripts-0.2
    $ git push origin dnaorg_scripts-0.2
@@ -114,7 +170,6 @@ depend on any new features in epn-options or Bio-Easel, so we can use the last s
    $ git tag -a -m "Tags Bio-Easel 0.05 for dnaorg_scripts-0.2 release" dnaorg_scripts-0.2
    $ git push origin dnaorg_scripts-0.2
 ```
-
 then go over and make a new release from dnaorg_scripts's `develop` branch:
 
 ```bash 
@@ -141,7 +196,12 @@ When you're finished merge the dnaorg_scripts release branch as follows:
    $ git push origin --delete release-0.2
 ```
 
-Alternatively, what if our new release depends on some new features in epn-options and Bio-Easel. In this case, we need to make a new epn-options 0.03 release and a new Bio-Easel 0.06 release:
+Alternatively, what if our new release depends on some new features in
+epn-options and Bio-Easel (but not in esl-fetch-cds or
+esl-epn-translate). In this case, we first create tags in
+esl-fetch-cds and esl-epn-translate just like we did in the example
+above, but then we need to make a new epn-options 0.03 release and a
+new Bio-Easel 0.06 release:
 
 ```bash
    $ cd epn-options
@@ -159,7 +219,9 @@ Alternatively, what if our new release depends on some new features in epn-optio
    $ git commit -a -m "Version number bumped to 0.06"
      # do and commit any other work needed to test/stabilize Bio-Easel release
 ```
-then go over and make the dnaorg_scripts release as explained above in the example that bundled stable epn-options 0.02 and Bio-Easel 0.05.
+then go over and make the dnaorg_scripts release as explained above in
+   the example that bundled stable esl-fetch-cds 0.02,
+   esl-epn-translate 0.02, epn-options 0.02 and Bio-Easel 0.05.
 
 When the release is ready we need to merge the epn-options and Bio-Easel release branches:
  
@@ -230,16 +292,24 @@ finishing procedure is just like a release:
     $ git branch -d hotfix-0.04
 ```
 
-And make a tag in epn-options and Bio-Easel
+And make a tag in all the dependencies: 
 
 ```bash
-   $ cd epn-options
+   $ cd esl-fetch-cds
    $ git checkout master
-   $ git tag -a -m "Tags epn-options-0.02 for dnaorg_scripts-0.04 release" dnaorg_scripts-0.04
+   $ git tag -a -m "Tags esl-fetch-cds 0.02 for dnaorg_scripts-0.04 release" dnaorg_scripts-0.04
+   $ git push origin dnaorg_scripts-0.04
+   $ cd ../esl-epn-translate
+   $ git checkout master
+   $ git tag -a -m "Tags esl-epn-translate 0.02 for dnaorg_scripts-0.04 release" dnaorg_scripts-0.04
+   $ git push origin dnaorg_scripts-0.04
+   $ cd ../epn-options
+   $ git checkout master
+   $ git tag -a -m "Tags epn-options 0.02 for dnaorg_scripts-0.04 release" dnaorg_scripts-0.04
    $ git push origin dnaorg_scripts-0.04
    $ cd ../Bio-Easel
    $ git checkout master
-   $ git tag -a -m "Tags Bio-Easel-0.05 for dnaorg_scripts-0.04 release" dnaorg_scripts-0.04
+   $ git tag -a -m "Tags Bio-Easel 0.05 for dnaorg_scripts-0.04 release" dnaorg_scripts-0.04
    $ git push origin dnaorg_scripts-0.04
 ```
 
