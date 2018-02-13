@@ -179,7 +179,7 @@ then go over and make a new release from dnaorg_scripts's `develop` branch:
      # change version numbers to 0.2 in all .pl scripts (including those in refseq-assign-lara-dir)
      # you should also check 00NOTES.txt and make any necessary
      # changes, including the version numbers of dependencies in 
-     # INSTALLATION OF DANORG SCRIPTS...
+     # INSTALLATION OF DNAORG SCRIPTS...
    $ git commit -a -m "Version number bumped to 0.2"
      # do and commit any other work needed to test/stabilize dnaorg_scripts release.
 ```
