@@ -177,6 +177,7 @@ then go over and make a new release from dnaorg_scripts's `develop` branch:
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.2 develop
      # change version numbers to 0.2 in all .pl scripts (including those in refseq-assign-lara-dir)
+     # also change version/date in 00NOTES.txt
      # you should also check 00NOTES.txt and make any necessary
      # changes, including the version numbers of dependencies in 
      # INSTALLATION OF DNAORG SCRIPTS...
@@ -275,6 +276,7 @@ release branch.
    $ cd dnaorg_scripts
    $ git checkout -b hotfix-0.04 master                 
      # change version numbers to 0.2 in all 6 .pl scripts (including those in refseq-assign-lara-dir)
+     # also change version/date in 00NOTES.txt
      # you should also check 00NOTES.txt and make any necessary changes (not sure what they would be).
    $ git commit -a -m "Version number bumped to 0.04"
 ```
