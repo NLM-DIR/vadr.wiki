@@ -188,7 +188,7 @@ When you're finished merge the dnaorg_scripts release branch as follows:
 
 ```bash 
    $ git checkout master
-   $ git merge --no-ff -m "Merges release-0.1 branch into master" release-0.2
+   $ git merge --no-ff -m "Merges release-0.2 branch into master" release-0.2
    $ git tag -a -m "Tags 0.2 release" 0.2
    $ git push origin 0.2
       # Now merge release branch back to develop...
