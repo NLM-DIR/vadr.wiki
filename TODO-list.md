@@ -11,3 +11,6 @@ TODO:
 11.05.18:
 * way to eventually deal with multiple segment CDS protein validation, e.g ebola and maize streak: search both the full sequence and the predicted CDS (CM predictions of multiple segments concatenated together) with blastx, save only the top hit by score for each CDS; if the top hit is to the predicted CDS we will have to take care to get the coordinates right...right? or do we only need to determine distance of blastx alignment from end of 5' and 3' end, and then modify the predicted 5' and 3' end appropriately?? Alejandro's proposed method of taking min 5' end of top two hits for ebola 2 segment CDS and max 3' end of top two hits will miss if there is missing sequence in the middle of the two hits.
 
+11.06.18:
+* add codon_start prediction for b5e predictions based on model start position of alignment, duh. Then allow nm3 errors for these guys. A sequence that goes from M..N in the model with or without b5e and/or b3e, should have sequence length L such that L%3 == (N-M+1)%3.
+
