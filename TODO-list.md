@@ -14,3 +14,5 @@ TODO:
 11.06.18:
 * add codon_start prediction for b5e and/or b3e predictions based on model start position of alignment, duh. Then allow nm3 errors for these guys. A sequence that goes from M..N in the model with or without b5e and/or b3e, should have sequence length L such that L%3 == (N-M+1)%3. But, do we really want to have nm3 errors for b5e+b3e (or even b5e or b3e)? If we have a b5e+b3e then the full partial seq is in a single gene, so the annotation endpoints are almost certainly correct, and it doesn't matter if the alignment to the model is not exactly correct. Need to think about this some more.
 
+12.17.18:
+For dup errors, store start/stop/score of second hit, so it can be output in feature table error
