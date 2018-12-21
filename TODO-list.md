@@ -16,3 +16,7 @@ TODO:
 
 12.17.18:
 For dup errors, store start/stop/score of second hit, so it can be output in feature table error
+
+12.20.18:
+Replace cmscan of individual models with cmalign to a single model of the full RefSeq. One complication is that divergent or nonhomologous sequences will likely cause cmalign to fail due to too big a required matrix. This shouldn't happen when dnaorg_classify.pl is called first with LowCoverage causing a classification failure that results in the sequence not being aligned (not sure if LowCoverage currently does that, but I think that it does). But it could happen when dnaorg_annotate.pl is run outside of dnaorg_classify.pl. Real solution is to have a single executable that does both, and allows exit after classification, because there's really no reason to do annotate with classification if it is going to screen for seqs that would cause annotation to fail. However, I don't want to do that prior to the paper because it is too much work -- save that for v2. A workaround is to align seqs in blocks of N (10? 100?) catch that cmalign failure, and rerun all seqs in that block again in blocks of 1, then the second time you see that failure you know what sequence is causing it and you can report that that sequence failed annotation due to 'no hits' or something similar.
+If I do try this, I'll want to compare against hmmalign. I think maybe the ends of the alignment will still be an issue, but maybe not.
