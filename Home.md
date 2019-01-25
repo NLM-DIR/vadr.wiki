@@ -6,7 +6,7 @@ is an executable shell script that will install dnaorg_scripts and its
 dependencies and then output important instructions for updating your
 environment variables so you can run the dnaorg scripts. 
 
-More detailed instructions can be found in dnaorg's 
+More detailed instructions can be found in dnaorg_script's 
 [README.txt](https://github.com/nawrockie/dnaorg_scripts/blob/master/README.txt)
 
 ---
