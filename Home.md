@@ -223,6 +223,7 @@ When you're finished merge the dnaorg_scripts release branch as follows:
    $ git merge --no-ff -m "Merges release-0.2 branch into develop" release-0.2
    $ git push
    $ git branch -d release-0.2
+      # and if you had pushed release-0.2 to origin:
    $ git push origin --delete release-0.2
 ```
 
@@ -284,6 +285,7 @@ When the release is ready we need to merge the epn-options and Bio-Easel release
    $ git merge --no-ff -m "Merges release-0.06 branch into develop" release-0.06
    $ git push
    $ git branch -d release-0.06
+      # and if you had pushed release-0.06 to origin:
    $ git push origin --delete release-0.06
 ```
 
@@ -325,6 +327,8 @@ finishing procedure is just like a release:
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into develop" hotfix-0.04
     $ git push
     $ git branch -d hotfix-0.04
+      # and if you had pushed hotfix-0.04 to origin:
+    $ git push origin --delete hotfix-0.04
 ```
 
 And make a tag in all the dependencies: 
