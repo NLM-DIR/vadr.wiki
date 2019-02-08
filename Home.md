@@ -227,6 +227,8 @@ When you're finished merge the dnaorg_scripts release branch as follows:
    $ git push origin --delete release-0.2
 ```
 
+Finally, test the install.sh script to make sure it works. And don't forget to gunzip the necessary files in dnaorg-build-directories.
+
 Alternatively, what if our new release depends on some new features in
 epn-options and Bio-Easel (but not in esl-fetch-cds,
 esl-epn-translate, or dnaorg-build-directories). In this case, we
@@ -292,6 +294,9 @@ When the release is ready we need to merge the epn-options and Bio-Easel release
 and finally, we do the same pattern on dnaorg_scripts itself (see above 'When you're finished merge the dnaorg_scripts branch as follows')
 
 Dependencies always have a tag for their own release (epn-options 0.02, Bio-Easel 0.05), and may have additional tags for packages that depend on them (dnaorg_scripts 0.2 bundles epn-options 0.02? Then there's a dnaorg_scripts-0.02 tag pointing to that epn-options commit object).
+
+And really finally, test the install.sh script to make sure it works. And don't forget to gunzip the necessary files in dnaorg-build-directories.
+
 ________________________________________________________________
 ## **Fixing bugs: "hotfix" branches**
 
@@ -355,7 +360,7 @@ And make a tag in all the dependencies:
    $ git tag -a -m "Tags Bio-Easel 0.05 for dnaorg_scripts-0.04 release" dnaorg_scripts-0.04
    $ git push origin dnaorg_scripts-0.04
 ```
-
+And finally, test the install.sh script to make sure it works. And don't forget to gunzip the necessary files in dnaorg-build-directories.
 ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
