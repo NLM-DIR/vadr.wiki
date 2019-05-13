@@ -1,0 +1,4 @@
+- put 'gene' qualifier on the CDS records if they are in the feature table output (used to do this)
+- switch v-build.pl input fetching and parsing format from GenBank 'flat file' to '5 column' feature table format. To deal with mature peptides which are not in the nucleotide record feature table, additionally fetch and parse protein records and map coordinates from protein to nucleotide coordinates.
+- when inputting features from protein feature table for protein P for nucleotide feature F (example NC_004102 CDS#1 protein_id is NP_671491.1 (P)) set parent of protein features (e.g. mat_peptide) to F.
+- consider outputting feature table in the same format (mature peptide on protein records)
