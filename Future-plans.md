@@ -11,3 +11,7 @@ Mature peptides:
 ### Remove 'duplicate' feature concept
   * I currently only use this for gene:CDS and I think the original motivation for it is now gone. The original motivation was to make a 'gene' coordinates in the output feature table match the duplicate 'CDS' coordinates (CDS and gene features are duplicates if they have the same exact nucleotide positions), when a 'CDS' had an early stop, because a while back I was modifying the CDS stop position in the feature table output file if an early stop was found.
   * consider adding 'sibling' concept for features that have some type of special relationship like this, to map genes to CDS due to the special relationship described above, or alternatively I could just create the 'gene' qualifier in a gene's sibling CDS and place it in the model info file.
+
+### Restrict models used to specific groups
+  * ? Add `--gonly` (?) option that requires `--group` to only use models in model file in group
+  * With `-i`, only do classification step with models listed in info file, using cmfetch somehow
