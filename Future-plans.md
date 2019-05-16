@@ -1,4 +1,4 @@
-### change how GenBank data is read to create model info from reading GenBank format file to reading 5 table feature table file
+### Switch from parsing Entrez-fetched GenBank flat file to get model info, to parsing Entrez-fetched feature table to get model info
 Mature peptides:
   * these are on the protein feature table they pertain to, so for CDS `C` from nucleotide record `N` I need to find the `protein_id` `P` for `C` and fetch and parse that feature table too to get mature peptide info
   * add parent info to model info output files, instead of inferring it; parent's of mature peptides is relevant `C`
