@@ -1,4 +1,10 @@
-- put 'gene' qualifier on the CDS records if they are in the feature table output (used to do this)
-- switch v-build.pl input fetching and parsing format from GenBank 'flat file' to '5 column' feature table format. To deal with mature peptides which are not in the nucleotide record feature table, additionally fetch and parse protein records and map coordinates from protein to nucleotide coordinates.
-- when inputting features from protein feature table for protein P for nucleotide feature F (example NC_004102 CDS#1 protein_id is NP_671491.1 (P)) set parent of protein features (e.g. mat_peptide) to F.
-- consider outputting feature table in the same format (mature peptide on protein records)
+### `v-build.pl`: change how GenBank data is read to create model info from reading GenBank format file to reading 
+5 table feature table file
+Mature peptides:
+  * these are on the protein feature table they pertain to, so for CDS `C` from nucleotide record `N` I need to find the `protein_id` `P` for `C` and fetch and parse that feature table too to get mature peptide info
+  * add parent info to model info output files, instead of inferring it; parent's of mature peptides is relevant `C`
+  * consider outputting feature table with mature peptides on protein records as main feature table output file, or additional file to nucleotide only records
+
+CDS:gene special relationship
+  * if I switch to parsing feature table as input, need to infer which gene corresponds to which CDS (unless gene qualifier is already on the CDS in the feature table file (though this is rare, ex: KR350192.1), which only happens if mapping gene to CDS by overlap is ambiguous (need to find out the rules how gene is mapped to CDS by overlap))
+  * current plan is to store each CDS' gene qualifier in the model info file, and then always output gene qualifier on CDS features in output feature table (although this is still up in the air because Linda needs to confirm she can remove unnecessary gene qualifiers on CDS (that can be mapped unambiguously by overlap) in gbench, if she can't this strategy may not be a good one)
