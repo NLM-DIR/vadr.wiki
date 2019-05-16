@@ -2,7 +2,7 @@
 Mature peptides:
   * these are on the protein feature table they pertain to, so for CDS `C` from nucleotide record `N` I need to find the `protein_id` `P` for `C` and fetch and parse that feature table too to get mature peptide info
   * add parent info to model info output files, instead of inferring it; parent's of mature peptides is relevant `C`
-  * consider outputting feature table with mature peptides on protein records as main feature table output file, or additional file to nucleotide only records
+  * consider outputting feature table with mature peptides on protein records as main feature table output file, or as another file in addition to nucleotide-only feature tables currently created
 
 ### Make changes based on my new understanding of the CDS:gene special relationship
   * if I switch to parsing feature table as input, need to infer which gene corresponds to which CDS (unless gene qualifier is already on the CDS in the feature table file (though this is rare, ex: KR350192.1), which only happens if mapping gene to CDS by overlap is ambiguous (need to find out the rules how gene is mapped to CDS by overlap))
