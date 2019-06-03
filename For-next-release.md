@@ -1,0 +1,2 @@
+- README.txt: update version for path to install.sh and change to raw file instead of github page
+- install.sh: should be a executable file
