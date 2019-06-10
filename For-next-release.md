@@ -1,4 +1,2 @@
-- README.txt: update version for path to install.sh and change to raw file instead of github page
-- install.sh: should be a executable file
 - summary list of annotations in log file should include a row for 'none' - sequences that have c_noa errors (don't match anything)
 - summary list of annotations in log file maybe shouldn't have 'notannot' column (this number is covered by #fail column)
