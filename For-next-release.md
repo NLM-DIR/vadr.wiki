@@ -1,3 +1,4 @@
+- do not save .tfile files unless an option is used to do so
 - summary list of annotations in log file should include a row for 'none' - sequences that have c_noa errors (don't match anything)
 - summary list of annotations in log file maybe shouldn't have 'notannot' column (this number is covered by #fail column)
 - validate that CM names <name> in the .minfo file are valid -- a CM named <name> should exist in the CM file (not sure best way to do this cmfetch ? grep NAME?, cmstat call?)
