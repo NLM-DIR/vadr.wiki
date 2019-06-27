@@ -1,3 +1,5 @@
+- fix bug identified by Susan 06/27/19, if no seqs get classified to any model, VADR hangs at classification stage
+- make sure if no sequences pass classification that it still works (is it possible for >= 1 seq to get to classification stage but 0 seqs to get to alignment stage?)
 - do not save .tfile files unless an option is used to do so
 - update header of qsubinfo file
 - consider making 8Gb cmalign matrix limit and qsub 16Gb limit option-changeable
