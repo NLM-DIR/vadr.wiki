@@ -7,3 +7,4 @@
 - summary list of annotations in log file maybe shouldn't have 'notannot' column (this number is covered by #fail column)
 - validate that CM names <name> in the .minfo file are valid -- a CM named <name> should exist in the CM file (not sure best way to do this cmfetch ? grep NAME?, cmstat call?)
 - deal with fact that you can't build a blast db out of some sequences with certain names, e.g. gi|514395|dbj|D17763.1|HPCEGS/340..9405:+
+- column explanations for .tbl files
