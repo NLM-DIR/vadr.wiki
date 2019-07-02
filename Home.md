@@ -20,8 +20,7 @@ running VADR, see the 'Installation instructions for users' above.
 
 VADR depends on several other repositories at github:
 
-* epn-options
-* epn-ofile
+* sequip
 * Bio-Easel
 
 Further, Bio-Easel also depends on easel.
@@ -35,8 +34,7 @@ directory. That directory is referred to as !PATH-TO-VADR-DIR! below:
 ```bash
    $ cd !PATH-TO-VADR-INSTALL-DIR!
    $ git clone https://github.com/nawrockie/vadr.git
-   $ git clone https://github.com/nawrockie/epn-options.git
-   $ git clone https://github.com/nawrockie/epn-ofile.git
+   $ git clone https://github.com/nawrockie/sequip.git
    $ git clone https://github.com/nawrockie/Bio-Easel.git
    $ (cd Bio-Easel; mkdir src; cd src; git clone https://github.com/EddyRivasLab/easel.git easel)
    # you also need a specific commit of the Infernal repo, and its dependencies (hmmer and easel)
@@ -61,8 +59,9 @@ export VADRMODELDIR="$VADRINSTALLDIR/vadr-models"
 export VADRINFERNALDIR="$VADRINSTALLDIR/infernal-dev/src"
 export VADREASELDIR="$VADRINSTALLDIR/infernal-dev/easel/miniapps"
 export VADRBIOEASELDIR="$VADRINSTALLDIR/Bio-Easel"
+export VADRSEQUIPDIR="$VADRINSTALLDIR/sequip"
 export VADRBLASTDIR="/usr/bin"
-export PERL5LIB="$VADRSCRIPTSDIR":"$VADRINSTALLDIR/epn-options":"$VADRINSTALLDIR/epn-ofile":"$VADRBIOEASELDIR/blib/lib":"$VADRBIOEASELDIR/blib/arch":"$PERL5LIB"
+export PERL5LIB="$VADRSCRIPTSDIR":"$VADRSEQUIPDIR":"$VADRBIOEASELDIR/blib/lib":"$VADRBIOEASELDIR/blib/arch":"$PERL5LIB"
 export PATH="$VADRSCRIPTSDIR":"$PATH"
 ```
 or if you use C shell, add the following to your ~/.cshrc file:
@@ -74,8 +73,9 @@ setenv VADRMODELDIR "$VADRINSTALLDIR/vadr-models"
 setenv VADRINFERNALDIR "$VADRINSTALLDIR/infernal-dev/src"
 setenv VADREASELDIR "$VADRINSTALLDIR/infernal-dev/easel/miniapps"
 setenv VADRBIOEASELDIR "$VADRINSTALLDIR/Bio-Easel"
+setenv VADRSEQUIPDIR "$VADRINSTALLDIR/sequip"
 setenv VADRBLASTDIR "/usr/bin"
-setenv PERL5LIB "$VADRSCRIPTSDIR":"$VADRINSTALLDIR/epn-options":"$VADRINSTALLDIR/epn-ofile":"$VADRBIOEASELDIR/blib/lib":"$VADRBIOEASELDIR/blib/arch":"$PERL5LIB"
+setenv PERL5LIB "$VADRSCRIPTSDIR":"$VADRSEQUIPDIR":"$VADRBIOEASELDIR/blib/lib":"$VADRBIOEASELDIR/blib/arch":"$PERL5LIB"
 setenv PATH "$VADRSCRIPTSDIR":"$PATH"
 ```
 With the actual path replacing !PATH-TO-VADR-INSTALL-DIR! above.
@@ -96,8 +96,7 @@ generally by creating and merging feature branches.
 To switch to develop branches:
 ```bash
    $ cd vadr; git checkout develop
-   $ cd ../epn-options; git checkout develop
-   $ cd ../epn-ofile; git checkout develop
+   $ cd ../sequip; git checkout develop
    $ cd ../Bio-Easel; git checkout develop
 ```   
 
@@ -167,32 +166,28 @@ ________________________________________________________________
 ## **Making a release**
 
 To make a release, you're going to make a *release branch* of the
-code, and of the epn-options repo if you made changes there as well.
+code, and of the sequip repo if you made changes there as well.
 You assign appropriate version numbers to each, test and
 stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
 For example, here's the git flow for a VADR release,
-depending on epn-options, epn-ofile and Bio-Easel. Suppose vadr is currently at
-0.16, and epn-options, epn-ofile and Bio-Easel are currently at 0.05.
+depending on sequip and Bio-Easel. Suppose vadr is currently at
+0.16, and sequip and Bio-Easel are currently at 0.05.
 Suppose we decide this release will be
 vadr 0.2, and it does not depend on any new features in
-epn-options, epn-ofile, or Bio-Easel, so we can use the last stable
-epn-options, epn-ofile and Bio-Easel releases
-as they are (this will be the head of the master epn-options, epn-ofile and
+sequip or Bio-Easel, so we can use the last stable
+sequip and Bio-Easel releases
+as they are (this will be the head of the master sequip and
 Bio-Easel git repos, which is what you should be using unless you made
-changes in epn-options, epn-ofile or Bio-Easel). To proceed we first go over to
-epn-options, epn-ofile and Bio-Easel and just make a tag:
+changes in sequip or Bio-Easel). To proceed we first go over to
+sequip and Bio-Easel and just make a tag:
 
 ```bash
-   $ cd ../epn-options
+   $ cd ../sequip
    $ git checkout master
-   $ git tag -a -m "Tags epn-options 0.02 for vadr-0.2 release" vadr-0.2
-   $ git push origin vadr-0.2
-   $ cd ../epn-ofile
-   $ git checkout master
-   $ git tag -a -m "Tags epn-ofile 0.02 for vadr-0.2 release" vadr-0.2
+   $ git tag -a -m "Tags sequip 0.02 for vadr-0.2 release" vadr-0.2
    $ git push origin vadr-0.2
    $ cd ../Bio-Easel
    $ git checkout master
@@ -232,19 +227,11 @@ When you're finished merge the vadr release branch as follows:
 Finally, run the install.sh script, and make sure the installed files work.
 
 Alternatively, what if our new release depends on some new features in
-epn-options and Bio-Easel (but not in epn-ofile). In this case, we
-first create tags in epn-ofile just like we did in the example above, but
-then we need to make a new epn-options 0.03 release and a new
-Bio-Easel 0.06 release:
+Bio-Easel (but not sequip). In this case, we
+first create a tag in sequip just like we did in the example above, but
+then we need to make a new Bio-Easel 0.06 release:
 
 ```bash
-   $ cd epn-options
-   $ git checkout develop # only necessary if you're not already on develop
-   $ git checkout -b release-0.03 develop
-     # change version number to 0.03 at one place at top of each README and 
-     # epn-options.pm. Update date in README.
-   $ git commit -a -m "Version number bumped to 0.03"
-     # do and commit any other work needed to test/stabilize epn-options release
    $ cd ../Bio-Easel
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.06 develop
@@ -254,26 +241,12 @@ Bio-Easel 0.06 release:
      # do and commit any other work needed to test/stabilize Bio-Easel release
 ```
 then go over and make the vadr release as explained above in
-   the example that bundled stable epn-options 0.02, epn-ofile 0.02
+   the example that bundled stable sequip 0.02
    and Bio-Easel 0.05.
 
-When the release is ready we need to merge the epn-options and Bio-Easel release branches:
+When the release is ready we need to merge the Bio-Easel release branches:
  
 ```bash 
-   $ cd epn-options
-   $ git checkout master
-   $ git merge --no-ff -m "Merges release-0.03 branch into master" release-0.03
-   $ git tag -a -m "Tags epn-options 0.03 release"
-   $ git push origin 0.03
-   $ git tag -a -m "Tags epn-options 0.03 for vadr-0.2 release" vadr-0.2  # This records that vadr-0.2 depends on epn-options 0.03
-   $ git push origin vadr-0.2
-       # Now merge release branch back to develop...
-   $ git checkout develop
-   $ git merge --no-ff -m "Merges release-0.03 branch into develop" release-0.03
-   $ git push
-   $ git branch -d release-0.03
-   $ git push origin --delete release-0.03
-      # And the same drill for Bio-Easel
    $ cd ../Bio-Easel
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.06 branch into master" release-0.06
@@ -292,7 +265,7 @@ When the release is ready we need to merge the epn-options and Bio-Easel release
 
 and finally, we do the same pattern on vadr itself (see above 'When you're finished merge the vadr branch as follows')
 
-Dependencies always have a tag for their own release (epn-options 0.02, Bio-Easel 0.05), and may have additional tags for packages that depend on them (vadr 0.2 bundles epn-options 0.02? Then there's a vadr-0.02 tag pointing to that epn-options commit object).
+Dependencies always have a tag for their own release (Bio-Easel 0.05), and may have additional tags for packages that depend on them (vadr 0.2 bundles sequip 0.02? Then there's a vadr-0.02 tag pointing to that sequip commit object).
 
 And really finally, test the install.sh script to make sure it works.
 
@@ -338,13 +311,9 @@ finishing procedure is just like a release:
 And make a tag in all the dependencies: 
 
 ```bash
-   $ cd ../epn-options
+   $ cd ../sequip
    $ git checkout master
-   $ git tag -a -m "Tags epn-options 0.02 for vadr-0.04 release" vadr-0.04
-   $ git push origin vadr-0.04
-   $ cd ../epn-ofile
-   $ git checkout master
-   $ git tag -a -m "Tags epn-ofile 0.02 for vadr-0.04 release" vadr-0.04
+   $ git tag -a -m "Tags sequipo 0.02 for vadr-0.04 release" vadr-0.04
    $ git push origin vadr-0.04
    $ cd ../Bio-Easel
    $ git checkout master
@@ -365,7 +334,7 @@ release, and vice versa.
 `develop` is for ongoing development destined to be in the next
 release. `develop` should be in a _close-to-release_ state. Another
 package (e.g. vadr) may need to create a release of a downstream
-dependency (e.g. epn-options) at short notice. Therefore, commit objects on
+dependency (e.g. sequip) at short notice. Therefore, commit objects on
 `develop` are either small features in a single commit, or a merge of
 a finished feature branch.
 
