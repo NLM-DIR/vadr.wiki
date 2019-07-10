@@ -1,4 +1,5 @@
 - column explanations for .tbl files
+- consider renaming output files, .tbl is feature table in both VIGOR and VAPiD...
 
 complete:
 - [0d64451] deal with fact that you can't build a blast db out of some sequences with certain names, e.g. gi|514395|dbj|D17763.1|HPCEGS/340..9405:+
