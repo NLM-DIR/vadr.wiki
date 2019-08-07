@@ -2,7 +2,7 @@
 - consider renaming output files, .tbl is feature table in both VIGOR and VAPiD...
 - consider adding --p7ml option to cmbuild call in v-build?
 - Infernal 1.1.3 release
-* cmbuild --ereforce, to enable upweighting of sequences (so 1 seq alignment could get ere of 1.0)
+  * cmbuild --ereforce, to enable upweighting of sequences (so 1 seq alignment could get ere of 1.0)
 
 
 complete:
