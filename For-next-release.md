@@ -1,6 +1,7 @@
-- column explanations for .tbl files
+- column explanations for .tbl files in README.txt or other documentation
 - consider renaming output files, .tbl is feature table in both VIGOR and VAPiD...
 - consider adding --p7ml option to cmbuild call in v-build?
+- Infernal 1.1.3 release
 
 complete:
 - [0d64451] deal with fact that you can't build a blast db out of some sequences with certain names, e.g. gi|514395|dbj|D17763.1|HPCEGS/340..9405:+
