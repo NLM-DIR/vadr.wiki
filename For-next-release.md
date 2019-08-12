@@ -1,3 +1,4 @@
+- add per-type to --alt_list output (sequence or feature)
 - column explanations for .tbl files in README.txt or other documentation
 - consider renaming output files, .tbl is feature table in both VIGOR and VAPiD...
 - consider adding --p7ml option to cmbuild call in v-build?
