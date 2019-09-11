@@ -1,3 +1,4 @@
+- change "valid stop codon in CM prediction" to "" or something else for features with unexplen alerts (see fp-11)
 - add per-type to --alt_list output (sequence or feature)
 - consider sync'ing up alert short descriptions and GPIPE errors (e.g. CDS_HAS_STOP_CODON ne UNEXPECTED_STOP_CODON - can this be reported for mat_peptides anymore?) see VIV-1234 7/25 comment 3:17pm
 - column explanations for .tbl files in README.txt or other documentation
