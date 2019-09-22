@@ -14,8 +14,8 @@ parseable. These files will be named `<outdir>.vadr.<suffix>` where
 | suffix | description |
 |--------|-----------------------|
 | [`.alc`](#alcformat) | per-alert code information (counts) |
-| `.alt` | per-alert instance information |
-| `.ftr` | per-feature information |
+| [`.alt`](#altformat) | per-alert instance information |
+| [`.ftr`](#ftrformat) | per-feature information |
 | `.mdl` | per-model information |
 | `.sgm` | per-segment information |
 | `.sqa` | per-sequence annotation information |
@@ -69,4 +69,46 @@ that occurs for each input sequence file that `v-annotate.pl` processed.
 |   8 | `fail`                | `yes` if this alert code is fatal (automatically causes the sequence to fail), `no` if not |
 |   9 | `alert desc`          | short description of the alert code that often maps to error message from NCBI's submission system, multiple alert codes can have the same short description |
 | 10 to end | `alert detail`  | detailed description of the alert instance, possibly with sequence position information; **this field contains whitespace** |
+
+### Explanation of `.alt`-suffixed output files<a name="altformat"></a>
+
+`.alt` data lines have 10 or more fields, the names of which appear in the first two
+comment lines in each file. There is one data line for each **alert instance**
+that occurs for each input sequence file that `v-annotate.pl` processed.
+
+| idx | field                 | description |
+|-----|-----------------------|-------------|
+|   1 | `idx`                 | index of alert instance in format `<d1>.<d2>.<d3>`, where `<d1>` is the index of the sequence this alert instance pertains to in the input sequence file, `<d2>` is the index of the feature this alert instance pertains to (range 1..`<n>`, where `<n>` is the number of features in this sequence with at least 1 alert instance) and `<d3>` is the index of the alert instance for this sequence/feature pair |
+|   2 | `seq name`            | sequence name this alert instance pertains to | 
+|   3 | `model`               | name of the best-matching model for this sequence |
+|   4 | `ftr type`            | type of the feature this alert instance pertains to (e.g. CDS) |
+|   5 | `ftr name`            | name of the feature this alert instance pertains to |
+|   6 | `ftr idx`             | index (in input model info file) this alert instance pertains to |
+|   7 | `alert code`          | 8 character VADR alert code |
+|   8 | `fail`                | `yes` if this alert code is fatal (automatically causes the sequence to fail), `no` if not |
+|   9 | `alert desc`          | short description of the alert code that often maps to error message from NCBI's submission system, multiple alert codes can have the same short description |
+| 10 to end | `alert detail`  | detailed description of the alert instance, possibly with sequence position information; **this field contains whitespace** |
+
+### Explanation of `.alt`-suffixed output files<a name="altformat"></a>
+
+`.ftr` data lines have 10 or more fields, the names of which appear in the first two
+comment lines in each file. There is one data line for each **alert instance**
+that occurs for each input sequence file that `v-annotate.pl` processed.
+
+| idx | field                 | description |
+|-----|-----------------------|-------------|
+|   1 | `idx`                 | index of feature in format `<d1>.<d2>`, where `<d1>` is the index of the sequence in which this feature is annotated to in the input sequence file, `<d2>` is the index of the feature (range 1..`<n>`, where `<n>` is the number of features annotated for this sequence |
+|   2 | `seq name`            | sequence name in which this feature is annotated |
+|   3 | `seq len`             | length of the sequence with name `seq name` | 
+|   4 | `p/f`                 | `PASS` if this sequence PASSes, `FAIL` if it fails (has >= 1 fatal alert instances) |
+|   5 | `model`               | name of the best-matching model for this sequence |
+|   6 | `ftr type`            | type of the feature (e.g. CDS) |
+|   7 | `ftr name`            | name of the feature |
+|   8 | `ftr len`             | length of the annotated feature in nucleotides in input sequence |
+|   9 | `ftr idx`             | index (in input model info file) of this feature |
+|  10 | `str`                 | strand on which the feature is annotated: `+` for positive/forward/Watson strand, `-` for negative/reverse/Crick strand |
+|  11 | `n_from`              | nucleotide start position for this feature in input sequence |
+|  12 | `n_to`                | nucleotide end position for this feature in input sequence |
+|  13 | `n_instp`             | nucleotide position of stop codon not at `n_to`, or `-` if none, will be 5' of ``n_to`` if early stop (`cdsstopn` alert), or 3' of `n_to`if first stop is 3' of `n_to` (`mutendex` alert), or `?` if no in-frame stop exists 3' of `n_from`; will always be `-` if `trunc` is not `no`;
+|  14 | `n_instp`             | nucleotide position of stop codon not at `n_to`, or `-` if none, will be 5' of ``n_to`` if early stop (`cdsstopn` alert), or 3' of `n_to`if first stop is 3' of `n_to` (`mutendex` alert), or `?` if no in-frame stop exists 3' of `n_from`; will always be `-` if `trunc` is not `no`;
 
