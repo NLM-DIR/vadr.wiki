@@ -1,4 +1,5 @@
 - BIASED alert code error message has < 0.25 instead of > 0.25
+- CONSIDER making BIASED a non-fatal error
 - check why longest insert/delete isn't reported upon insertnp deletinp alerts, example: MK543932 on FP-62 jira ticket
 - change "valid stop codon in CM prediction" to "" or something else for features with unexplen alerts (see fp-11)
 - add per-type to --alt_list output (sequence or feature)
