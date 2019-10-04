@@ -1,3 +1,2 @@
-- change "valid stop codon in CM prediction" to "" or something else for features with unexplen alerts (see fp-11)
 - column explanations for .tbl files in README.txt or other documentation
 - Infernal 1.1.3 release
