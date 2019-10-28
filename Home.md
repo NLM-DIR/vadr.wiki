@@ -16,8 +16,9 @@ The instructions below are relevant only to developers who wish to
 develop VADR or modify it in some way. For users interested only in
 running VADR, see the 'Installation instructions for users' above.
 The develop installation is broken down into two steps:
-* [steps for initial checkout](#checkout)
-* [steps for building](#build)
+* [initial checkout](#checkout)
+* [building](#build)
+* [setting environment variables](#environment)
 
 ## **steps for initial checkout** <a name="checkout"> </a>
 
