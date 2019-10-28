@@ -7,7 +7,7 @@ dependencies and then output important instructions for updating your
 environment variables so you can run the vadr scripts.
 
 More detailed instructions can be found in VADR's
-[README.md](https://github.com/nawrockie/vadr/blob/master/README.md)
+[install.md](https://github.com/nawrockie/vadr/blob/master/documentation/install.md)
 
 ---
 # **Instructions for developers**
@@ -22,8 +22,11 @@ VADR depends on several other repositories at github:
 
 * sequip
 * Bio-Easel
+* infernal
 
 Further, Bio-Easel also depends on easel.
+
+vadr also requires NCBI BLAST version 2.9.0+.
 
 To clone a vadr repository for the first time, and get it set up *for
 development* follow the steps below. 
