@@ -60,7 +60,7 @@ can skip this step to build the stable master branches.
    $ (cd vadr; git checkout develop;)
    $ (cd sequip; git checkout develop;)
    $ (cd Bio-Easel; git checkout develop;)
-   $ (cd Bio-Easel/easel; git checkout develop;)
+   $ (cd Bio-Easel/src/easel; git checkout develop;)
    $ (cd infernal; git checkout develop;)
    $ (cd infernal/easel; git checkout develop;)
    $ (cd infernal/hmmer; git checkout develop;)
