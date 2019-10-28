@@ -75,6 +75,14 @@ or for Mac/OSX:
    $ curl -k -L -o blast.tar.gz ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-macosx.tar.gz
 ```
 
+And then unpack it:
+```bash
+   $ gunzip blast.tar.gz
+   $ tar xf blast.tar
+   $ mv ncbi-blast-2.9.0+ ncbi-blast
+   $ rm blast.tar
+```
+
 And you'll want to download the VADR virus libraries:
 ```bash
    $ curl -k -L -o vadr-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-0.991.1.tar.gz
