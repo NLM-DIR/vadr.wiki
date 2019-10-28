@@ -1,13 +1,13 @@
 # **Installation instructions for users** 
 
 The file
-[vadr-install.sh](https://github.com/nawrockie/vadr/blob/master/vadr-install.sh)
+[vadr-install.sh](https://github.com/nawrockie/vadr/blob/develop/vadr-install.sh)
 is an executable shell script that will install VADR and its
 dependencies and then output important instructions for updating your
 environment variables so you can run the vadr scripts.
 
 More detailed instructions can be found in VADR's
-[install.md](https://github.com/nawrockie/vadr/blob/master/documentation/install.md)
+[install.md](https://github.com/nawrockie/vadr/blob/develop/documentation/install.md)
 
 ---
 # **Instructions for developers**
@@ -15,8 +15,11 @@ More detailed instructions can be found in VADR's
 The instructions below are relevant only to developers who wish to
 develop VADR or modify it in some way. For users interested only in
 running VADR, see the 'Installation instructions for users' above.
+The develop installation is broken down into two steps:
+* [steps for initial checkout](#checkout)
+* [steps for building](#build)
 
-# **initial checkout**
+## **steps for initial checkout** <a name="checkout"> </a>
 
 VADR depends on several other repositories at github:
 
@@ -32,35 +35,89 @@ To clone a vadr repository for the first time, and get it set up *for
 development* follow the steps below. 
 
 First, move into a directory that you want to keep all the code
-in. Below, you will define the $VADRDIR environment variable to this
-directory. That directory is referred to as !PATH-TO-VADR-DIR! below:
+in. Below, you will define the $VADRINSTALLDIR environment variable to this
+directory. That directory is referred to as !PATH-TO-VADR-INSTALL-DIR! below:
 ```bash
    $ cd !PATH-TO-VADR-INSTALL-DIR!
    $ git clone https://github.com/nawrockie/vadr.git
    $ git clone https://github.com/nawrockie/sequip.git
    $ git clone https://github.com/nawrockie/Bio-Easel.git
    $ (cd Bio-Easel; mkdir src; cd src; git clone https://github.com/EddyRivasLab/easel.git easel)
-   # you also need a specific commit of the Infernal repo, and its dependencies (hmmer and easel)
-   $ git clone https://github.com/EddyRivasLab/infernal.git infernal-dev
-   $ cd infernal-dev
-   $ git checkout 7d93882
-   $ rm -rf .git
+   $ git clone https://github.com/EddyRivasLab/infernal.git infernal
+   $ cd infernal
    $ git clone https://github.com/EddyRivasLab/hmmer
-   $ (cd hmmer; git checkout 498ec7c; rm -rf .git)
    $ git clone https://github.com/EddyRivasLab/easel
-   $ (cd easel; git checkout 5288a95; rm -rf git)
-   $ autoconf
-   $ sh ./configure 
-   $ make
 ```
-and to set up your environment, if you use bash shell, add the following to your ~/.bashrc file:
+
+This will set you up on the `master` branches for all packages. 
+
+To do development, you'll want to now checkout the `develop` branches
+in all of the git repos you just cloned as below. Or alternatively you
+can skip this step to build the stable master branches.
+```bash
+   $ cd !PATH-TO-VADR-INSTALL-DIR!
+   $ (cd vadr; git checkout develop;)
+   $ (cd sequip; git checkout develop;)
+   $ (cd Bio-Easel; git checkout develop;)
+   $ (cd Bio-Easel/easel; git checkout develop;)
+   $ (cd infernal; git checkout develop;)
+   $ (cd infernal/easel; git checkout develop;)
+   $ (cd infernal/hmmer; git checkout develop;)
+```
+
+You'll also want to download BLAST-2.9.0+ either for Linux:
+```bash
+   $ curl -k -L -o blast.tar.gz ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-linux.tar.gz
+``` 
+or for Mac/OSX:
+```bash
+   $ curl -k -L -o blast.tar.gz ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-macosx.tar.gz
+```
+
+And you'll want to download the VADR virus libraries:
+```bash
+   $ curl -k -L -o vadr-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-0.991.1.tar.gz
+   $ gunzip vadr-models.tar.gz
+   $ tar xf vadr-models.tar
+   $ rm vadr-models.tar
+```
+
+And optionally, the cox1 models:
+```bash
+   $ curl -k -L -o vadr-cox1-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-models-0.971.1-dir.tar.gz
+   $ gunzip vadr-cox1-models.tar.gz
+   $ tar xf vadr-cox1-models.tar
+   $ rm vadr-cox1-models.tar
+```
+
+## **steps for building** <a name="build"> </a>
+
+To build Bio-Easel and infernal:
+```bash
+   $ cd !PATH-TO-VADR-INSTALL-DIR!
+   $ cd Bio-Easel
+   $ (cd /src/easel; autoconf)
+   $ perl Makefile.pl
+   $ make
+   $ make test 
+   $ cd !PATH-TO-VADR-INSTALL-DIR!
+   $ cd infernal
+   $ autoconf
+   $ sh ./configure; 
+   $ make
+   $ make check
+```
+
+## **steps for setting your environment variables** <a name="environment"> </a>
+
+To set up your environment, if you use bash shell, add the following to your ~/.bashrc file:
 
 ```bash
 export VADRINSTALLDIR=!PATH-TO-VADR-INSTALL-DIR!
 export VADRSCRIPTSDIR="$VADRINSTALLDIR/vadr"
 export VADRMODELDIR="$VADRINSTALLDIR/vadr-models"
-export VADRINFERNALDIR="$VADRINSTALLDIR/infernal-dev/src"
-export VADREASELDIR="$VADRINSTALLDIR/infernal-dev/easel/miniapps"
+export VADRINFERNALDIR="$VADRINSTALLDIR/infernal/src"
+export VADREASELDIR="$VADRINSTALLDIR/infernal/easel/miniapps"
 export VADRBIOEASELDIR="$VADRINSTALLDIR/Bio-Easel"
 export VADRSEQUIPDIR="$VADRINSTALLDIR/sequip"
 export VADRBLASTDIR="$VADRINSTALLDIR/ncbi-blast/bin"
@@ -73,8 +130,8 @@ or if you use C shell, add the following to your ~/.cshrc file:
 setenv VADRINSTALLDIR !PATH-TO-VADR-INSTALL-DIR!
 setenv VADRSCRIPTSDIR "$VADRINSTALLDIR/vadr"
 setenv VADRMODELDIR "$VADRINSTALLDIR/vadr-models"
-setenv VADRINFERNALDIR "$VADRINSTALLDIR/infernal-dev/src"
-setenv VADREASELDIR "$VADRINSTALLDIR/infernal-dev/easel/miniapps"
+setenv VADRINFERNALDIR "$VADRINSTALLDIR/infernal/src"
+setenv VADREASELDIR "$VADRINSTALLDIR/infernal/easel/miniapps"
 setenv VADRBIOEASELDIR "$VADRINSTALLDIR/Bio-Easel"
 setenv VADRSEQUIPDIR "$VADRINSTALLDIR/sequip"
 setenv VADRBLASTDIR "$VADRINSTALLDIR/ncbi-blast/bin"
@@ -91,17 +148,6 @@ Or:
 ```bash
 source ~/.cshrc
 ```
-
-You're set up on the stable master branches for all four packages. To
-do any development, you need to work on the `develop` branch(es),
-generally by creating and merging feature branches.
-
-To switch to develop branches:
-```bash
-   $ cd vadr; git checkout develop
-   $ cd ../sequip; git checkout develop
-   $ cd ../Bio-Easel; git checkout develop
-```   
 
 For information about our git workflow, read on.
 
