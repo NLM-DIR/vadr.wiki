@@ -1,13 +1,13 @@
 # **Installation instructions for users** 
 
 The file
-[install.sh](https://github.com/nawrockie/vadr/blob/master/install.sh)
+[vadr-install.sh](https://github.com/nawrockie/vadr/blob/master/vadr-install.sh)
 is an executable shell script that will install VADR and its
 dependencies and then output important instructions for updating your
 environment variables so you can run the vadr scripts.
 
 More detailed instructions can be found in VADR's
-[README.txt](https://github.com/nawrockie/vadr/blob/master/README.txt)
+[README.md](https://github.com/nawrockie/vadr/blob/master/README.md)
 
 ---
 # **Instructions for developers**
@@ -60,7 +60,7 @@ export VADRINFERNALDIR="$VADRINSTALLDIR/infernal-dev/src"
 export VADREASELDIR="$VADRINSTALLDIR/infernal-dev/easel/miniapps"
 export VADRBIOEASELDIR="$VADRINSTALLDIR/Bio-Easel"
 export VADRSEQUIPDIR="$VADRINSTALLDIR/sequip"
-export VADRBLASTDIR="/usr/bin"
+export VADRBLASTDIR="$VADRINSTALLDIR/ncbi-blast/bin"
 export PERL5LIB="$VADRSCRIPTSDIR":"$VADRSEQUIPDIR":"$VADRBIOEASELDIR/blib/lib":"$VADRBIOEASELDIR/blib/arch":"$PERL5LIB"
 export PATH="$VADRSCRIPTSDIR":"$PATH"
 ```
@@ -74,7 +74,7 @@ setenv VADRINFERNALDIR "$VADRINSTALLDIR/infernal-dev/src"
 setenv VADREASELDIR "$VADRINSTALLDIR/infernal-dev/easel/miniapps"
 setenv VADRBIOEASELDIR "$VADRINSTALLDIR/Bio-Easel"
 setenv VADRSEQUIPDIR "$VADRINSTALLDIR/sequip"
-setenv VADRBLASTDIR "/usr/bin"
+setenv VADRBLASTDIR "$VADRINSTALLDIR/ncbi-blast/bin"
 setenv PERL5LIB "$VADRSCRIPTSDIR":"$VADRSEQUIPDIR":"$VADRBIOEASELDIR/blib/lib":"$VADRBIOEASELDIR/blib/arch":"$PERL5LIB"
 setenv PATH "$VADRSCRIPTSDIR":"$PATH"
 ```
