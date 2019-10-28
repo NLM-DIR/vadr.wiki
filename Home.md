@@ -77,7 +77,7 @@ or for Mac/OSX:
 
 And then unpack it:
 ```bash
-   $ tar xfz blast.tar
+   $ tar xfz blast.tar.gz
    $ mv ncbi-blast-2.9.0+ ncbi-blast
    $ rm blast.tar
 ```
@@ -85,14 +85,14 @@ And then unpack it:
 And you'll want to download the VADR virus libraries:
 ```bash
    $ curl -k -L -o vadr-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-0.991.1.tar.gz
-   $ tar xfz vadr-models.tar
+   $ tar xfz vadr-models.tar.gz
    $ rm vadr-models.tar
 ```
 
 And optionally, the cox1 models:
 ```bash
    $ curl -k -L -o vadr-cox1-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-models-0.971.1-dir.tar.gz
-   $ tar xfz vadr-cox1-models.tar
+   $ tar xfz vadr-cox1-models.tar.gz
    $ rm vadr-cox1-models.tar
 ```
 
