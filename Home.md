@@ -8,7 +8,12 @@
   * [Normal development](#git-normal)
     * [Small features: single commits can be made to `develop`](#git-small)
     * [Big features: keeping up to date with `develop`](#git-big)
-
+  * [Making a release](#git-release)
+    * [Release process *without* new features in dependencies[#git-release-nodependencies]
+    * [Release process *with* new features in dependencies[#git-release-yesdependencies]
+  * [Fixing bugs: "hotfix" branches](#git-hotfix)
+  * [Summary of main principles(#git-summary)
+---
 # **Installation instructions for users** <a name="install-user"> </a>
 
 The file
@@ -217,7 +222,7 @@ commit, you can work directly on the `develop` branch.
    $ git push origin develop               
 ```
 
-### <a name="git-big"> Big features: keeping up to date with `develop`
+### <a name="git-big"> </a> Big features: keeping up to date with `develop`
 
 If your work on a feature is taking a long time (days, weeks...), and
 if the `develop` trunk is accumulating changes you want, you might
@@ -229,7 +234,7 @@ want to periodically merge them in:
 ```
 
 ________________________________________________________________
-## **Making a release**
+## <a name="git-release"> </a> **Making a release**
 
 To make a release, you're going to make a *release branch* of the
 code, and of the sequip repo if you made changes there as well.
@@ -237,6 +242,9 @@ You assign appropriate version numbers to each, test and
 stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
+
+### <a name="git-release-nodependencies"> </a> **Release process *without* new features
+in dependencies**
 
 For example, here's the git flow for a VADR release,
 depending on sequip and Bio-Easel. Suppose vadr is currently at
@@ -292,7 +300,10 @@ When you're finished merge the vadr release branch as follows:
    $ git push origin --delete release-0.2
 ```
 
-Finally, run the install.sh script, and make sure the installed files work.
+Finally, run the `vadr-install.sh` script, and make sure the installed files work.
+
+### <a name="git-release-yesdependencies"> </a> **Release process *with* new features
+in dependencies**
 
 Alternatively, what if our new release depends on some new features in
 Bio-Easel (but not sequip). In this case, we
@@ -333,12 +344,15 @@ When the release is ready we need to merge the Bio-Easel release branches:
 
 and finally, we do the same pattern on vadr itself (see above 'When you're finished merge the vadr branch as follows')
 
-Dependencies always have a tag for their own release (Bio-Easel 0.05), and may have additional tags for packages that depend on them (vadr 0.2 bundles sequip 0.02? Then there's a vadr-0.02 tag pointing to that sequip commit object).
+Dependencies always have a tag for their own release (Bio-Easel 0.05),
+and may have additional tags for packages that depend on them (vadr
+0.2 bundles sequip 0.02? Then there's a vadr-0.02 tag pointing to that
+sequip commit object).
 
-And really finally, test the install.sh script to make sure it works.
+And really finally, test the `vadr-install.sh` script to make sure it works.
 
 ________________________________________________________________
-## **Fixing bugs: "hotfix" branches**
+## <a name="release-hotfix"> **Fixing bugs: "hotfix" branches** </a> 
 
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
@@ -390,10 +404,10 @@ And make a tag in all the dependencies:
    $ git tag -a -m "Tags Bio-Easel 0.05 for vadr-0.04 release" vadr-0.04
    $ git push origin vadr-0.04
 ```
-And finally, test the install.sh script to make sure it works.
-________________________________________________________________
-________________________________________________________________
-## **Summary of main principles**
+And finally, test the `vadr-install.sh` script to make sure it works.
+___
+
+## <a name="git-summary"> **Summary of main principles** </a>
 
 There are two long-lived vadr branches: `origin/master`, and `origin/develop`. All other branches
 have limited lifetimes.
@@ -436,5 +450,8 @@ the current release. A hotfix branch:
  * is then merged back to `develop` too
  * is deleted once merged
 
--------------------------
-The text above was borrowed and modified with permission from Sean Eddy, from the HMMER github repository.
+---
+#### The text above was borrowed and modified with permission from Sean Eddy, from the HMMER github repository.
+
+---
+#### Questions, comments or feature requests? Send a mail to eric.nawrocki@nih.gov.
