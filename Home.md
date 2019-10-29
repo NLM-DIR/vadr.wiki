@@ -1,7 +1,6 @@
 * [Installation instructions for users](#install-user)
 * [Installation instructions for developers](#install-dev)
   * [steps for initial checkout](#checkout)
-  * [steps for initial checkout](#checkout)
   * [steps for building](#build)
   * [steps for setting your environment variables](#environment)
 * [git workflow](#git-workflow)
