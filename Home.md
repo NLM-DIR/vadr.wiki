@@ -1,4 +1,15 @@
-# **Installation instructions for users** 
+* [Installation instructions for users](#install-user)
+* [Installation instructions for developers](#install-dev)
+  * [steps for initial checkout](#checkout)
+  * [steps for initial checkout](#checkout)
+  * [steps for building](#build)
+  * [steps for setting your environment variables](#environment)
+* [git workflow](#git-workflow)
+  * [Normal development](#git-normal)
+    * [Small features: single commits can be made to `develop`](#git-small)
+    * [Big features: keeping up to date with `develop`](#git-big)
+
+# **Installation instructions for users** <a name="install-user"> </a>
 
 The file
 [vadr-install.sh](https://github.com/nawrockie/vadr/blob/develop/vadr-install.sh)
@@ -15,7 +26,7 @@ More detailed instructions can be found in VADR's
 The instructions below are relevant only to developers who wish to
 develop VADR or modify it in some way. For users interested only in
 running VADR, see the 'Installation instructions for users' above.
-The develop installation is broken down into two steps:
+The develop installation is broken down into three steps:
 * [initial checkout](#checkout)
 * [building](#build)
 * [setting environment variables](#environment)
@@ -102,8 +113,8 @@ To build Bio-Easel and infernal:
 ```bash
    $ cd !PATH-TO-VADR-INSTALL-DIR!
    $ cd Bio-Easel
-   $ (cd /src/easel; autoconf)
-   $ perl Makefile.pl
+   $ (cd src/easel; autoconf)
+   $ perl Makefile.PL
    $ make
    $ make test 
    $ cd !PATH-TO-VADR-INSTALL-DIR!
@@ -154,10 +165,10 @@ Or:
 ```bash
 source ~/.cshrc
 ```
-
 For information about our git workflow, read on.
 
-# **git workflow**
+---
+# **git workflow**  <a name="git-workflow"> </a>
 
 VADR uses the popular git workflow that's often just called
 "git flow". Go read the [2010 blog post by Vincent
@@ -169,7 +180,7 @@ In what follows, first we'll give concise-ish examples of the flow for normal
 development, making a release, and making a "hotfix". A summary of the
 principles and rationale follows the examples. 
 
-## **Normal development**
+## **Normal development** <a name="git-normal"> </a>
 
 Generally, for any changes you make to our code, you will make on a
 *feature* branch, off of `develop`. So first you create your branch:
@@ -194,7 +205,7 @@ gets created), and delete your feature branch:
    $ git push origin develop                  
 ```
 
-### Small features: single commits can be made to `develop`
+### <a name="git-small"> </a> Small features: single commits can be made to `develop`
 
 Alternatively, if you're sure your change is going to be a single
 commit, you can work directly on the `develop` branch.
@@ -206,7 +217,7 @@ commit, you can work directly on the `develop` branch.
    $ git push origin develop               
 ```
 
-### Big features: keeping up to date with `develop`
+### <a name="git-big"> Big features: keeping up to date with `develop`
 
 If your work on a feature is taking a long time (days, weeks...), and
 if the `develop` trunk is accumulating changes you want, you might
