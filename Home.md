@@ -9,10 +9,10 @@
     * [Small features: single commits can be made to `develop`](#git-small)
     * [Big features: keeping up to date with `develop`](#git-big)
   * [Making a release](#git-release)
-    * [Release process *without* new features in dependencies[#git-release-nodependencies]
-    * [Release process *with* new features in dependencies[#git-release-yesdependencies]
+    * [Release process *without* new features in dependencies[(#git-release-nodependencies)
+    * [Release process *with* new features in dependencies](#git-release-yesdependencies)
   * [Fixing bugs: "hotfix" branches](#git-hotfix)
-  * [Summary of main principles(#git-summary)
+  * [Summary of main principles](#git-summary)
 ---
 # **Installation instructions for users** <a name="install-user"> </a>
 
