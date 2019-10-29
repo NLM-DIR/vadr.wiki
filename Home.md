@@ -243,8 +243,7 @@ stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
-### <a name="git-release-nodependencies"> </a> **Release process *without* new features
-in dependencies**
+### <a name="git-release-nodependencies"> **Release process *without* new features in dependencies** </a>
 
 For example, here's the git flow for a VADR release,
 depending on sequip and Bio-Easel. Suppose vadr is currently at
@@ -352,7 +351,7 @@ sequip commit object).
 And really finally, test the `vadr-install.sh` script to make sure it works.
 
 ________________________________________________________________
-## <a name="release-hotfix"> **Fixing bugs: "hotfix" branches** </a> 
+## <a name="git-hotfix"> **Fixing bugs: "hotfix" branches** </a> 
 
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
