@@ -29,7 +29,7 @@ More detailed instructions can be found in VADR's
 
 The instructions below are relevant only to developers who wish to
 develop VADR or modify it in some way. For users interested only in
-running VADR, see the 'Installation instructions for users' above.
+running VADR, see the [Installation instructions for users](#install-user) above.
 The develop installation is broken down into three steps:
 * [initial checkout](#checkout)
 * [building](#build)
@@ -68,7 +68,7 @@ directory. That directory is referred to as !PATH-TO-VADR-INSTALL-DIR! below:
 This will set you up on the `master` branches for all packages. 
 
 To do development, you'll want to now checkout the `develop` branches
-in all of the git repos you just cloned as below. Or alternatively you
+in all of the git repos you just cloned using the commands listed below. Or alternatively you
 can skip this step to build the stable master branches.
 ```bash
    $ cd !PATH-TO-VADR-INSTALL-DIR!
@@ -81,7 +81,8 @@ can skip this step to build the stable master branches.
    $ (cd infernal/hmmer; git checkout develop;)
 ```
 
-You'll also want to download BLAST-2.9.0+ either for Linux:
+You'll also want to download the BLAST-2.9.0+ distribution with
+pre-compiled binaries either for Linux:
 ```bash
    $ curl -k -L -o blast.tar.gz ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-linux.tar.gz
 ``` 
@@ -104,7 +105,7 @@ And you'll want to download the VADR virus libraries:
    $ rm vadr-models.tar.gz
 ```
 
-And optionally, the cox1 models:
+And optionally, the VADR cox1 models:
 ```bash
    $ curl -k -L -o vadr-cox1-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-models-0.971.1-dir.tar.gz
    $ tar xfz vadr-cox1-models.tar.gz
@@ -300,8 +301,7 @@ When you're finished merge the vadr release branch as follows:
 
 Finally, run the `vadr-install.sh` script, and make sure the installed files work.
 
-### <a name="git-release-yesdependencies"> </a> **Release process *with* new features
-in dependencies**
+### <a name="git-release-yesdependencies"> </a> **Release process *with* new features in dependencies**
 
 Alternatively, what if our new release depends on some new features in
 Bio-Easel (but not sequip). In this case, we
