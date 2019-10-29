@@ -279,7 +279,7 @@ then go over and make a new release from vadr's `develop` branch:
      # also change version/date in README.txt
      # you should also update examples in README*txt 
      # and replace paths
-     # update install.sh and install-updatable.sh to use new versions
+     # update vadr-install.sh to use new versions
      # update testfiles/checkout-source.sh and testfiles/build-binaries.sh
    $ git commit -a -m "Bumps version to 0.2"
      # do and commit any other work needed to test/stabilize vadr release.
@@ -370,7 +370,7 @@ release branch.
      # also change version/date in README.txt
      # you should also update examples in README.txt 
      # and replace paths
-     # update install.sh and install-updatable.sh to use new versions
+     # update vadr-install.sh to use new versions
      # update testfiles/checkout-source.sh and testfiles/build-binaries.sh
    $ git commit -a -m "Version number bumped to 0.04"
 ```
