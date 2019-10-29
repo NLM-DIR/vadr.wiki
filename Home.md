@@ -364,7 +364,7 @@ release branch.
 ```bash 
    $ cd vadr
    $ git checkout -b hotfix-0.04 master                 
-     # change version numbers to 0.2 in all .pl scripts (don't worry about those in old-scripts)
+     # change version numbers to 0.04 in all .pl scripts (don't worry about those in old-scripts)
      # update version in vadr.pm
      # also change version/date in README.txt
      # you should also update examples in README.txt 
