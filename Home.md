@@ -25,12 +25,12 @@ More detailed instructions can be found in VADR's
 [install.md](https://github.com/nawrockie/vadr/blob/develop/documentation/install.md)
 
 ---
-# **Instructions for developers**
+# **Installation instructions for developers** <a name="install-dev"> </a>
 
 The instructions below are relevant only to developers who wish to
 develop VADR or modify it in some way. For users interested only in
 running VADR, see the [Installation instructions for users](#install-user) above.
-The develop installation is broken down into three steps:
+The developer installation is broken down into three steps:
 * [initial checkout](#checkout)
 * [building](#build)
 * [setting environment variables](#environment)
