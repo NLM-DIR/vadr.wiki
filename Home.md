@@ -292,8 +292,8 @@ When you're finished merge the vadr release branch as follows:
 ```bash 
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.2 branch into master" release-0.2
-   $ git tag -a -m "Tags 0.2 release" 0.2
-   $ git push origin 0.2
+   $ git tag -a -m "Tags vadr 0.2 release" vadr-0.2
+   $ git push origin vadr-0.2
       # Now merge release branch back to develop...
    $ git checkout develop
    $ git merge --no-ff -m "Merges release-0.2 branch into develop" release-0.2
@@ -384,8 +384,8 @@ finishing procedure is just like a release:
     $ git checkout master              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into master" hotfix-0.04
     $ git push
-    $ git tag -a -m "Tags 0.04 release" 0.04
-    $ git push origin 0.04
+    $ git tag -a -m "Tags vadr 0.04 release" vadr-0.04
+    $ git push origin vadr-0.04
     $ git checkout develop              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into develop" hotfix-0.04
     $ git push
