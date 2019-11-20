@@ -75,10 +75,14 @@ can skip this step to build the stable master branches.
    $ (cd vadr; git checkout develop;)
    $ (cd sequip; git checkout develop;)
    $ (cd Bio-Easel; git checkout develop;)
-   $ (cd Bio-Easel/src/easel; git checkout develop;)
-   $ (cd infernal; git checkout develop;)
-   $ (cd infernal/easel; git checkout develop;)
-   $ (cd infernal/hmmer; git checkout develop;)
+```
+As of now (vadr release 1.0), we work off the *master* branches of infernal, easel and hmmer.
+If we were using in development code in the develop branches, we *would* do the following at this point: 
+```bash
+#(cd Bio-Easel/src/easel; git checkout develop;)
+#(cd infernal; git checkout develop;)
+#(cd infernal/easel; git checkout develop;)
+#(cd infernal/hmmer; git checkout develop;)
 ```
 
 You'll also want to download the BLAST-2.9.0+ distribution with
