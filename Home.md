@@ -75,14 +75,10 @@ can skip this step to build the stable master branches.
    $ (cd vadr; git checkout develop;)
    $ (cd sequip; git checkout develop;)
    $ (cd Bio-Easel; git checkout develop;)
-```
-As of now (vadr release 1.0), we work off the *master* branches of infernal, easel and hmmer.
-If we were using in development code in the develop branches, we *would* do the following at this point: 
-```bash
-#(cd Bio-Easel/src/easel; git checkout develop;)
-#(cd infernal; git checkout develop;)
-#(cd infernal/easel; git checkout develop;)
-#(cd infernal/hmmer; git checkout develop;)
+   $ (cd Bio-Easel/src/easel; git checkout develop;)
+   $ (cd infernal; git checkout develop;)
+   $ (cd infernal/easel; git checkout develop;)
+   $ (cd infernal/hmmer; git checkout develop;)
 ```
 
 You'll also want to download the BLAST-2.9.0+ distribution with
@@ -279,11 +275,11 @@ then go over and make a new release from vadr's `develop` branch:
    $ git checkout -b release-0.2 develop
      # change version numbers to 0.2 in all .pl scripts (don't worry about those in old-scripts)
      # update version in vadr.pm
-     # also change version/date in README.txt
-     # you should also update examples in README*txt 
-     # and replace paths
+     # also change version/date in README.md and INSTALL
+     # you should also update examples in documentation/*.md
+     # and replace paths but you'll need to 'install' vadr first
+     # so you're actually using the code you're about to release
      # update vadr-install.sh to use new versions
-     # update testfiles/checkout-source.sh and testfiles/build-binaries.sh
    $ git commit -a -m "Bumps version to 0.2"
      # do and commit any other work needed to test/stabilize vadr release.
 ```
@@ -292,8 +288,8 @@ When you're finished merge the vadr release branch as follows:
 ```bash 
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.2 branch into master" release-0.2
-   $ git tag -a -m "Tags vadr 0.2 release" vadr-0.2
-   $ git push origin vadr-0.2
+   $ git tag -a -m "Tags 0.2 release" 0.2
+   $ git push origin 0.2
       # Now merge release branch back to develop...
    $ git checkout develop
    $ git merge --no-ff -m "Merges release-0.2 branch into develop" release-0.2
@@ -384,8 +380,8 @@ finishing procedure is just like a release:
     $ git checkout master              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into master" hotfix-0.04
     $ git push
-    $ git tag -a -m "Tags vadr 0.04 release" vadr-0.04
-    $ git push origin vadr-0.04
+    $ git tag -a -m "Tags 0.04 release" 0.04
+    $ git push origin 0.04
     $ git checkout develop              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into develop" hotfix-0.04
     $ git push
