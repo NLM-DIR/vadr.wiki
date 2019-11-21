@@ -276,7 +276,7 @@ then go over and make a new release from vadr's `develop` branch:
      # change version numbers to 0.2 in all .pl scripts (don't worry about those in old-scripts)
      # update version in vadr.pm
      # also change version/date in README.md and INSTALL
-     # update vadr-install.sh to use new versions
+     # update vadr-install.sh to use new versions of software AND models
      # you should also update examples in documentation/*.md
      # and replace paths but you'll need to 'install' vadr first
      # so you're actually using the code you're about to release
