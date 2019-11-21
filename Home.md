@@ -274,11 +274,12 @@ then go over and make a new release from vadr's `develop` branch:
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.2 develop
      # 3 .pl and vadr.pm, README.md, INSTALL (version and date) 
+   $ git commit -a -m "Bumps version to 0.2"
+     # do and commit any other work needed to test/stabilize vadr release.
+     # Then, when code is ready:
      # update examples in documentation/*.md (version) 
      # update vadr-install.sh (versions of all software *and* models)
      # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
-   $ git commit -a -m "Bumps version to 0.2"
-     # do and commit any other work needed to test/stabilize vadr release.
 ```
 When you're finished merge the vadr release branch as follows:
 
@@ -361,9 +362,6 @@ release branch.
    $ cd vadr
    $ git checkout -b hotfix-0.04 master                 
     # 3 .pl and vadr.pm, README.md, INSTALL (version and date) 
-    # update examples in documentation/*.md (version) 
-    # update vadr-install.sh (versions of all software *and* models)
-    # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
@@ -371,6 +369,9 @@ Now you fix the bug(s), in one or more commits. When you're done, the
 finishing procedure is just like a release:
 
 ```bash 
+     # update examples in documentation/*.md (version) 
+     # update vadr-install.sh (versions of all software *and* models)
+     # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
     $ git checkout master              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into master" hotfix-0.04
     $ git push
