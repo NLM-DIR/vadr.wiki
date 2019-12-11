@@ -107,7 +107,7 @@ And you'll want to download the VADR virus libraries:
 
 And optionally, the VADR cox1 models:
 ```bash
-   $ curl -k -L -o vadr-cox1-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-models-0.971.1-dir.tar.gz
+   $ curl -k -L -o vadr-cox1-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-i0-models-0.991.2-dir.tar.gz
    $ tar xfz vadr-cox1-models.tar.gz
    $ rm vadr-cox1-models.tar.gz
 ```
@@ -280,6 +280,7 @@ then go over and make a new release from vadr's `develop` branch:
      # update examples in documentation/*.md (version) 
      # update vadr-install.sh (versions of all software *and* models)
      # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
+   $ git commit -a -m "Bumps version to 0.2 again"
 ```
 When you're finished merge the vadr release branch as follows:
 
