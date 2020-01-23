@@ -273,7 +273,7 @@ then go over and make a new release from vadr's `develop` branch:
    $ cd vadr
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.2 develop
-     # 3 .pl and vadr.pm, README.md, INSTALL (version and date) 
+     # 3 .pl and vadr.pm, README.md, INSTALL (version and date), RELEASE-NOTES 
    $ git commit -a -m "Bumps version to 0.2"
      # do and commit any other work needed to test/stabilize vadr release.
      # Then, when code is ready:
@@ -362,7 +362,7 @@ release branch.
 ```bash 
    $ cd vadr
    $ git checkout -b hotfix-0.04 master                 
-    # 3 .pl and vadr.pm, README.md, INSTALL (version and date) 
+    # 3 .pl and vadr.pm, README.md, INSTALL (version and date), RELEASE-NOTES 
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
