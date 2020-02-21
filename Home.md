@@ -84,11 +84,11 @@ can skip this step to build the stable master branches.
 You'll also want to download the BLAST-2.9.0+ distribution with
 pre-compiled binaries either for Linux:
 ```bash
-   $ curl -k -L -o blast.tar.gz ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-linux.tar.gz
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-linux.tar.gz
 ``` 
 or for Mac/OSX:
 ```bash
-   $ curl -k -L -o blast.tar.gz ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-macosx.tar.gz
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-macosx.tar.gz
 ```
 
 And then unpack it:
@@ -100,14 +100,14 @@ And then unpack it:
 
 And you'll want to download the VADR virus libraries:
 ```bash
-   $ curl -k -L -o vadr-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-0.991.1.tar.gz
+   $ curl -k -L -o vadr-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-1.0.2-3.tar.gz
    $ tar xfz vadr-models.tar.gz
    $ rm vadr-models.tar.gz
 ```
 
 And optionally, the VADR cox1 models:
 ```bash
-   $ curl -k -L -o vadr-cox1-models.tar.gz http://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-i0-models-0.991.2-dir.tar.gz
+   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-i0-models-0.991.2-dir.tar.gz
    $ tar xfz vadr-cox1-models.tar.gz
    $ rm vadr-cox1-models.tar.gz
 ```
