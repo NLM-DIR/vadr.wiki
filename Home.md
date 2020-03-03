@@ -326,8 +326,8 @@ When the release is ready we need to merge the Bio-Easel release branches:
    $ cd ../Bio-Easel
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.06 branch into master" release-0.06
-   $ git tag -a -m "Tags Bio-Easel 0.06 release"
-   $ git push origin 0.06
+   $ git tag -a -m "Tags Bio-Easel 0.06 release" Bio-Easel-0.06
+   $ git push origin Bio-Easel-0.06
    $ git tag -a -m "Tags Bio-Easel 0.06 for vadr-0.2 release" vadr-0.2  # This records that vadr-0.2 depends on Bio-Easel 0.06
    $ git push origin vadr-0.2
        # Now merge release branch back to develop...
