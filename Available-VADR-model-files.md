@@ -21,6 +21,9 @@ installed with VADR, you will need to use use the `-m`, `-i` and
 
   * [VADR models for *Coronaviridae* RefSeqs](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT), including 2019-nCoV
     [(NC_045512)](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2/)
+    * see the `00README.txt` file included in the tarball of models for more
+      information and recommended `v-annotate.pl` commands.
+
     * ***WARNING:*** using `v-annotate.pl` with these models requires a
       ***lot*** of RAM (64Gb recommended) and you will need to add the
       option `--mxsize 64000` to your `v-annotate.pl` commands. 
