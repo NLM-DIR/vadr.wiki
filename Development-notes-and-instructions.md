@@ -42,10 +42,11 @@ VADR depends on several other repositories at github:
 * sequip
 * Bio-Easel
 * infernal
+* hmmer
 
 Further, Bio-Easel also depends on easel.
 
-vadr also requires NCBI BLAST version 2.9.0+.
+vadr also requires NCBI BLAST version 2.10.0+.
 
 To clone a vadr repository for the first time, and get it set up *for
 development* follow the steps below. 
@@ -81,35 +82,38 @@ can skip this step to build the stable master branches.
    $ (cd infernal/hmmer; git checkout develop;)
 ```
 
-You'll also want to download the BLAST-2.9.0+ distribution with
+You'll also want to download the BLAST-2.10.0+ distribution with
 pre-compiled binaries either for Linux:
 ```bash
-   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-linux.tar.gz
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.10.0/ncbi-blast-2.10.0+-x64-linux.tar.gz
 ``` 
 or for Mac/OSX:
 ```bash
-   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-macosx.tar.gz
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.10.0/ncbi-blast-2.10.0+-x64-macosx.tar.gz
 ```
 
 And then unpack it:
 ```bash
    $ tar xfz blast.tar.gz
    $ rm blast.tar.gz
-   $ mv ncbi-blast-2.9.0+ ncbi-blast
+   $ mv ncbi-blast-2.10.0+ ncbi-blast
 ```
 
 And you'll want to download the VADR virus libraries:
 ```bash
-   $ curl -k -L -o vadr-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-1.0.2-3.tar.gz
+   $ curl -k -L -o vadr-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-1.1-1.tar.gz
    $ tar xfz vadr-models.tar.gz
    $ rm vadr-models.tar.gz
+   $ curl -k -L -o vadr-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT/vadr-models-coronaviridae-1.1-1.tar.gz
+   $ tar xfz vadr-models-coronaviridae-1.1-1.tar.gz
+   $ rm vadr-models-coronaviridae-1.1-1.tar.gz
 ```
 
 And optionally, the VADR cox1 models:
 ```bash
-   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-i0-models-0.991.2-dir.tar.gz
-   $ tar xfz vadr-cox1-models.tar.gz
-   $ rm vadr-cox1-models.tar.gz
+   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-models-cox1-1.1-1.tar.gz
+   $ tar xfz vadr-models-cox1-1.1-1.tar.gz
+   $ rm vadr-models-cox1-1.1-1.tar.gz
 ```
 
 ## **steps for building** <a name="build"> </a>
@@ -139,6 +143,7 @@ export VADRINSTALLDIR=!PATH-TO-VADR-INSTALL-DIR!
 export VADRSCRIPTSDIR="$VADRINSTALLDIR/vadr"
 export VADRMODELDIR="$VADRINSTALLDIR/vadr-models"
 export VADRINFERNALDIR="$VADRINSTALLDIR/infernal/src"
+export VADRHMMERDIR="$VADRINSTALLDIR/infernal/hmmer/src"
 export VADREASELDIR="$VADRINSTALLDIR/infernal/easel/miniapps"
 export VADRBIOEASELDIR="$VADRINSTALLDIR/Bio-Easel"
 export VADRSEQUIPDIR="$VADRINSTALLDIR/sequip"
@@ -153,6 +158,7 @@ setenv VADRINSTALLDIR !PATH-TO-VADR-INSTALL-DIR!
 setenv VADRSCRIPTSDIR "$VADRINSTALLDIR/vadr"
 setenv VADRMODELDIR "$VADRINSTALLDIR/vadr-models"
 setenv VADRINFERNALDIR "$VADRINSTALLDIR/infernal/src"
+setenv VADRHMMERDIR "$VADRINSTALLDIR/infernal/hmmer/src"
 setenv VADREASELDIR "$VADRINSTALLDIR/infernal/easel/miniapps"
 setenv VADRBIOEASELDIR "$VADRINSTALLDIR/Bio-Easel"
 setenv VADRSEQUIPDIR "$VADRINSTALLDIR/sequip"
