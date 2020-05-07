@@ -4,6 +4,8 @@
 
 ## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library](#extended)
 
+## [Building new *Coronaviridae* models]
+
 ---
 ## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR:
 
@@ -389,9 +391,19 @@ change the `--mkey` option in the example command above from
 
 to
 
-`--mkey corona`.
+`--mkey corona`
 
 But be aware that changing this option will result in slower running times.
+
+## <a name="extended"> Building new *Coronaviridae* models
+
+The available *Coronaviridae* models (~30Kb) are larger than the
+maximum length (25Kb) allowed by `v-build.pl` and were built with a
+still in-development version of VADR that is not yet publicly
+available. This means that VADR users cannot currently build their own
+*Coronaviridae* models, but a future version of VADR should make this possible.
+Email eric.nawrocki@nih.gov if you have a request for a new model that you'd like
+to be created.
 
 ---
 #### Questions, comments, feature or model requests? Send a mail to eric.nawrocki@nih.gov.
