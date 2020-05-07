@@ -1,0 +1,451 @@
+* [Installation instructions for users](#install-user)
+* [Installation instructions for developers](#install-dev)
+  * [steps for initial checkout](#checkout)
+  * [steps for building](#build)
+  * [steps for setting your environment variables](#environment)
+* [git workflow](#git-workflow)
+  * [Normal development](#git-normal)
+    * [Small features: single commits can be made to `develop`](#git-small)
+    * [Big features: keeping up to date with `develop`](#git-big)
+  * [Making a release](#git-release)
+    * [Release process *without* new features in dependencies](#git-release-nodependencies)
+    * [Release process *with* new features in dependencies](#git-release-yesdependencies)
+  * [Fixing bugs: "hotfix" branches](#git-hotfix)
+  * [Summary of main principles](#git-summary)
+---
+# **Installation instructions for users** <a name="install-user"> </a>
+
+The file
+[vadr-install.sh](https://github.com/nawrockie/vadr/blob/develop/vadr-install.sh)
+is an executable shell script that will install VADR and its
+dependencies and then output important instructions for updating your
+environment variables so you can run the vadr scripts.
+
+More detailed instructions can be found in VADR's
+[install.md](https://github.com/nawrockie/vadr/blob/develop/documentation/install.md)
+
+---
+# **Installation instructions for developers** <a name="install-dev"> </a>
+
+The instructions below are relevant only to developers who wish to
+develop VADR or modify it in some way. For users interested only in
+running VADR, see the [Installation instructions for users](#install-user) above.
+The developer installation is broken down into three steps:
+* [initial checkout](#checkout)
+* [building](#build)
+* [setting environment variables](#environment)
+
+## **steps for initial checkout** <a name="checkout"> </a>
+
+VADR depends on several other repositories at github:
+
+* sequip
+* Bio-Easel
+* infernal
+
+Further, Bio-Easel also depends on easel.
+
+vadr also requires NCBI BLAST version 2.9.0+.
+
+To clone a vadr repository for the first time, and get it set up *for
+development* follow the steps below. 
+
+First, move into a directory that you want to keep all the code
+in. Below, you will define the $VADRINSTALLDIR environment variable to this
+directory. That directory is referred to as !PATH-TO-VADR-INSTALL-DIR! below:
+```bash
+   $ cd !PATH-TO-VADR-INSTALL-DIR!
+   $ git clone https://github.com/nawrockie/vadr.git
+   $ git clone https://github.com/nawrockie/sequip.git
+   $ git clone https://github.com/nawrockie/Bio-Easel.git
+   $ (cd Bio-Easel; mkdir src; cd src; git clone https://github.com/EddyRivasLab/easel.git easel)
+   $ git clone https://github.com/EddyRivasLab/infernal.git infernal
+   $ cd infernal
+   $ git clone https://github.com/EddyRivasLab/hmmer
+   $ git clone https://github.com/EddyRivasLab/easel
+```
+
+This will set you up on the `master` branches for all packages. 
+
+To do development, you'll want to now checkout the `develop` branches
+in all of the git repos you just cloned using the commands listed below. Or alternatively you
+can skip this step to build the stable master branches.
+```bash
+   $ cd !PATH-TO-VADR-INSTALL-DIR!
+   $ (cd vadr; git checkout develop;)
+   $ (cd sequip; git checkout develop;)
+   $ (cd Bio-Easel; git checkout develop;)
+   $ (cd Bio-Easel/src/easel; git checkout develop;)
+   $ (cd infernal; git checkout develop;)
+   $ (cd infernal/easel; git checkout develop;)
+   $ (cd infernal/hmmer; git checkout develop;)
+```
+
+You'll also want to download the BLAST-2.9.0+ distribution with
+pre-compiled binaries either for Linux:
+```bash
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-linux.tar.gz
+``` 
+or for Mac/OSX:
+```bash
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.9.0/ncbi-blast-2.9.0+-x64-macosx.tar.gz
+```
+
+And then unpack it:
+```bash
+   $ tar xfz blast.tar.gz
+   $ rm blast.tar.gz
+   $ mv ncbi-blast-2.9.0+ ncbi-blast
+```
+
+And you'll want to download the VADR virus libraries:
+```bash
+   $ curl -k -L -o vadr-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-1.0.2-3.tar.gz
+   $ tar xfz vadr-models.tar.gz
+   $ rm vadr-models.tar.gz
+```
+
+And optionally, the VADR cox1 models:
+```bash
+   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-cox1-i0-models-0.991.2-dir.tar.gz
+   $ tar xfz vadr-cox1-models.tar.gz
+   $ rm vadr-cox1-models.tar.gz
+```
+
+## **steps for building** <a name="build"> </a>
+
+To build Bio-Easel and infernal:
+```bash
+   $ cd !PATH-TO-VADR-INSTALL-DIR!
+   $ cd Bio-Easel
+   $ (cd src/easel; autoconf)
+   $ perl Makefile.PL
+   $ make
+   $ make test 
+   $ cd !PATH-TO-VADR-INSTALL-DIR!
+   $ cd infernal
+   $ autoconf
+   $ sh ./configure; 
+   $ make
+   $ make check
+```
+
+## **steps for setting your environment variables** <a name="environment"> </a>
+
+To set up your environment, if you use bash shell, add the following to your ~/.bashrc file:
+
+```bash
+export VADRINSTALLDIR=!PATH-TO-VADR-INSTALL-DIR!
+export VADRSCRIPTSDIR="$VADRINSTALLDIR/vadr"
+export VADRMODELDIR="$VADRINSTALLDIR/vadr-models"
+export VADRINFERNALDIR="$VADRINSTALLDIR/infernal/src"
+export VADREASELDIR="$VADRINSTALLDIR/infernal/easel/miniapps"
+export VADRBIOEASELDIR="$VADRINSTALLDIR/Bio-Easel"
+export VADRSEQUIPDIR="$VADRINSTALLDIR/sequip"
+export VADRBLASTDIR="$VADRINSTALLDIR/ncbi-blast/bin"
+export PERL5LIB="$VADRSCRIPTSDIR":"$VADRSEQUIPDIR":"$VADRBIOEASELDIR/blib/lib":"$VADRBIOEASELDIR/blib/arch":"$PERL5LIB"
+export PATH="$VADRSCRIPTSDIR":"$PATH"
+```
+or if you use C shell, add the following to your ~/.cshrc file:
+
+```bash
+setenv VADRINSTALLDIR !PATH-TO-VADR-INSTALL-DIR!
+setenv VADRSCRIPTSDIR "$VADRINSTALLDIR/vadr"
+setenv VADRMODELDIR "$VADRINSTALLDIR/vadr-models"
+setenv VADRINFERNALDIR "$VADRINSTALLDIR/infernal/src"
+setenv VADREASELDIR "$VADRINSTALLDIR/infernal/easel/miniapps"
+setenv VADRBIOEASELDIR "$VADRINSTALLDIR/Bio-Easel"
+setenv VADRSEQUIPDIR "$VADRINSTALLDIR/sequip"
+setenv VADRBLASTDIR "$VADRINSTALLDIR/ncbi-blast/bin"
+setenv PERL5LIB "$VADRSCRIPTSDIR":"$VADRSEQUIPDIR":"$VADRBIOEASELDIR/blib/lib":"$VADRBIOEASELDIR/blib/arch":"$PERL5LIB"
+setenv PATH "$VADRSCRIPTSDIR":"$PATH"
+```
+With the actual path replacing !PATH-TO-VADR-INSTALL-DIR! above.
+
+Then, source one of those files with
+```bash
+source ~/.bashrc
+```
+Or:
+```bash
+source ~/.cshrc
+```
+For information about our git workflow, read on.
+
+---
+# **git workflow**  <a name="git-workflow"> </a>
+
+VADR uses the popular git workflow that's often just called
+"git flow". Go read the [2010 blog post by Vincent
+Driessen](http://nvie.com/posts/a-successful-git-branching-model/)
+that describes it. But we use it with the difference that 
+we don't mind having feature branches on `origin`.
+
+In what follows, first we'll give concise-ish examples of the flow for normal
+development, making a release, and making a "hotfix". A summary of the
+principles and rationale follows the examples. 
+
+## **Normal development** <a name="git-normal"> </a>
+
+Generally, for any changes you make to our code, you will make on a
+*feature* branch, off of `develop`. So first you create your branch:
+
+```bash
+   $ git checkout -b myfeature develop            
+```
+
+Now you work, for however long it takes. You can make commits on your
+`myfeature` branch locally, and/or you can push your branch up to the
+origin and commit there too, as you see fit.
+
+When you're done, and you've tested your new feature, you merge it to
+`develop` (using `--no-ff`, which makes sure a clean new commit object
+gets created), and delete your feature branch:
+
+```bash
+   $ git checkout develop                     
+   $ git merge --no-ff -m "Merges myfeature branch into develop" myfeature
+   $ git branch -d myfeature
+   $ git push origin --delete myfeature
+   $ git push origin develop                  
+```
+
+### <a name="git-small"> </a> Small features: single commits can be made to `develop`
+
+Alternatively, if you're sure your change is going to be a single
+commit, you can work directly on the `develop` branch.
+
+```bash
+   $ git checkout develop                  
+     # make your changes
+   $ git commit
+   $ git push origin develop               
+```
+
+### <a name="git-big"> </a> Big features: keeping up to date with `develop`
+
+If your work on a feature is taking a long time (days, weeks...), and
+if the `develop` trunk is accumulating changes you want, you might
+want to periodically merge them in:
+
+```bash 
+   $ git checkout myfeature
+   $ git merge --no-ff -m "Merges develop branch into myfeature branch" develop           
+```
+
+________________________________________________________________
+## <a name="git-release"> </a> **Making a release**
+
+To make a release, you're going to make a *release branch* of the
+code, and of the sequip repo if you made changes there as well.
+You assign appropriate version numbers to each, test and
+stabilize. When everything is ready, you merge to `master` and tag
+that commit with the version number; then you also merge back to
+`develop`, and delete the release branch.
+
+### <a name="git-release-nodependencies"> **Release process *without* new features in dependencies** </a>
+
+For example, here's the git flow for a VADR release,
+depending on sequip and Bio-Easel. Suppose vadr is currently at
+0.16, and sequip and Bio-Easel are currently at 0.05.
+Suppose we decide this release will be
+vadr 0.2, and it does not depend on any new features in
+sequip or Bio-Easel, so we can use the last stable
+sequip and Bio-Easel releases
+as they are (this will be the head of the master sequip and
+Bio-Easel git repos, which is what you should be using unless you made
+changes in sequip or Bio-Easel). To proceed we first go over to
+sequip and Bio-Easel and just make a tag:
+
+```bash
+   $ cd ../sequip
+   $ git checkout master
+   $ git tag -a -m "Tags sequip 0.02 for vadr-0.2 release" vadr-0.2
+   $ git push origin vadr-0.2
+   $ cd ../Bio-Easel
+   $ git checkout master
+   $ git tag -a -m "Tags Bio-Easel 0.05 for vadr-0.2 release" vadr-0.2
+   $ git push origin vadr-0.2
+```
+then go over and make a new release from vadr's `develop` branch:
+
+```bash 
+   $ cd vadr
+   $ git checkout develop # only necessary if you're not already on develop
+   $ git checkout -b release-0.2 develop
+     # 3 .pl, parse_blast.pl and vadr.pm, README.md, INSTALL (version and date), RELEASE-NOTES 
+   $ git commit -a -m "Bumps version to 0.2"
+     # do and commit any other work needed to test/stabilize vadr release.
+     # Then, when code is ready:
+     # update examples in documentation/*.md (version) 
+     # update vadr-install.sh (versions of all software *and* models)
+     # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
+   $ git commit -a -m "Bumps version to 0.2 again"
+```
+When you're finished merge the vadr release branch as follows:
+
+```bash 
+   $ git checkout master
+   $ git merge --no-ff -m "Merges release-0.2 branch into master" release-0.2
+   $ git tag -a -m "Tags vadr 0.2 release" vadr-0.2
+   $ git push origin vadr-0.2
+      # Now merge release branch back to develop...
+   $ git checkout develop
+   $ git merge --no-ff -m "Merges release-0.2 branch into develop" release-0.2
+   $ git push
+   $ git branch -d release-0.2
+      # and if you had pushed release-0.2 to origin:
+   $ git push origin --delete release-0.2
+```
+
+Finally, run the `vadr-install.sh` script, and make sure the installed files work.
+
+### <a name="git-release-yesdependencies"> </a> **Release process *with* new features in dependencies**
+
+Alternatively, what if our new release depends on some new features in
+Bio-Easel (but not sequip). In this case, we
+first create a tag in sequip just like we did in the example above, but
+then we need to make a new Bio-Easel 0.06 release:
+
+```bash
+   $ cd ../Bio-Easel
+   $ git checkout develop # only necessary if you're not already on develop
+   $ git checkout -b release-0.06 develop
+     # change version numbers to 0.06; also dates, copyrights
+     # list of files with versions and dates and copyrights is in Bio-Easel/dev-README
+   $ git commit -a -m "Version number bumped to 0.06"
+     # do and commit any other work needed to test/stabilize Bio-Easel release
+```
+then go over and make the vadr release as explained above in
+   the example that bundled stable sequip 0.02
+   and Bio-Easel 0.05.
+
+When the release is ready we need to merge the Bio-Easel release branches:
+ 
+```bash 
+   $ cd ../Bio-Easel
+   $ git checkout master
+   $ git merge --no-ff -m "Merges release-0.06 branch into master" release-0.06
+   $ git tag -a -m "Tags Bio-Easel 0.06 release" Bio-Easel-0.06
+   $ git push origin Bio-Easel-0.06
+   $ git tag -a -m "Tags Bio-Easel 0.06 for vadr-0.2 release" vadr-0.2  # This records that vadr-0.2 depends on Bio-Easel 0.06
+   $ git push origin vadr-0.2
+       # Now merge release branch back to develop...
+   $ git checkout develop
+   $ git merge --no-ff -m "Merges release-0.06 branch into develop" release-0.06
+   $ git push
+   $ git branch -d release-0.06
+      # and if you had pushed release-0.06 to origin:
+   $ git push origin --delete release-0.06
+```
+
+and finally, we do the same pattern on vadr itself (see above 'When you're finished merge the vadr branch as follows')
+
+Dependencies always have a tag for their own release (Bio-Easel 0.05),
+and may have additional tags for packages that depend on them (vadr
+0.2 bundles sequip 0.02? Then there's a vadr-0.02 tag pointing to that
+sequip commit object).
+
+And really finally, test the `vadr-install.sh` script to make sure it works.
+
+________________________________________________________________
+## <a name="git-hotfix"> **Fixing bugs: "hotfix" branches** </a> 
+
+If you need to fix a critical bug and make a new release immediately,
+you create a `hotfix` release with an updated version number, and the
+hotfix release is named accordingly: for example, if we screwed up
+vadr 0.03, `hotfix-0.04` is the updated 0.04 release.
+
+A hotfix branch comes off `master`, but otherwise is much like a
+release branch.
+
+```bash 
+   $ cd vadr
+   $ git checkout -b hotfix-0.04 master                 
+    # 3 .pl, parse_blast.pl and vadr.pm, README.md, INSTALL (version and date), RELEASE-NOTES 
+   $ git commit -a -m "Version number bumped to 0.04"
+```
+
+Now you fix the bug(s), in one or more commits. When you're done, the
+finishing procedure is just like a release:
+
+```bash 
+     # update examples in documentation/*.md (version) 
+     # update vadr-install.sh (versions of all software *and* models)
+     # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
+    $ git checkout master              
+    $ git merge --no-ff -m "Merges hotfix-0.04 branch into master" hotfix-0.04
+    $ git push
+    $ git tag -a -m "Tags vadr 0.04 release" vadr-0.04
+    $ git push origin vadr-0.04
+    $ git checkout develop              
+    $ git merge --no-ff -m "Merges hotfix-0.04 branch into develop" hotfix-0.04
+    $ git push
+    $ git branch -d hotfix-0.04
+      # and if you had pushed hotfix-0.04 to origin:
+    $ git push origin --delete hotfix-0.04
+```
+
+And make a tag in all the dependencies: 
+
+```bash
+   $ cd ../sequip
+   $ git checkout master
+   $ git tag -a -m "Tags sequip 0.02 for vadr-0.04 release" vadr-0.04
+   $ git push origin vadr-0.04
+   $ cd ../Bio-Easel
+   $ git checkout master
+   $ git tag -a -m "Tags Bio-Easel 0.05 for vadr-0.04 release" vadr-0.04
+   $ git push origin vadr-0.04
+```
+And finally, test the `vadr-install.sh` script to make sure it works.
+___
+
+## <a name="git-summary"> **Summary of main principles** </a>
+
+There are two long-lived vadr branches: `origin/master`, and `origin/develop`. All other branches
+have limited lifetimes.
+
+`master` is stable.  Every commit object on `master` is a tagged
+release, and vice versa.
+
+`develop` is for ongoing development destined to be in the next
+release. `develop` should be in a _close-to-release_ state. Another
+package (e.g. vadr) may need to create a release of a downstream
+dependency (e.g. sequip) at short notice. Therefore, commit objects on
+`develop` are either small features in a single commit, or a merge of
+a finished feature branch.
+
+We make a *feature branch* off `develop` for any nontrivial new work --
+anything that you aren't sure will be a single commit on `develop`. A
+feature branch:
+ * comes from `develop`
+ * is named anything informative (except `master`, `develop`, `hotfix-*` or `release-*`)
+ * is merged back to `develop` (and deleted) when you're done
+ * is deleted once merged
+
+We make a *release branch* off `develop` when we're making a release.
+A release branch:
+ * comes from `develop`
+ * is named `release-<version>`, such as `release-1.2`
+ * first commit on the hotfix branch consists of bumping version/date/copyright
+ * is merged to `master` when you're done, and that new commit gets
+   tagged as a release
+ * is then merged back to `develop` too
+ * is deleted once merged
+
+We make a *hotfix branch* off `master` for a critical immediate fix to
+the current release. A hotfix branch:
+ * comes from `master`
+ * is named `hotfix-<version>`, such as `hotfix-1.2.1`
+ * first commit on the hotfix branch consists of bumping version/date/copyright
+ * is merged back to `master` when you're done, and that new commit
+   object gets tagged as a release.
+ * is then merged back to `develop` too
+ * is deleted once merged
+
+---
+#### The text above was borrowed and modified with permission from Sean Eddy, from the HMMER github repository.
+
+---
+#### Questions, comments or feature requests? Send a mail to eric.nawrocki@nih.gov.
