@@ -1,5 +1,3 @@
-## Available VADR model files
-
 You can download pre-built models to use to validate and annotate
 viruses or cox1 genes as listed below. ***Importantly***, to use a set
 of models other than the default set that is installed with VADR, you
@@ -7,21 +5,19 @@ will need to use either the `--mdir` and `--mkey` options to
 `v-annotate.pl` as shown in the SARS-CoV-2 example here, or with some
 combination of the `-m`, `-a`, `-i`, `-n`, and `-x` options. Those
 options are described more
-[here](documentation/annotate.md#options-modelfiles).
+[here](https://github.com/nawrockie/vadr/blob/master/documentation/annotate.md#v-annotatepl-options-related-to-model-files)
 
 ### [SARS-CoV-2 and other *Coronaviridae* RefSeq VADR models](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
 
-    * see the `00README.txt` file included in the tarball of models for more
-      information and recommended `v-annotate.pl` commands.
-
-    * ***WARNING:*** using `v-annotate.pl` with these models requires a
-      ***lot*** of RAM (64Gb recommended) and you will need to add the
-      option `--mxsize 64000` to your `v-annotate.pl` commands. 
-    
-    * these models (~30Kb) are larger than the maximum length (25Kb)
-      allowed by `v-build.pl` and were built with a still
-      in-development version of VADR that is not yet publicly
-      available.
+* [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
+* see the `00README.txt` file included in the tarball of models for more information and recommended `v-annotate.pl` commands.
+* ***WARNING:*** using `v-annotate.pl` with these models requires a
+  ***lot*** of RAM (64Gb recommended) and you will need to add the
+  option `--mxsize 64000` to your `v-annotate.pl` commands. 
+* these models (~30Kb) are larger than the maximum length (25Kb)
+  allowed by `v-build.pl` and were built with a still
+  in-development version of VADR that is not yet publicly
+  available.
 
 ### [VADR models for Norovirus and Dengue virus
     RefSeqs](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT)
