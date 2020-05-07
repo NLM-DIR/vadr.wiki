@@ -1,6 +1,6 @@
 ### [How to annotate SARS-CoV-2 sequences with VADR](#howto)
 
-### [Walkthrough example annotation of SARS-CoV-2 sequences](#example)
+### [Example annotation of SARS-CoV-2 sequences](#example)
 
 ### [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library](#extended)
 
@@ -35,29 +35,17 @@ sequences can be downloaded
 
 For this example, the coronavirus model directory is in `/usr/local/vadr-models-corona-1.1-1`
 and the `sars-cov2.3.fa` sequence file is in the current directory, and we will create a new directory called `my3`
-in which output files will be created.
+into which output files will be written.
 
-To annotate these sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command:
+To annotate these sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
 
 ```
 v-annotate.pl -s -r --lowsimterm 2 --mxsize 64000 --mdir /usr/local/vadr-models-corona-1.1-1 --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 sars-cov2.3.fa my3
 ```
 
-The options used are briefly explained below. More information can be found [here](https://github.com/nawrockie/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options), and the `-s` and `-r` options are explained more below as well. 
+The options used are explained [below](#exampleoptions).
 
-|option|explanation|
-|------|-----------|
-|`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment |
-|`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
-|`--lowsimterm 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the sequence terminii to `2` nt |
-|`--mxsize 64000` | set the maximum allowed dynamic programming matrix size for the cmalign program to 64Gb|
-| `--mkey NC_045512` | use the model files with prefix `NC_045512` in the directory from `--mdir` |
-| `--mdir /usr/local/vadr-models-corona-1.1-1` | specify that the models to use are in directory /usr/local/vadr-models-corona-1.1-2 |
-| `--fstlowthr 0.0` | specify that all possible frameshifts are reported as alerts (minimum average posterior probability of `0.0`) |
-| `--alt_fail lowscore,fsthicnf,fstlocnf` | specify that lowscore and frameshirt alerts (fsthicnf,fstlocnf) cause a sequence to fail | 
-| `--lowsc 0.75` | specify that a sequence with average per-nucleotide bit score below 0.75 trigger a lowscore alert |
-
-You should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
+When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
 # v-annotate.pl :: classify and annotate sequences using a CM library
 # VADR 1.1 (May 2020)
@@ -209,8 +197,80 @@ from [here](https://github.com/nawrockie/vadr/blob/master/README.md#vadr-documen
 or the VADR 1.0 paper, available on bioRxiv
 (https://www.biorxiv.org/content/10.1101/852657v2).
 
-## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than
-   SARS-CoV-2 using an extended vadr model library
+### <a name="exampleoptions"></a>Explanation of options used in example command
+
+The options used in the above command are the recommended set of
+options for SARS-CoV-2 annotation because they are currently (as of
+May 7, 2020) being used by NCBI sequence indexers when they evaluate
+an incoming SARS-CoV-2 sequence submission.  The options are each briefly
+explained in the table below. More information can be found
+[here](https://github.com/nawrockie/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
+and the `-s` and `-r` options are explained more below as well.
+
+|option|explanation|
+|------|-----------|
+|`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
+|`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment |
+|`--lowsimterm 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the sequence terminii to `2` nt |
+|`--mxsize 64000` | set the maximum allowed dynamic programming matrix size for the cmalign program to 64Gb|
+| `--mkey NC_045512` | use the model files with prefix `NC_045512` in the directory from `--mdir` |
+| `--mdir /usr/local/vadr-models-corona-1.1-1` | specify that the models to use are in directory /usr/local/vadr-models-corona-1.1-2 |
+| `--fstlowthr 0.0` | specify that all possible frameshifts are reported as alerts (minimum average posterior probability of `0.0`) |
+| `--alt_fail lowscore,fsthicnf,fstlocnf` | specify that lowscore and frameshirt alerts (fsthicnf,fstlocnf) cause a sequence to fail | 
+| `--lowsc 0.75` | specify that a sequence with average per-nucleotide bit score below 0.75 trigger a lowscore alert |
+
+Two important options are the `-s` and `-r` options. 
+and 
+
+### <a name="exampleoptions"></a>The `-r` option
+
+Briefly, the `-r` option replaces stretches of Ns in the input sequences with
+the expected nucleotides from the RefSeq.  Be cautious, this strategy
+actually replaces Ns in your sequence prior to determination of
+annotation, if this is not what you want to do, then do not use
+`-r`. Using `-r` is the current (as of May 7, 2020) practice for NCBI
+indexers analyzing incombing SARS-CoV-2 sequences, which is why it is
+included as a recommended option here.
+More information on `-r`, including information on other related options is
+[here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#-v-annotatepl-options-related-to-replacing-ns-with-expected-nucleotides).
+
+The second sequence in the `sars-cov2.3.fa` file includes `344` Ns,
+most of which occured as consecutive stretches of 36 and 290 Ns in two
+regions, from sequence positions `11487-11522` and `19237-19526`.
+With the `-r` option, `v-annotate.pl` replaces the Ns in these two stretches with the
+corresponding 'expected' nucleotides from the NC_045512 RefSeq, and then determines annotation
+with that doctored sequence. Some information on Ns in each sequence, and which ones were replaced is output to a file with suffix `.rpn` 
+(format described [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/formats.md#explanation-of-rpn-suffixed-output-files).
+For the example above, the `my3.vadr.rpn` file looks like this:
+```
+#seq  seq                       seq                   num_Ns  num_Ns  fract_Ns  ngaps  ngaps  ngaps    ngaps    ngaps      nnt      nnt  replaced_coords      
+#idx  name                      len  model      p/f      tot      rp        rp    tot    int     rp  rp-full  rp-part  rp-full  rp-part  seq(S),mdl(M),#rp(N);
+#---  ----------------------  -----  ---------  ----  ------  ------  --------  -----  -----  -----  -------  -------  -------  -------  ---------------------
+1     MT159720.1              29882  NC_045512  PASS       0       0         -      0      0      0        0        0        0        0  -                    
+2     MT308693.1              29788  NC_045512  PASS     344     326     0.948      2      2      2        2        0      326        0  S:11487..11522,M:11536..11571,N:36/36;S:19237..19526,M:19286..19575,N:290/290;
+3     MT159720.1/1406-G-to-T  29882  NC_045512  FAIL       0       0         -      0      0      0        0        0        0        0  -                    
+```
+
+### <a name="exampleoptions"></a>The `-s` option
+
+The `-s` option speeds up `v-annotate.pl` by identifying the maximum
+length ungapped alignment region using blastn, and fixing that part of
+the alignment to accelerate the usually much slower alignment step.
+This heuristic works particularly well for many SARS-CoV-2 sequences
+that are highly similar (\~99% identical) to the RefSeq NC_045512.  If
+we run the example command without `-s`, it would require several
+minutes per sequence instead of several seconds per sequence. When
+`-s` is used an additional output file with suffix `.sda` is output
+with information on the ungapped region used to accelerate alignment,
+with format described
+[here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/formats.md#explanation-of-sda-suffixed-output-files)
+More information on `-s`, including information on other related
+options is
+[here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#v-annotatepl-options-related-to-blastn-derived-seeded-alignment-acceleration).
+
+## <a name="extended"> Identifying and annotating *Coronaviridae*
+   sequences other than SARS-CoV-2 using an extended vadr model
+   library
 
 ---
 #### Questions, comments, feature or model requests? Send a mail to eric.nawrocki@nih.gov.
