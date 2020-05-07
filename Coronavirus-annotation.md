@@ -20,7 +20,7 @@
    below (careful, the command is long so you will likely have to scroll to the right to view the entire command):
 
 ```
-v-annotate.pl -r -s --lowsimterm 2 --mxsize 64000 --mdir <coronavirus-models-dir-path> --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl -r -s --nomisc --lowsimterm 2 --mxsize 64000 --mdir <coronavirus-models-dir-path> --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
@@ -40,7 +40,7 @@ into which output files will be written.
 To annotate these sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
 
 ```
-v-annotate.pl -s -r --lowsimterm 2 --mxsize 64000 --mdir /usr/local/vadr-models-corona-1.1-1 --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 sars-cov2.3.fa my3
+v-annotate.pl -r -s --nomisc --lowsimterm 2 --mxsize 64000 --mdir /usr/local/vadr-models-corona-1.1-1 --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 sars-cov2.3.fa my3
 ```
 
 The options used are explained [below](#exampleoptions).
@@ -63,6 +63,7 @@ When you execute the above command, you should see output similar to the followi
 # specify that alert codes in <s> cause FAILure:                                       lowscore,fsthicnf,fstlocnf [--alt_fail]
 # .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':       NC_045512 [--mkey]
 # model files are in directory <s>, not in $VADRMODELDIR:                              /Users/nawrockie/Dropbox/work/notebook/20_0505_vadr_1p1_release/vadr-models-corona-1.1-1 [--mdir]
+# in feature table, never change feature type to misc_feature:                         yes [--nomisc]
 # lowscore/LOW_SCORE bits per nucleotide threshold is <x>:                             0.75 [--lowsc]
 # lowsim{5s,5f,3s,3f}/LOW_{FEATURE}_SIMILARITY_{START,END} minimum length is <n>:      2 [--lowsimterm]
 # fstlocnf/POSSIBLE_FRAMESHIFT_LOW_CONF minimum average probability for alert is <x>:  0.0 [--fstlowthr]
@@ -157,36 +158,134 @@ and `my3.vadr.fail.list` lists the one sequence that failed:
 MT159720.1/1406-G-to-T
 ```
 
-The third sequence `MT159720.1/1406-G-to-T` is identical to the first
+For the two sequences that passed, the annotation is available in the output `my3.vadr.pass.tbl` file and for the sequence that failed
+the annotation is in the `my3.vadr.fail.tbl` file.
+
+`my.vadr.pass.tbl`: (with the middle of the table for each sequence removed for brevity)
+```
+>Feature MT159720.1
+266	21555	gene
+			gene	ORF1ab
+266	13468	CDS
+13468	21555
+			product	ORF1ab polyprotein
+			exception	ribosomal slippage
+			protein_id	MT159720.1_1
+266	13483	CDS
+			product	ORF1a polyprotein
+			protein_id	MT159720.1_2
+266	805	mat_peptide
+			product	leader protein
+			protein_id	MT159720.1_1
+
+...snip...
+
+28274	29533	gene
+			gene	N
+28274	29533	CDS
+			product	nucleocapsid phosphoprotein
+			protein_id	MT159720.1_11
+29558	29674	gene
+			gene	ORF10
+29558	29674	CDS
+			product	ORF10 protein
+			protein_id	MT159720.1_12
+29609	29644	stem_loop
+			note	Coronavirus 3' UTR pseudoknot stem-loop 1
+29629	29657	stem_loop
+			note	Coronavirus 3' UTR pseudoknot stem-loop 2
+29728	29768	stem_loop
+			note	Coronavirus 3' stem-loop II-like motif (s2m)
+>Feature MT308693.1
+217	21506	gene
+			gene	ORF1ab
+217	13419	CDS
+13419	21506
+			product	ORF1ab polyprotein
+			exception	ribosomal slippage
+			protein_id	MT308693.1_1
+217	13434	CDS
+			product	ORF1a polyprotein
+			protein_id	MT308693.1_2
+217	756	mat_peptide
+			product	leader protein
+			protein_id	MT308693.1_1
+
+...snip...
+
+28225	29484	gene
+			gene	N
+28225	29484	CDS
+			product	nucleocapsid phosphoprotein
+			protein_id	MT308693.1_11
+29509	29625	gene
+			gene	ORF10
+29509	29625	CDS
+			product	ORF10 protein
+			protein_id	MT308693.1_12
+29560	29595	stem_loop
+			note	Coronavirus 3' UTR pseudoknot stem-loop 1
+29580	29608	stem_loop
+			note	Coronavirus 3' UTR pseudoknot stem-loop 2
+29679	29719	stem_loop
+			note	Coronavirus 3' stem-loop II-like motif (s2m)
+
+```
+
+`my.vadr.fail.tbl` (with the middle removed for brevity):
+```
+>Feature MT159720.1/1406-G-to-T
+266	21555	gene
+			gene	ORF1ab
+266	13468	CDS
+13468	21555
+			product	ORF1ab polyprotein
+			exception	ribosomal slippage
+			protein_id	MT159720.1/1406-G-to-T_1
+266	13483	CDS
+			product	ORF1a polyprotein
+			protein_id	MT159720.1/1406-G-to-T_2
+266	805	mat_peptide
+			product	leader protein
+			protein_id	MT159720.1/1406-G-to-T_1
+
+...snip...
+
+29629	29657	stem_loop
+			note	Coronavirus 3' UTR pseudoknot stem-loop 2
+29728	29768	stem_loop
+			note	Coronavirus 3' stem-loop II-like motif (s2m)
+
+Additional note(s) to submitter:
+ERROR: CDS_HAS_STOP_CODON: (ORF1ab polyprotein) in-frame stop codon exists 5' of stop position predicted by homology to reference [revised to 266..1408 (stop shifted 20147 nt)]
+ERROR: CDS_HAS_STOP_CODON: (ORF1ab polyprotein) stop codon in protein-based alignment [stop codon(s) end at position(s) 1143]
+ERROR: CDS_HAS_STOP_CODON: (ORF1a polyprotein) in-frame stop codon exists 5' of stop position predicted by homology to reference [revised to 266..1408 (stop shifted 12075 nt)]
+ERROR: CDS_HAS_STOP_CODON: (ORF1a polyprotein) stop codon in protein-based alignment [stop codon(s) end at position(s) 1408]
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (leader protein) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp2) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp3) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp4) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (3C-like proteinase) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp6) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp7) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp8) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp9) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp10) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (RNA-dependent RNA polymerase) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (helicase) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (3'-to-5' exonuclease) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (endoRNAse) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (2'-O-ribose methyltransferase) mat_peptide may not be translated because its parent CDS has a problem
+ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp11) mat_peptide may not be translated because its parent CDS has a problem
+```
+
+Feature table format is described at https://www.ncbi.nlm.nih.gov/Sequin/table.html.
+
+Note that the end of the `fail.tbl` file lists ERRORs for `MT159720.1/1406-G-to-T`, the third sequence in the input file, 
+which is identical to the first
 one `MT159720.1` with position `1406` changed from a `G` to a `T` to
 purposefully introduce an early stop codon for purposes of this example.
-
-Early stop codons are one reason a sequence can fail. To the *alerts* reported for these sequences, look at the `my3.vadr.alt.list` file:
-```
-#sequence	error	feature	error-description
-MT159720.1/1406-G-to-T	CDS_HAS_STOP_CODON	ORF1ab polyprotein	in-frame stop codon exists 5' of stop position predicted by homology to reference [revised to 266..1408 (stop shifted 20147 nt)]
-MT159720.1/1406-G-to-T	CDS_HAS_STOP_CODON	ORF1ab polyprotein	stop codon in protein-based alignment [stop codon(s) end at position(s) 1143]
-MT159720.1/1406-G-to-T	CDS_HAS_STOP_CODON	ORF1a polyprotein	in-frame stop codon exists 5' of stop position predicted by homology to reference [revised to 266..1408 (stop shifted 12075 nt)]
-MT159720.1/1406-G-to-T	CDS_HAS_STOP_CODON	ORF1a polyprotein	stop codon in protein-based alignment [stop codon(s) end at position(s) 1408]
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	leader protein	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp2	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp3	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp4	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	3C-like proteinase	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp6	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp7	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp8	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp9	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp10	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	RNA-dependent RNA polymerase	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	helicase	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	3'-to-5' exonuclease	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	endoRNAse	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	2'-O-ribose methyltransferase	mat_peptide may not be translated because its parent CDS has a problem
-MT159720.1/1406-G-to-T	PEPTIDE_TRANSLATION_PROBLEM	nsp11	mat_peptide may not be translated because its parent CDS has a problem
-```
-
-All of these alerts are for `MT159720.1/1406-G-to-T`. Note the
+Early stop codons are one reason a sequence can fail.  Note the
 `CDS_HAS_STOP_CODON` errors. The `PEPTIDE_TRANSLATION_PROBLEM` occur
 for the mature peptide features which are derived from the two CDS
 that have errors.
@@ -205,12 +304,13 @@ May 7, 2020) being used by NCBI sequence indexers when they evaluate
 an incoming SARS-CoV-2 sequence submission.  The options are each briefly
 explained in the table below. More information can be found
 [here](https://github.com/nawrockie/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
-and the `-s` and `-r` options are explained more below as well.
+and the `-s` and `-r` options are explained more below the table as well.
 
 |option|explanation|
 |------|-----------|
 |`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
 |`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment |
+|`--nomisc | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
 |`--lowsimterm 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the sequence terminii to `2` nt |
 |`--mxsize 64000` | set the maximum allowed dynamic programming matrix size for the cmalign program to 64Gb|
 | `--mkey NC_045512` | use the model files with prefix `NC_045512` in the directory from `--mdir` |
@@ -219,29 +319,26 @@ and the `-s` and `-r` options are explained more below as well.
 | `--alt_fail lowscore,fsthicnf,fstlocnf` | specify that lowscore and frameshirt alerts (fsthicnf,fstlocnf) cause a sequence to fail | 
 | `--lowsc 0.75` | specify that a sequence with average per-nucleotide bit score below 0.75 trigger a lowscore alert |
 
-Two important options are the `-s` and `-r` options. 
-and 
-
 ### <a name="exampleoptions"></a>The `-r` option
 
-Briefly, the `-r` option replaces stretches of Ns in the input sequences with
-the expected nucleotides from the RefSeq.  Be cautious, this strategy
+The `-r` option replaces stretches of Ns in the input sequences with
+the expected nucleotides from the RefSeq.  Be cautious, as this strategy
 actually replaces Ns in your sequence prior to determination of
-annotation, if this is not what you want to do, then do not use
+annotation. If this is not what you want to do, then do not use
 `-r`. Using `-r` is the current (as of May 7, 2020) practice for NCBI
 indexers analyzing incombing SARS-CoV-2 sequences, which is why it is
 included as a recommended option here.
 More information on `-r`, including information on other related options is
 [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#-v-annotatepl-options-related-to-replacing-ns-with-expected-nucleotides).
 
-The second sequence in the `sars-cov2.3.fa` file includes `344` Ns,
-most of which occured as consecutive stretches of 36 and 290 Ns in two
-regions, from sequence positions `11487-11522` and `19237-19526`.
+The second sequence in the `sars-cov2.3.fa` file includes 344 Ns,
+most of which are contained within consecutive stretches of 36 and 290 Ns in two
+regions, from sequence positions 11487-11522 and 19237-19526.
 With the `-r` option, `v-annotate.pl` replaces the Ns in these two stretches with the
 corresponding 'expected' nucleotides from the NC_045512 RefSeq, and then determines annotation
-with that doctored sequence. Some information on Ns in each sequence, and which ones were replaced is output to a file with suffix `.rpn` 
-(format described [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/formats.md#explanation-of-rpn-suffixed-output-files).
-For the example above, the `my3.vadr.rpn` file looks like this:
+with that doctored sequence. Some information on the Ns in each sequence including on those that were replaced is output to a file with suffix `.rpn` 
+(format described [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/formats.md#explanation-of-rpn-suffixed-output-files)).
+For the example above, the `my3.vadr.rpn` file looks like this (scroll to right to see full file):
 ```
 #seq  seq                       seq                   num_Ns  num_Ns  fract_Ns  ngaps  ngaps  ngaps    ngaps    ngaps      nnt      nnt  replaced_coords      
 #idx  name                      len  model      p/f      tot      rp        rp    tot    int     rp  rp-full  rp-part  rp-full  rp-part  seq(S),mdl(M),#rp(N);
@@ -255,15 +352,13 @@ For the example above, the `my3.vadr.rpn` file looks like this:
 
 The `-s` option speeds up `v-annotate.pl` by identifying the maximum
 length ungapped alignment region using blastn, and fixing that part of
-the alignment to accelerate the usually much slower alignment step.
+the alignment to accelerate the usually much slower cmalign alignment step.
 This heuristic works particularly well for many SARS-CoV-2 sequences
 that are highly similar (\~99% identical) to the RefSeq NC_045512.  If
-we run the example command without `-s`, it would require several
+we run the above example command without `-s`, it would require several
 minutes per sequence instead of several seconds per sequence. When
-`-s` is used an additional output file with suffix `.sda` is output
-with information on the ungapped region used to accelerate alignment,
-with format described
-[here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/formats.md#explanation-of-sda-suffixed-output-files)
+`-s` is used, an additional output file with suffix `.sda` is output
+(format described [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/formats.md#explanation-of-sda-suffixed-output-files)).
 More information on `-s`, including information on other related
 options is
 [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#v-annotatepl-options-related-to-blastn-derived-seeded-alignment-acceleration).
