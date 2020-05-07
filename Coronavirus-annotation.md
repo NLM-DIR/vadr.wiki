@@ -334,13 +334,15 @@ and the `-s` and `-r` options are explained more below the table as well.
 ### <a name="exampleoptions"></a>The `-r` option
 
 The `-r` option replaces stretches of Ns in the input sequences with
-the expected nucleotides from the RefSeq.  Be cautious, as this strategy
-actually replaces Ns in your sequence prior to determination of
-annotation. If this is not what you want to do, then do not use
+the expected nucleotides from the RefSeq.  Be cautious, as this
+strategy actually replaces Ns in your sequence prior to determination
+of annotation. If this is not what you want to do, then do not use
 `-r`. Using `-r` is the current (as of May 7, 2020) practice for NCBI
-indexers analyzing incombing SARS-CoV-2 sequences, which is why it is
-included as a recommended option here.
-More information on `-r`, including information on other related options is
+indexers analyzing incoming SARS-CoV-2 sequences, which is why it is
+included as a recommended option here. By doing this the Ns are
+assumed to be the 'expected' sequence in the corresponding regions for
+purposes of annotation.  More information on `-r`, including
+information on other related options is
 [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#-v-annotatepl-options-related-to-replacing-ns-with-expected-nucleotides).
 
 The second sequence in the `sars-cov2.3.fa` file includes 344 Ns,
@@ -359,6 +361,20 @@ For the example above, the `my3.vadr.rpn` file looks like this (scroll to right 
 2     MT308693.1              29788  NC_045512  PASS     344     326     0.948      2      2      2        2        0      326        0  S:11487..11522,M:11536..11571,N:36/36;S:19237..19526,M:19286..19575,N:290/290;
 3     MT159720.1/1406-G-to-T  29882  NC_045512  FAIL       0       0         -      0      0      0        0        0        0        0  -                    
 ```
+
+If we run the above command without `-r`, the Ns are not replaced and the `MT308693.1` sequence fails, because the N regions trigger alerts/errors
+to be reported. Specifically the following three errors are reported in the `fail.tbl` file, amongst other `PEPTIDE_TRANSLATION_PROBLEM` errors for mature peptides:
+
+```
+ERROR: LOW_FEATURE_SIMILARITY: (ORF1ab) region within annotated feature lacks significant similarity [36 nt overlap b/t low similarity region (11487..11522) and annotated feature (217..21506), strand: +]
+ERROR: LOW_FEATURE_SIMILARITY: (ORF1ab) region within annotated feature lacks significant similarity [290 nt overlap b/t low similarity region (19237..19526) and annotated feature (217..21506), strand: +]
+ERROR: INDEFINITE_ANNOTATION_END: (ORF1ab polyprotein) protein-based alignment does not extend close enough to nucleotide-based alignment 3' endpoint [2271 > 8 (strand:+ CM:21506 blastx:21506 - 2271, valid stop codon in CM prediction)]
+```
+
+Note that the regions that are causing the `LOW_FEATURE_SIMILARITY`
+errors are stretches of Ns. Using `-r` allows sequences like this that
+fail only due to the Ns, to pass, and sometimes changes their
+annotation.
 
 ### <a name="exampleoptions"></a>The `-s` option
 
