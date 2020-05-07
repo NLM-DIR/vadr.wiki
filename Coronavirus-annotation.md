@@ -2,7 +2,7 @@
 
 ## [Example annotation of SARS-CoV-2 sequences](#example)
 
-## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library](#extended)
+## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library](#extended)
 
 ## [Building new *Coronaviridae* models](#build)
 
@@ -375,7 +375,7 @@ More information on `-s`, including information on other related
 options is
 [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#v-annotatepl-options-related-to-blastn-derived-seeded-alignment-acceleration).
 
-## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library
+## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library
 
 The set of coronavirus vadr models downloaded in step 1 at the top of this page from [this FTP page](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT) includes 54 other *Coronaviridae*
 RefSeqs, besides the SARS-CoV-2 NC_045512 RefSeq.
