@@ -10,7 +10,7 @@ SARS-CoV-2 example here, or with some combination of the `-m`, `-a`,
 ---
 ## **SARS-CoV-2 and other *Coronaviridae* RefSeq VADR models**
 
-* see (https://github.com/nawrockie/vadr/wiki/Coronavirus-annotation) for instructions and example usage
+* See the [SARS-CoV-2 instruction page](https://github.com/nawrockie/vadr/wiki/Coronavirus-annotation) for instructions and example usage.
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
 * these models (~30Kb) are larger than the maximum length (25Kb)
   allowed by `v-build.pl` and were built with a still
