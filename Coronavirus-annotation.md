@@ -4,7 +4,7 @@
 
 ## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library](#extended)
 
-## [Building new *Coronaviridae* models]
+## [Building new *Coronaviridae* models](#build)
 
 ---
 ## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR:
@@ -395,7 +395,7 @@ to
 
 But be aware that changing this option will result in slower running times.
 
-## <a name="extended"> Building new *Coronaviridae* models
+## <a name="build"> Building new *Coronaviridae* models
 
 The available *Coronaviridae* models (~30Kb) are larger than the
 maximum length (25Kb) allowed by `v-build.pl` and were built with a
