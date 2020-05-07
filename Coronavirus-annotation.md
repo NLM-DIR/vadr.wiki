@@ -362,8 +362,11 @@ For the example above, the `my3.vadr.rpn` file looks like this (scroll to right 
 3     MT159720.1/1406-G-to-T  29882  NC_045512  FAIL       0       0         -      0      0      0        0        0        0        0  -                    
 ```
 
-If we run the above command without `-r`, the Ns are not replaced and the `MT308693.1` sequence fails, because the N regions trigger alerts/errors
-to be reported. Specifically the following three errors are reported in the `fail.tbl` file, amongst other `PEPTIDE_TRANSLATION_PROBLEM` errors for mature peptides:
+If we run the above command without `-r`, the Ns are not replaced and
+the `MT308693.1` sequence fails because the N regions trigger
+alerts/errors to be reported. Specifically, the following three errors
+are reported in the `fail.tbl` file, amongst other
+`PEPTIDE_TRANSLATION_PROBLEM` errors for mature peptides (not shown):
 
 ```
 ERROR: LOW_FEATURE_SIMILARITY: (ORF1ab) region within annotated feature lacks significant similarity [36 nt overlap b/t low similarity region (11487..11522) and annotated feature (217..21506), strand: +]
@@ -372,9 +375,10 @@ ERROR: INDEFINITE_ANNOTATION_END: (ORF1ab polyprotein) protein-based alignment d
 ```
 
 Note that the regions that are causing the `LOW_FEATURE_SIMILARITY`
-errors are stretches of Ns. Using `-r` allows sequences like this that
-fail only due to the Ns, to pass, and sometimes changes their
-annotation.
+errors are stretches of Ns. Using `-r` allows some sequences like this that
+only fail due to the Ns to pass, and sometimes changes their
+annotation to be more accurate (based on the assumption that the replaced Ns
+represent the expected nucleotides at the corresponding positions).
 
 ### <a name="exampleoptions"></a>The `-s` option
 
