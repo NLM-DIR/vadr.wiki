@@ -1,8 +1,8 @@
-### [How to annotate SARS-CoV-2 sequences with VADR](#howto)
+## [How to annotate SARS-CoV-2 sequences with VADR](#howto)
 
-### [Example annotation of SARS-CoV-2 sequences](#example)
+## [Example annotation of SARS-CoV-2 sequences](#example)
 
-### [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library](#extended)
+## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library](#extended)
 
 ---
 ## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with vadr:
@@ -17,7 +17,11 @@
 
 3. Run the `v-annotate.pl` program on an input fasta file with
    SARS-CoV-2 sequences using the recommended command and options
-   below (careful, the command is long so you will likely have to scroll to the right to view the entire command):
+   below (careful, the command is long so you will likely have to scroll to the right to view the entire command).
+   ***NOTE: It is recommended you run the command below on a machine with 64 Gb of RAM or more.
+   In practice, less RAM is often okay (I was able to analyze all ~2000 current GenBank SARS-CoV-2 sequences on my laptop with 16Gb),
+   but in the worst case (a highly divergent sequence from the NC_045512 RefSeq), 64Gb could be required.***
+
 
 ```
 v-annotate.pl -r -s --nomisc --lowsimterm 2 --mxsize 64000 --mdir <coronavirus-models-dir-path> --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 <fasta-file-to-annotate> <output-directory-to-create>
@@ -123,7 +127,9 @@ And finally a long list of the output files created (truncated for brevity):
 # model NC_045512 feature gene#1 predicted seqs saved in:                                    my3.vadr.NC_045512.gene.1.fa
 # model NC_045512 feature CDS#1 predicted seqs saved in:                                     my3.vadr.NC_045512.CDS.1.fa
 # model NC_045512 feature CDS#2 predicted seqs saved in:                                     my3.vadr.NC_045512.CDS.2.fa
+
 ...snip...
+
 # per-sequence tabular annotation summary file saved in:                                     my3.vadr.sqa
 # per-sequence tabular classification summary file saved in:                                 my3.vadr.sqc
 # per-feature tabular summary file saved in:                                                 my3.vadr.ftr
@@ -285,7 +291,7 @@ Note that the end of the `fail.tbl` file lists ERRORs for `MT159720.1/1406-G-to-
 which is identical to the first
 one `MT159720.1` with position `1406` changed from a `G` to a `T` to
 purposefully introduce an early stop codon for purposes of this example.
-Early stop codons are one reason a sequence can fail.  Note the
+Early stop codons are one reason a sequence can fail. Note the
 `CDS_HAS_STOP_CODON` errors. The `PEPTIDE_TRANSLATION_PROBLEM` occur
 for the mature peptide features which are derived from the two CDS
 that have errors.
