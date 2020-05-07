@@ -5,9 +5,9 @@
 ## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library](#extended)
 
 ---
-## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with vadr:
+## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR:
 
-1. Download and install the latest version of vadr, following the
+1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/nawrockie/vadr/blob/vadr-1.0/documentation/install.md)
 
 2. Download the latest coronavirus vadr models (gzipped tarball) from this [FTP
@@ -17,9 +17,9 @@
 
 3. Run the `v-annotate.pl` program on an input fasta file with
    SARS-CoV-2 sequences using the recommended command and options
-   below (careful, the command is long so you will likely have to scroll to the right to view the entire command).
+   below (the command is long so you will likely have to scroll to the right to view the entire command).
    ***NOTE: It is recommended you run the command below on a machine with 64 Gb of RAM or more.
-   In practice, less RAM is often okay (I was able to analyze all ~2000 current GenBank SARS-CoV-2 sequences on my laptop with 16Gb),
+   In practice, less RAM is often okay (I can succcessfully run `v-annotate.pl` for all ~2000 current GenBank SARS-CoV-2 sequences on my laptop with 16Gb RAM),
    but in the worst case (a highly divergent sequence from the NC_045512 RefSeq), 64Gb could be required.***
 
 
@@ -47,7 +47,7 @@ To annotate these sequences using the recommended `v-annotate.pl` options for SA
 v-annotate.pl -r -s --nomisc --lowsimterm 2 --mxsize 64000 --mdir /usr/local/vadr-models-corona-1.1-1 --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 sars-cov2.3.fa my3
 ```
 
-The options used are explained [below](#exampleoptions).
+The options used are explained [further below](#exampleoptions).
 
 When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
@@ -66,7 +66,7 @@ When you execute the above command, you should see output similar to the followi
 # output directory:                                                                    my3
 # specify that alert codes in <s> cause FAILure:                                       lowscore,fsthicnf,fstlocnf [--alt_fail]
 # .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':       NC_045512 [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                              /Users/nawrockie/Dropbox/work/notebook/20_0505_vadr_1p1_release/vadr-models-corona-1.1-1 [--mdir]
+# model files are in directory <s>, not in $VADRMODELDIR:                              /usr/local/vadr-models-corona-1.1-1 [--mdir]
 # in feature table, never change feature type to misc_feature:                         yes [--nomisc]
 # lowscore/LOW_SCORE bits per nucleotide threshold is <x>:                             0.75 [--lowsc]
 # lowsim{5s,5f,3s,3f}/LOW_{FEATURE}_SIMILARITY_{START,END} minimum length is <n>:      2 [--lowsimterm]
@@ -92,7 +92,7 @@ Next, `v-annotate.pl` will output information as it proceeds through different s
 # Generating feature table output                                                         ... done. [    0.0 seconds]
 ```
 
-The `v-annotate.pl` output concludes with a summary of the classification of sequences, and the alerts reported:
+The `v-annotate.pl` output then includes a summary of the classification of sequences, and the alerts reported:
 ```
 # Summary of classified sequences:
 #
@@ -287,18 +287,22 @@ ERROR: PEPTIDE_TRANSLATION_PROBLEM: (nsp11) mat_peptide may not be translated be
 
 Feature table format is described at https://www.ncbi.nlm.nih.gov/Sequin/table.html.
 
-Note that the end of the `fail.tbl` file lists ERRORs for `MT159720.1/1406-G-to-T`, the third sequence in the input file, 
-which is identical to the first
-one `MT159720.1` with position `1406` changed from a `G` to a `T` to
-purposefully introduce an early stop codon for purposes of this example.
-Early stop codons are one reason a sequence can fail. Note the
-`CDS_HAS_STOP_CODON` errors. The `PEPTIDE_TRANSLATION_PROBLEM` occur
-for the mature peptide features which are derived from the two CDS
-that have errors.
+Note that the end of the `fail.tbl` file lists ERRORs for
+`MT159720.1/1406-G-to-T`, the third sequence in the input file, which
+is identical to the first one `MT159720.1` with position `1406`
+changed from a `G` to a `T` to purposefully introduce an early stop
+codon for purposes of this example.  Early stop codons are one reason
+a sequence can fail. Note the `CDS_HAS_STOP_CODON` errors at the end
+of the feature table. The `PEPTIDE_TRANSLATION_PROBLEM` occur for the
+mature peptide features which are derived from the two CDS that have
+errors.
 
-For more information on how to interpret these results and files,
-including file formats, see the vadr documentation pages, linked to
-from [here](https://github.com/nawrockie/vadr/blob/master/README.md#vadr-documentation-),
+The annotation information is also available in other files with
+different formats, such as the `my3/my3.vadr.ftr` file, which may be
+easier to parse for some applications.  For more information on how to
+interpret these results and files, including file formats, see the
+vadr documentation pages, linked to from
+[here](https://github.com/nawrockie/vadr/blob/master/README.md#vadr-documentation-),
 or the VADR 1.0 paper, available on bioRxiv
 (https://www.biorxiv.org/content/10.1101/852657v2).
 
@@ -369,9 +373,25 @@ More information on `-s`, including information on other related
 options is
 [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#v-annotatepl-options-related-to-blastn-derived-seeded-alignment-acceleration).
 
-## <a name="extended"> Identifying and annotating *Coronaviridae*
-   sequences other than SARS-CoV-2 using an extended vadr model
-   library
+## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using an extended VADR model library
+
+The set of coronavirus vadr models downloaded in step 1 at the top of this page from [this FTP page](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT) includes 54 other *Coronaviridae*
+RefSeqs, besides the SARS-CoV-2 NC_045512 RefSeq.
+
+The command above will only compare your input sequences to
+NC_045512. If you want to annotate `v-annotate.pl` to perform the
+additional step of checking if each input sequence is more similar to
+SARS-CoV-2 or a different *Coronaviridae* RefSeq, or if your input
+file contains non-SARS-CoV-2 *Coronaviridae* sequences, 
+change the `--mkey` option in the example command above from
+
+`--mkey NC_045512`
+
+to
+
+`--mkey corona`.
+
+But be aware that changing this option will result in slower running times.
 
 ---
 #### Questions, comments, feature or model requests? Send a mail to eric.nawrocki@nih.gov.
