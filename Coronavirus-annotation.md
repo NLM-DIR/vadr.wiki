@@ -322,7 +322,7 @@ and the `-s` and `-r` options are explained more below the table as well.
 |------|-----------|
 |`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
 |`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment |
-|`--nomisc | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
+|`--nomisc` | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
 |`--lowsimterm 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the sequence terminii to `2` nt |
 |`--mxsize 64000` | set the maximum allowed dynamic programming matrix size for the cmalign program to 64Gb|
 | `--mkey NC_045512` | use the model files with prefix `NC_045512` in the directory from `--mdir` |
