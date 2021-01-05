@@ -43,7 +43,7 @@ into which output files will be written.
 To annotate these sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
 
 ```
-v-annotate.pl -r -s --nomisc --lowsimterm 2 --mxsize 64000 --mdir /usr/local/vadr-models-corona-1.1-1 --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 sars-cov2.3.fa my3
+v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --mdir /usr/local/vadr-models-corona-1.1-1 sars-cov2.3.fa my3
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -51,9 +51,9 @@ The options used are explained [further below](#exampleoptions).
 When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
 # v-annotate.pl :: classify and annotate sequences using a CM library
-# VADR 1.1 (May 2020)
+# VADR 1.1.2 (Nov 2020)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Thu May  7 13:36:47 2020
+# date:              Tue Jan  5 11:51:12 2021
 # $VADRBIOEASELDIR:  /usr/local/vadr-install/Bio-Easel
 # $VADRBLASTDIR:     /usr/local/vadr-install/ncbi-blast/bin
 # $VADREASELDIR:     /usr/local/vadr-install/infernal/binaries
@@ -65,12 +65,12 @@ When you execute the above command, you should see output similar to the followi
 # output directory:                                                                    my3
 # specify that alert codes in <s> cause FAILure:                                       lowscore,fsthicnf,fstlocnf [--alt_fail]
 # .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':       NC_045512 [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                              /usr/local/vadr-models-corona-1.1-1 [--mdir]
+# model files are in directory <s>, not in $VADRMODELDIR:                              /panfs/pan1/dnaorg/virseqannot/code/vadr-models-corona-1.1-1 [--mdir]
 # in feature table, never change feature type to misc_feature:                         yes [--nomisc]
-# lowscore/LOW_SCORE bits per nucleotide threshold is <x>:                             0.75 [--lowsc]
-# lowsim{5s,5f,3s,3f}/LOW_{FEATURE}_SIMILARITY_{START,END} minimum length is <n>:      2 [--lowsimterm]
+# lowsim5{s,f}/LOW_{FEATURE_}SIMILARITY_START minimum length is <n>:                   2 [--lowsim5term]
+# lowsim3{s,f}/LOW_{FEATURE_}SIMILARITY_END minimum length is <n>:                     2 [--lowsim3term]
 # fstlocnf/POSSIBLE_FRAMESHIFT_LOW_CONF minimum average probability for alert is <x>:  0.0 [--fstlowthr]
-# set max allowed dp matrix size --mxsize value for cmalign calls to <n> Mb:           64000 [--mxsize]
+# set max allowed memory for cmalign to <n> Mb:                                        64000 [--mxsize]
 # use max length ungapped region from blastn to seed the alignment:                    yes [-s]
 # replace stretches of Ns with expected nts, where possible:                           yes [-r]
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -78,17 +78,17 @@ When you execute the above command, you should see output similar to the followi
 
 Next, `v-annotate.pl` will output information as it proceeds through different steps of the analysis:
 ```
-# Validating input                                                                        ... done. [    0.1 seconds]
-# Preprocessing for N replacement: blastn classification (3 seqs)                         ... done. [    0.3 seconds]
+# Validating input                                                                        ... done. [    0.9 seconds]
+# Preprocessing for N replacement: blastn classification (3 seqs)                         ... done. [    0.8 seconds]
 # Preprocessing for N replacement: coverage determination from blastn results (3 seqs)    ... done. [    0.0 seconds]
 # Replacing Ns based on results of blastn-based pre-processing                            ... done. [    0.0 seconds]
-# Classifying sequences with blastn (3 seqs)                                              ... done. [    0.2 seconds]
+# Classifying sequences with blastn (3 seqs)                                              ... done. [    0.9 seconds]
 # Determining sequence coverage from blastn results (3 seqs)                              ... done. [    0.0 seconds]
 # Joining alignments from cmalign and blastn for model NC_045512 (3 seqs)                 ... done. [    0.0 seconds]
-# Determining annotation                                                                  ... done. [    0.5 seconds]
-# Validating proteins with blastx (NC_045512: 3 seqs)                                     ... done. [    2.0 seconds]
-# Generating tabular output                                                               ... done. [    0.0 seconds]
+# Determining annotation                                                                  ... done. [    1.5 seconds]
+# Validating proteins with blastx (NC_045512: 3 seqs)                                     ... done. [    3.4 seconds]
 # Generating feature table output                                                         ... done. [    0.0 seconds]
+# Generating tabular output                                                               ... done. [    0.0 seconds]
 ```
 
 The `v-annotate.pl` output then includes a summary of the classification of sequences, and the alerts reported:
@@ -129,6 +129,11 @@ And finally a long list of the output files created (truncated for brevity):
 
 ...snip...
 
+# 5 column feature table output for passing sequences saved in:                              my3.vadr.pass.tbl
+# 5 column feature table output for failing sequences saved in:                              my3.vadr.fail.tbl
+# list of passing sequences saved in:                                                        my3.vadr.pass.list
+# list of failing sequences saved in:                                                        my3.vadr.fail.list
+# list of alerts in the feature tables saved in:                                             my3.vadr.alt.list
 # per-sequence tabular annotation summary file saved in:                                     my3.vadr.sqa
 # per-sequence tabular classification summary file saved in:                                 my3.vadr.sqc
 # per-feature tabular summary file saved in:                                                 my3.vadr.ftr
@@ -138,17 +143,13 @@ And finally a long list of the output files created (truncated for brevity):
 # alert count tabular summary file saved in:                                                 my3.vadr.alc
 # ungapped seed alignment summary file (-s) saved in:                                        my3.vadr.sda
 # replaced stretches of Ns summary file (-r) saved in:                                       my3.vadr.rpn
-# 5 column feature table output for passing sequences saved in:                              my3.vadr.pass.tbl
-# 5 column feature table output for failing sequences saved in:                              my3.vadr.fail.tbl
-# list of passing sequences saved in:                                                        my3.vadr.pass.list
-# list of failing sequences saved in:                                                        my3.vadr.fail.list
-# list of alerts in the feature tables saved in:                                             my3.vadr.alt.list
 #
 # All output files created in directory ./my3/
 #
-# Elapsed time:  00:00:03.35
+# Elapsed time:  00:00:08.28
 #                hh:mm:ss
 # 
+[ok]
 ```
 
 Note that all the output files will be in the newly created `my3` directory.
@@ -309,7 +310,7 @@ or the VADR 1.0 paper, available on bioRxiv
 
 The options used in the above command are the recommended set of
 options for SARS-CoV-2 annotation because they are currently (as of
-May 7, 2020) being used by NCBI sequence indexers when they evaluate
+Jan 5, 2021) being used by NCBI sequence indexers when they evaluate
 an incoming SARS-CoV-2 sequence submission.  The options are each briefly
 explained in the table below. More information can be found
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
@@ -317,16 +318,16 @@ and the `-s` and `-r` options are explained more below the table as well.
 
 |option|explanation|
 |------|-----------|
-|`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
-|`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment |
-|`--nomisc` | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
-|`--lowsimterm 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the sequence terminii to `2` nt |
 |`--mxsize 64000` | set the maximum allowed dynamic programming matrix size for the cmalign program to 64Gb|
+|`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment |
+|`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
+|`--nomisc` | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
+|`--lowsim5term 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the 5' sequence end to `2` nt |
+|`--lowsim3term 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the 3' sequence end to `2` nt |
 | `--mkey NC_045512` | use the model files with prefix `NC_045512` in the directory from `--mdir` |
 | `--mdir /usr/local/vadr-models-corona-1.1-1` | specify that the models to use are in directory /usr/local/vadr-models-corona-1.1-2 |
 | `--fstlowthr 0.0` | specify that all possible frameshifts are reported as alerts (minimum average posterior probability of `0.0`) |
 | `--alt_fail lowscore,fsthicnf,fstlocnf` | specify that lowscore and frameshirt alerts (fsthicnf,fstlocnf) cause a sequence to fail | 
-| `--lowsc 0.75` | specify that a sequence with average per-nucleotide bit score below 0.75 trigger a lowscore alert |
 
 ### <a name="exampleoptions"></a>The `-r` option
 
