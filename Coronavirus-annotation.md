@@ -10,7 +10,7 @@
 ## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR:
 
 1. Download and install the latest version of VADR, following the
-   instructions on this [page](https://github.com/nawrockie/vadr/blob/vadr-1.0/documentation/install.md)
+   instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
 
 2. Download the latest coronavirus vadr models (gzipped tarball) from this [FTP
    page](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT),
@@ -20,13 +20,10 @@
 3. Run the `v-annotate.pl` program on an input fasta file with
    SARS-CoV-2 sequences using the recommended command and options
    below (the command is long so you will likely have to scroll to the right to view the entire command).
-   ***NOTE: It is recommended you run the command below on a machine with 64 Gb of RAM or more.
-   In practice, less RAM is often okay (I can succcessfully run `v-annotate.pl` for all ~2000 current GenBank SARS-CoV-2 sequences on my laptop with 16Gb RAM),
-   but in the worst case (a highly divergent sequence from the NC_045512 RefSeq), 64Gb could be required.***
-
+   ***NOTE: SARS-CoV-2 annotation using VADR requires 64Gb of RAM, so run the command below on a machine with 64 Gb of RAM or more. ***
 
 ```
-v-annotate.pl -r -s --nomisc --lowsimterm 2 --mxsize 64000 --mdir <coronavirus-models-dir-path> --mkey NC_045512 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --lowsc 0.75 <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --mdir <coronavirus-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
@@ -37,7 +34,7 @@ SARS-CoV-2 sequences from GenBank. The fasta file of those three
 sequences can be downloaded
 [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/sars-cov2.3.fa).
 
-(A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/nawrockie/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
+(A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
 For this example, the coronavirus model directory is in `/usr/local/vadr-models-corona-1.1-1`
 and the `sars-cov2.3.fa` sequence file is in the current directory, and we will create a new directory called `my3`
@@ -304,7 +301,7 @@ different formats, such as the `my3/my3.vadr.ftr` file, which may be
 easier to parse for some applications.  For more information on how to
 interpret these results and files, including file formats, see the
 vadr documentation pages, linked to from
-[here](https://github.com/nawrockie/vadr/blob/master/README.md#vadr-documentation-),
+[here](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-),
 or the VADR 1.0 paper, available on bioRxiv
 (https://www.biorxiv.org/content/10.1101/852657v2).
 
@@ -315,7 +312,7 @@ options for SARS-CoV-2 annotation because they are currently (as of
 May 7, 2020) being used by NCBI sequence indexers when they evaluate
 an incoming SARS-CoV-2 sequence submission.  The options are each briefly
 explained in the table below. More information can be found
-[here](https://github.com/nawrockie/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
+[here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
 and the `-s` and `-r` options are explained more below the table as well.
 
 |option|explanation|
@@ -343,7 +340,7 @@ included as a recommended option here. By doing this the Ns are
 assumed to be the 'expected' sequence in the corresponding regions for
 purposes of annotation.  More information on `-r`, including
 information on other related options is
-[here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#-v-annotatepl-options-related-to-replacing-ns-with-expected-nucleotides).
+[here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#-v-annotatepl-options-related-to-replacing-ns-with-expected-nucleotides).
 
 The second sequence in the `sars-cov2.3.fa` file includes 344 Ns,
 most of which are contained within consecutive stretches of 36 and 290 Ns in two
@@ -351,7 +348,7 @@ regions, from sequence positions 11487-11522 and 19237-19526.
 With the `-r` option, `v-annotate.pl` replaces the Ns in these two stretches with the
 corresponding 'expected' nucleotides from the NC_045512 RefSeq, and then determines annotation
 with that doctored sequence. Some information on the Ns in each sequence including on those that were replaced is output to a file with suffix `.rpn` 
-(format described [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/formats.md#explanation-of-rpn-suffixed-output-files)).
+(format described [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#explanation-of-rpn-suffixed-output-files)).
 For the example above, the `my3.vadr.rpn` file looks like this (scroll to right to see full file):
 ```
 #seq  seq                       seq                   num_Ns  num_Ns  fract_Ns  ngaps  ngaps  ngaps    ngaps    ngaps      nnt      nnt  replaced_coords      
@@ -390,10 +387,10 @@ that are highly similar (\~99% identical) to the RefSeq NC_045512.  If
 we run the above example command without `-s`, it would require several
 minutes per sequence instead of several seconds per sequence. When
 `-s` is used, an additional output file with suffix `.sda` is output
-(format described [here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/formats.md#explanation-of-sda-suffixed-output-files)).
+(format described [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#explanation-of-sda-suffixed-output-files)).
 More information on `-s`, including information on other related
 options is
-[here](https://github.com/nawrockie/vadr/blob/release-1.1/documentation/annotate.md#v-annotatepl-options-related-to-blastn-derived-seeded-alignment-acceleration).
+[here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-options-related-to-blastn-derived-seeded-alignment-acceleration).
 
 ## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library
 

@@ -5,12 +5,12 @@ default set that is installed with VADR, you will need to use either
 the `--mdir` and `--mkey` options to `v-annotate.pl` as shown in the
 SARS-CoV-2 example here, or with some combination of the `-m`, `-a`,
 `-i`, `-n`, and `-x` options. Those options are described more
-[here](https://github.com/nawrockie/vadr/blob/master/documentation/annotate.md#v-annotatepl-options-related-to-model-files).
+[here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-options-related-to-model-files).
 
 ---
 ## **SARS-CoV-2 and other *Coronaviridae* RefSeq VADR models**
 
-* See the [SARS-CoV-2 instruction page](https://github.com/nawrockie/vadr/wiki/Coronavirus-annotation) for instructions and example usage.
+* See the [SARS-CoV-2 instruction page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation) for instructions and example usage.
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
 * these models (~30Kb) are larger than the maximum length (25Kb)
   allowed by `v-build.pl` and were built with a still
@@ -26,7 +26,7 @@ SARS-CoV-2 example here, or with some combination of the `-m`, `-a`,
   will download the specific set of models
   (vadr-models-1.0-1.tar.gz) used in the [manuscript describing VADR
   v1.0](https://www.biorxiv.org/content/10.1101/852657v1). The construction of the v1.0 set of models is detailed
-  [here](https://github.com/nawrockie/vadr/blob/vadr-1.0/documentation/build.md#how-the-vadr-10-model-library-was-constructed-)
+  [here](https://github.com/ncbi/vadr/blob/vadr-1.0/documentation/build.md#how-the-vadr-10-model-library-was-constructed-)
 
 ---
 ## **Metazoan Cytochrome c oxidase I (COX1) VADR models**

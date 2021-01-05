@@ -16,13 +16,13 @@
 # **Installation instructions for users** <a name="install-user"> </a>
 
 The file
-[vadr-install.sh](https://github.com/nawrockie/vadr/blob/develop/vadr-install.sh)
+[vadr-install.sh](https://github.com/ncbi/vadr/blob/develop/vadr-install.sh)
 is an executable shell script that will install VADR and its
 dependencies and then output important instructions for updating your
 environment variables so you can run the vadr scripts.
 
 More detailed instructions can be found in VADR's
-[install.md](https://github.com/nawrockie/vadr/blob/develop/documentation/install.md)
+[install.md](https://github.com/ncbi/vadr/blob/develop/documentation/install.md)
 
 ---
 # **Installation instructions for developers** <a name="install-dev"> </a>
@@ -56,7 +56,7 @@ in. Below, you will define the $VADRINSTALLDIR environment variable to this
 directory. That directory is referred to as !PATH-TO-VADR-INSTALL-DIR! below:
 ```bash
    $ cd !PATH-TO-VADR-INSTALL-DIR!
-   $ git clone https://github.com/nawrockie/vadr.git
+   $ git clone https://github.com/ncbi/vadr.git
    $ git clone https://github.com/nawrockie/sequip.git
    $ git clone https://github.com/nawrockie/Bio-Easel.git
    $ (cd Bio-Easel; mkdir src; cd src; git clone https://github.com/EddyRivasLab/easel.git easel)
