@@ -1,5 +1,7 @@
 ## [How to annotate SARS-CoV-2 sequences with VADR](#howto)
 
+## [SARS-CoV-2 VADR models](#sarscov2models)
+
 ## [Example annotation of SARS-CoV-2 sequences](#example)
 
 ## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library](#extended)
@@ -7,6 +9,7 @@
 ## [Building new *Coronaviridae* models](#build)
 
 ---
+
 ## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR:
 
 1. Download and install the latest version of VADR, following the
@@ -27,23 +30,72 @@ v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --l
 ```
 
 ---
+## <a name="sarscov2models>SARS-CoV-2 VADR models
+
+As of Jan 7, 2021, the VADR model library used by GenBank for
+SARS-CoV-2 annotation ([`vadr-models-corona-1.1.2-1` model
+library](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.2-1))
+includes two SARS-CoV-2 models: `NC_045512` and
+`MW422255-NC_045512`. You can determine which model was used to
+annotate any given input sequence in the `.sqa` vadr output files
+described more [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md)
+
+The `NC_045512` model has a length of 29903 nt and is based on the RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2) sequence. 
+
+The `MW422255-NC_045512` model has a length of 29984 nt and is based on the [MW422255](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1) sequence ***but***
+modified as follows:
+
+ * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt on
+   the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
+   sequence, using the nucleotides from NC_045512
+
+ * replacing the 8 N nucleotides with the corresponding nucleotide
+   from NC_045512
+
+The following table includes information on the 12 CDS features
+in the two models:
+
+
+| CDS index  | product                        | gene                 | `NC_045512` model positions | `MW422255-NC_045512` model positions |
+|------------|--------------------------------|----------------------|-----------------------------|--------------------------------------|
+1  | ORF1ab polyprotein                       | ORF1ab               | 266-13468,13468-21555 | 266-13459,13459-21546 |
+2  | ORF1a polyprotein                        | ORF1ab               | 266-13483         | 266-13474         |
+3  | surface glycoprotein                     | S                    | 21563-25384       | 21554-25366       |
+4  | ORF3a protein                            | ORF3a                | 25393-26220       | 25375-26202       |
+5  | envelope protein                         | E                    | 26245-26472       | 26227-26454       |
+6  | membrane glycoprotein                    | M                    | 26523-27191       | 26505-27173       |
+7  | ORF6 protein                             | ORF6                 | 27202-27387       | 27184-27369       |
+8  | ORF7a protein                            | ORF7a                | 27394-27759       | 27376-27741       |
+9  | ORF7b                                    | ORF7b                | 27756-27887       | 27738-27869       |
+*10* | *ORF8 protein*                             | *ORF8*                 | *27894-28259*       | *27876-27956*       |
+11 | nucleocapsid phosphoprotein              | N                    | 28274-29533       | 28255-29514       |
+12 | ORF10 protein                            | ORF10                | 29558-29674       | 29539-29655       |
+
+CDS #10, which encodes the ORF8 protein is italicized above because it
+is 285nt (95aa) shorter in the MW422255-NC_045512 model due to an
+earlier stop codon and it is annotated as `truncated ORF8 protein` in
+the output VADR feature table file in sequences classified to the
+MW422255-NC_045512 model.
+
 ## <a name="example">Example annotation of SARS-CoV-2 sequences
 
-This section shows output from an example `v-annotate.pl` on three
-SARS-CoV-2 sequences from GenBank. The fasta file of those three
-sequences can be downloaded
+This section shows output from an example `v-annotate.pl` annotation of three
+SARS-CoV-2 sequences from GenBank using the same command and options that 
+GenBank currently uses to screen incoming SARS-CoV-2 sequences. 
+
+The fasta file of those three sequences can be downloaded
 [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/sars-cov2.3.fa).
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the coronavirus model directory is in `/usr/local/vadr-models-corona-1.1-1`
+For this example, the coronavirus model directory is in `/usr/local/vadr-models-corona-1.1.2-1`
 and the `sars-cov2.3.fa` sequence file is in the current directory, and we will create a new directory called `my3`
 into which output files will be written.
 
 To annotate these sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
 
 ```
-v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --mdir /usr/local/vadr-models-corona-1.1-1 sars-cov2.3.fa my3
+v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf --mdir /usr/local/vadr-models-corona-1.1.2-1 sars-cov2.3.fa my3
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -53,19 +105,19 @@ When you execute the above command, you should see output similar to the followi
 # v-annotate.pl :: classify and annotate sequences using a CM library
 # VADR 1.1.2 (Nov 2020)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Tue Jan  5 11:51:12 2021
-# $VADRBIOEASELDIR:  /usr/local/vadr-install/Bio-Easel
-# $VADRBLASTDIR:     /usr/local/vadr-install/ncbi-blast/bin
-# $VADREASELDIR:     /usr/local/vadr-install/infernal/binaries
-# $VADRINFERNALDIR:  /usr/local/vadr-install/infernal/binaries
-# $VADRMODELDIR:     /usr/local/vadr-install/vadr-models
-# $VADRSCRIPTSDIR:   /usr/local/vadr-install/vadr
+# date:              Thu Jan  7 22:05:37 2021
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.1.2/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.1.2/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.1.2/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.1.2/infernal/binaries
+# $VADRMODELDIR:     /usr/local/vadr-install-1.1.2/vadr-models
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.1.2/vadr
 #
 # sequence file:                                                                       sars-cov2.3.fa
 # output directory:                                                                    my3
 # specify that alert codes in <s> cause FAILure:                                       lowscore,fsthicnf,fstlocnf [--alt_fail]
 # .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':       NC_045512 [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                              /panfs/pan1/dnaorg/virseqannot/code/vadr-models-corona-1.1-1 [--mdir]
+# model files are in directory <s>, not in $VADRMODELDIR:                              /panfs/pan1/dnaorg/virseqannot/code/vadr-models-corona-1.1.2-1 [--mdir]
 # in feature table, never change feature type to misc_feature:                         yes [--nomisc]
 # lowsim5{s,f}/LOW_{FEATURE_}SIMILARITY_START minimum length is <n>:                   2 [--lowsim5term]
 # lowsim3{s,f}/LOW_{FEATURE_}SIMILARITY_END minimum length is <n>:                     2 [--lowsim3term]
@@ -78,15 +130,15 @@ When you execute the above command, you should see output similar to the followi
 
 Next, `v-annotate.pl` will output information as it proceeds through different steps of the analysis:
 ```
-# Validating input                                                                        ... done. [    0.9 seconds]
-# Preprocessing for N replacement: blastn classification (3 seqs)                         ... done. [    0.8 seconds]
+# Validating input                                                                        ... done. [    4.2 seconds]
+# Preprocessing for N replacement: blastn classification (3 seqs)                         ... done. [    1.5 seconds]
 # Preprocessing for N replacement: coverage determination from blastn results (3 seqs)    ... done. [    0.0 seconds]
 # Replacing Ns based on results of blastn-based pre-processing                            ... done. [    0.0 seconds]
-# Classifying sequences with blastn (3 seqs)                                              ... done. [    0.9 seconds]
+# Classifying sequences with blastn (3 seqs)                                              ... done. [    1.3 seconds]
 # Determining sequence coverage from blastn results (3 seqs)                              ... done. [    0.0 seconds]
-# Joining alignments from cmalign and blastn for model NC_045512 (3 seqs)                 ... done. [    0.0 seconds]
-# Determining annotation                                                                  ... done. [    1.5 seconds]
-# Validating proteins with blastx (NC_045512: 3 seqs)                                     ... done. [    3.4 seconds]
+# Joining alignments from cmalign and blastn for model NC_045512 (3 seqs)                 ... done. [    0.1 seconds]
+# Determining annotation                                                                  ... done. [    1.6 seconds]
+# Validating proteins with blastx (NC_045512: 3 seqs)                                     ... done. [    4.8 seconds]
 # Generating feature table output                                                         ... done. [    0.0 seconds]
 # Generating tabular output                                                               ... done. [    0.0 seconds]
 ```
@@ -146,7 +198,7 @@ And finally a long list of the output files created (truncated for brevity):
 #
 # All output files created in directory ./my3/
 #
-# Elapsed time:  00:00:08.28
+# Elapsed time:  00:00:14.55
 #                hh:mm:ss
 # 
 [ok]
@@ -396,7 +448,8 @@ options is
 ## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library
 
 The set of coronavirus vadr models downloaded in step 1 at the top of this page from [this FTP page](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT) includes 54 other *Coronaviridae*
-RefSeqs, besides the SARS-CoV-2 NC_045512 RefSeq.
+RefSeqs, besides the SARS-CoV-2 `NC_045512` RefSeq-based and the
+`MW422255-NC_045512` model.
 
 The command above will only compare your input sequences to
 NC_045512. If you want to annotate `v-annotate.pl` to perform the
