@@ -38,7 +38,7 @@ library](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1
 includes two SARS-CoV-2 models: `NC_045512` and
 `MW422255-NC_045512`. You can determine which model was used to
 annotate any given input sequence in the `.sqa` vadr output files
-described more [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md)
+described more [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md).
 
 The `NC_045512` model has a length of 29903 nt and is based on the RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2) sequence. 
 
@@ -51,6 +51,10 @@ modified as follows:
 
  * replacing the 8 N nucleotides with the corresponding nucleotide
    from NC_045512
+
+The addition of MW422255-NC_045512 is aimed at facilitating submission
+of sequences from lineages currently referred to as B.1.1.7, 501Y.V1
+or 20I.
 
 The following table includes information on the 12 CDS features
 in the two models:
@@ -76,10 +80,6 @@ is 285nt (95aa) shorter in the MW422255-NC_045512 model due to an
 earlier stop codon and it is annotated as `truncated ORF8 protein` in
 the output VADR feature table file in sequences classified to the
 MW422255-NC_045512 model.
-
-The addition of MW422255-NC_045512 is aimed at facilitating submission
-of sequences from lineages currently referred to as B.1.1.7, 501Y.V1
-or 20I.
 
 ## <a name="example">Example annotation of SARS-CoV-2 sequences
 
