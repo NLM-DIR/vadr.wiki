@@ -77,6 +77,10 @@ earlier stop codon and it is annotated as `truncated ORF8 protein` in
 the output VADR feature table file in sequences classified to the
 MW422255-NC_045512 model.
 
+The addition of MW422255-NC_045512 is aimed at facilitating submission
+of sequences from lineages currently referred to as B.1.1.7, 501Y.V1
+or 20I.
+
 ## <a name="example">Example annotation of SARS-CoV-2 sequences
 
 This section shows output from an example `v-annotate.pl` annotation of three
