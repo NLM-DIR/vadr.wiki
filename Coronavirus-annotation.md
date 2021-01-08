@@ -56,22 +56,22 @@ The following table includes information on the 12 CDS features
 in the two models:
 
 
-| CDS index  | product                        | gene                 | `NC_045512` model positions | `MW422255-NC_045512` model positions |
-|------------|--------------------------------|----------------------|-----------------------------|--------------------------------------|
-1  | ORF1ab polyprotein                       | ORF1ab               | 266-13468,13468-21555 | 266-13459,13459-21546 |
-2  | ORF1a polyprotein                        | ORF1ab               | 266-13483         | 266-13474         |
-3  | surface glycoprotein                     | S                    | 21563-25384       | 21554-25366       |
-4  | ORF3a protein                            | ORF3a                | 25393-26220       | 25375-26202       |
-5  | envelope protein                         | E                    | 26245-26472       | 26227-26454       |
-6  | membrane glycoprotein                    | M                    | 26523-27191       | 26505-27173       |
-7  | ORF6 protein                             | ORF6                 | 27202-27387       | 27184-27369       |
-8  | ORF7a protein                            | ORF7a                | 27394-27759       | 27376-27741       |
-9  | ORF7b                                    | ORF7b                | 27756-27887       | 27738-27869       |
-*10* | *ORF8 protein*                             | *ORF8*                 | *27894-28259*       | *27876-27956*       |
-11 | nucleocapsid phosphoprotein              | N                    | 28274-29533       | 28255-29514       |
-12 | ORF10 protein                            | ORF10                | 29558-29674       | 29539-29655       |
+| CDS product                    | gene                 | `NC_045512` model positions | `MW422255-NC_045512` model positions |
+|--------------------------------|----------------------|-----------------------------|--------------------------------------|
+| ORF1ab polyprotein                       | ORF1ab               | 266-13468,13468-21555 | 266-13459,13459-21546 |
+| ORF1a polyprotein                        | ORF1ab               | 266-13483         | 266-13474         |
+| surface glycoprotein                     | S                    | 21563-25384       | 21554-25366       |
+| ORF3a protein                            | ORF3a                | 25393-26220       | 25375-26202       |
+| envelope protein                         | E                    | 26245-26472       | 26227-26454       |
+| membrane glycoprotein                    | M                    | 26523-27191       | 26505-27173       |
+| ORF6 protein                             | ORF6                 | 27202-27387       | 27184-27369       |
+| ORF7a protein                            | ORF7a                | 27394-27759       | 27376-27741       |
+| ORF7b                                    | ORF7b                | 27756-27887       | 27738-27869       |
+| *ORF8 protein*                             | *ORF8*                 | *27894-28259*       | *27876-27956*       |
+| nucleocapsid phosphoprotein              | N                    | 28274-29533       | 28255-29514       |
+| ORF10 protein                            | ORF10                | 29558-29674       | 29539-29655       |
 
-CDS #10, which encodes the ORF8 protein is italicized above because it
+The ORF8 protein CDS is italicized above because it
 is 285nt (95aa) shorter in the MW422255-NC_045512 model due to an
 earlier stop codon and it is annotated as `truncated ORF8 protein` in
 the output VADR feature table file in sequences classified to the
