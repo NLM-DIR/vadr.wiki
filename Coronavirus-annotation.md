@@ -42,7 +42,7 @@ described more [here](https://github.com/ncbi/vadr/blob/master/documentation/for
 
 The `NC_045512` model has a length of 29903 nt and is based on the RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2) sequence. 
 
-The `MW422255-NC_045512` model has a length of 29984 nt and is based on the [MW422255](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1) sequence ***but***
+The `MW422255-NC_045512` model has a length of 29984 nt and is based on the [MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1) sequence ***but***
 modified as follows:
 
  * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt on
