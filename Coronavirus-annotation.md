@@ -30,7 +30,7 @@ v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --l
 ```
 
 ---
-## <a name="sarscov2models>SARS-CoV-2 VADR models
+## <a name="sarscov2models></a>SARS-CoV-2 VADR models
 
 As of Jan 7, 2021, the VADR model library used by GenBank for
 SARS-CoV-2 annotation ([`vadr-models-corona-1.1.2-1` model
