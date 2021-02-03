@@ -39,12 +39,12 @@ The developer installation is broken down into three steps:
 
 VADR depends on several other repositories at github:
 
-* sequip
-* Bio-Easel
-* infernal
-* hmmer
+* [sequip](https://github.com/nawrockie/sequip)
+* [Bio-Easel](https://github.com/nawrockie/Bio-Easel)
+* [infernal](https://github.com/EddyRivasLab/infernal)
+* [hmmer](https://github.com/EddyRivasLab/hmmer)
 
-Further, Bio-Easel also depends on easel.
+Further, Bio-Easel and infernal also depends on [easel](https://github.com/EddyRivasLab/easel).
 
 vadr also requires NCBI BLAST version 2.10.0+.
 
@@ -111,9 +111,16 @@ And you'll want to download the VADR virus libraries:
 
 And optionally, the VADR cox1 models:
 ```bash
-   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT/vadr-models-cox1-1.1-1.tar.gz
-   $ tar xfz vadr-models-cox1-1.1-1.tar.gz
-   $ rm vadr-models-cox1-1.1-1.tar.gz
+   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/1.1-4/vadr-models-cox1-1.1-4.tar.gz
+   $ tar xfz vadr-models-cox1-1.1-4.tar.gz
+   $ rm vadr-models-cox1-1.1-4.tar.gz
+```
+
+And optionally, the VADR SARS-CoV-2 models:
+```bash
+   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.2-1/vadr-models-corona-1.1.2-1.tar.gz
+   $ tar xfz vadr-models-corona-1.1.2-1.tar.gz
+   $ rm vadr-models-corona-1.1.2-1.tar.gz
 ```
 
 ## **steps for building** <a name="build"> </a>
@@ -322,11 +329,11 @@ then we need to make a new Bio-Easel 0.06 release:
    $ git commit -a -m "Version number bumped to 0.06"
      # do and commit any other work needed to test/stabilize Bio-Easel release
 ```
-then go over and make the vadr release as explained above in
+then go over and make the vadr release branch (but don't actually release) as explained above in
    the example that bundled stable sequip 0.02
    and Bio-Easel 0.05.
 
-When the release is ready we need to merge the Bio-Easel release branches:
+When the vadr release is ready we need to merge the Bio-Easel release branches:
  
 ```bash 
    $ cd ../Bio-Easel
