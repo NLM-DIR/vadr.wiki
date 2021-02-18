@@ -3,7 +3,7 @@ virus sequences or cox1 gene sequences as listed
 below. ***Importantly***, to use a set of models other than the
 default set that is installed with VADR, you will need to use either
 the `--mdir` and `--mkey` options to `v-annotate.pl` as shown in the
-SARS-CoV-2 example here, or with some combination of the `-m`, `-a`,
+SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation), or with some combination of the `-m`, `-a`,
 `-i`, `-n`, and `-x` options. Those options are described more
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-options-related-to-model-files).
 
@@ -12,14 +12,10 @@ SARS-CoV-2 example here, or with some combination of the `-m`, `-a`,
 
 * See the [SARS-CoV-2 instruction page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation) for instructions and example usage.
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
-* these models (~30Kb) are larger than the maximum length (25Kb)
-  allowed by `v-build.pl` and were built with a still
-  in-development version of VADR that is not yet publicly
-  available.
 ---
 
 ## **Norovirus and Dengue virus and other *Flaviviridae* and *Caliciviridae* RefSeq VADR models**
-* ***THIS SET OF MODELS IS INSTALLED WITH VADR*** (current set is installed with VADR v1.1) and is referred
+* ***THIS SET OF MODELS IS INSTALLED WITH VADR*** (current set is installed with VADR v1.1x) and is referred
   to in the documentation as the "default" set of models
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT)
 * [this link](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-1.0-1.tar.gz)
