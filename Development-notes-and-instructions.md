@@ -46,7 +46,7 @@ VADR depends on several other repositories at github:
 
 Further, Bio-Easel and infernal also depends on [easel](https://github.com/EddyRivasLab/easel).
 
-vadr also requires NCBI BLAST version 2.10.0+.
+vadr also requires NCBI BLAST version 2.11.0+.
 
 To clone a vadr repository for the first time, and get it set up *for
 development* follow the steps below. 
@@ -118,9 +118,9 @@ And optionally, the VADR cox1 models:
 
 And optionally, the VADR SARS-CoV-2 models:
 ```bash
-   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.2-1/vadr-models-corona-1.1.2-1.tar.gz
-   $ tar xfz vadr-models-corona-1.1.2-1.tar.gz
-   $ rm vadr-models-corona-1.1.2-1.tar.gz
+   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.3-1/vadr-models-corona-1.1.3-1.tar.gz
+   $ tar xfz vadr-models-corona-1.1.3-1.tar.gz
+   $ rm vadr-models-corona-1.1.3-1.tar.gz
 ```
 
 ## **steps for building** <a name="build"> </a>
