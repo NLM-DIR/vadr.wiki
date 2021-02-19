@@ -26,7 +26,7 @@
    ***NOTE: SARS-CoV-2 annotation using VADR requires 64Gb of RAM, so run the command below on a machine with 64 Gb of RAM or more. ***
 
 ```
-v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnfinsertnn,deletinn --mdir <coronavirus-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir <coronavirus-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
