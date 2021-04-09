@@ -8,16 +8,34 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-options-related-to-model-files).
 
 ---
-## **SARS-CoV-2 and other *Coronaviridae* RefSeq VADR models**
+
+* [SARS-CoV-2 and other *Coronaviridae* RefSeq models](#corona)
+* [Norovirus and other *Caliciviridae* RefSeq models](#calici)
+* [Dengue virus and other *Flaviviridae* RefSeq models](#flavi)
+* [Metazoan Cytochrome c oxidase I (COX1) models models](#cox1)
+
+---
+##<a name="corona"></a>**SARS-CoV-2 and other *Coronaviridae* RefSeq VADR models**
 
 * See the [SARS-CoV-2 instruction page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation) for instructions and example usage.
-* [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
+* [FTP page with current SARS-CoV-2 model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/CURRENT)
+* [FTP page with current *Coronaviridae* model file (includes current SARS-CoV-2 models) gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
 ---
 
-## **Norovirus and Dengue virus and other *Flaviviridae* and *Caliciviridae* RefSeq VADR models**
-* ***THIS SET OF MODELS IS INSTALLED WITH VADR*** (current set is installed with VADR v1.1x) and is referred
+##<a name="calici"></a>**Norovirus and other *Caliciviridae* RefSeq VADR models**
+* ***THIS SET OF MODELS IS INSTALLED WITH VADR*** (current set is installed with VADR v1.2) and is referred
   to in the documentation as the "default" set of models
-* [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT)
+* these models are currently used to validate and annotate incoming Norovirus sequence submissions to GenBank
+  using the following options:
+
+  ```
+  v-annotate.pl --group Norovirus --nomisc --noprotid <fasta-file-to-annotate> <output-directory-to-create>
+  ```
+
+* ***Previously*** (v 1.1.3 and earlier) the default set of models included both *Caliciviridae* and *Flaviviridae* models, but 
+  as of v1.2 they are split into two model sets, although both are installed by the VADR installation script.
+* [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/caliciviridae/CURRENT)
+* [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-calici) for these models (includes set 1.2-1 (March 2021) and later)
 * [this link](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-1.0-1.tar.gz)
   will download the specific set of models
   (vadr-models-1.0-1.tar.gz) used in the [manuscript describing VADR
@@ -25,10 +43,34 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
   [here](https://github.com/ncbi/vadr/blob/vadr-1.0/documentation/build.md#how-the-vadr-10-model-library-was-constructed-)
 
 ---
-## **Metazoan Cytochrome c oxidase I (COX1) VADR models**
+##<a name="flavi"></a>**Dengue virus and other *Flaviviridae* RefSeq VADR models**
+* ***THIS SET OF MODELS IS INSTALLED WITH VADR*** (current set is installed with VADR v1.2)  to in the documentation as the "default" set of models
+* these models are currently used to validate and annotate incoming Dengue virus sequence submissions to GenBank
+  using the following options:
+
+  ```
+  v-annotate.pl --group Dengue --nomisc --noprotid --mkey flavi <fasta-file-to-annotate> <output-directory-to-create>
+  ```
+
+* ***Previously*** (v 1.1.3 and earlier) the default set of models included both *Caliciviridae* and *Flaviviridae* models, but 
+  as of v1.2 they are split into two model sets, although both are installed by the VADR installation script.
+  To use the *Flaviviridae* model set, you'll need to use the `--mkey flavi` option with `v-annotate.pl`.
+* [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flaviviridae/CURRENT)
+* [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flavi) for these models (includes set 1.2-1 (March 2021) and later)
+
+---
+##<a name="cox1"></a>**Metazoan Cytochrome c oxidase I (COX1) VADR models**
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT)
+* these models are currently used to validate and annotate incoming Norovirus sequence submissions to GenBank
+  using the following options:
+
+  ```
+  v-annotate.pl --xmaxdel 3 --xmaxins 3 --xlongest --mkey cox1 --alt_pass lowcovrg --alt_fail fsthicnf,fstlocnf --fstlowthr 0.0 --fstminnt 5 --nomisc --noprotid --xsub <cox1-models-dir-path>/cox1.phy.xsub --mdir <cox1-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+  ```
+
 * see the `00README.txt` file included in the tarball of models for more
   information and recommended `v-annotate.pl` commands.
+* [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-cox1) for these models (includes set 1.2-1 (March 2021) and later)
 * these models are currently in testing for analyzing metazoan cox1
   sequence submissions to GenBank
 * these models were built from alignments instead of single
