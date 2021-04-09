@@ -1,4 +1,4 @@
-## [How to annotate SARS-CoV-2 sequences with VADR v1.1.3](#howto)
+## [How to annotate SARS-CoV-2 sequences with VADR v1.2](#howto)
 
 ## [SARS-CoV-2 VADR models](#sarscov2models)
 
@@ -10,35 +10,43 @@
 
 ---
 
-## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.1.3:
+## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.2:
 
 1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
 
 2. Download the latest coronavirus vadr models (gzipped tarball) from this [FTP
-   page](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT),
+   page](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/CURRENT),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the directory name created
-   (`<coronavirus-models-dir-path>`) for step 3.
+   (`<sarscov2-models-dir-path>`) for step 3.
 
 3. Run the `v-annotate.pl` program on an input fasta file with
    SARS-CoV-2 sequences using the recommended command and options
    below (the command is long so you will likely have to scroll to the right to view the entire command).
-   ***NOTE: SARS-CoV-2 annotation using VADR requires 64Gb of RAM, so run the command below on a machine with 64 Gb of RAM or more. ***
+
+   ***NOTE: With 1.2 SARS-CoV-2 annotation using VADR now requires 2Gb
+   of RAM per thread, down from 64Gb RAM. This command runs
+   multithreaded on 8 CPUs,
+   and so is only recommended if you have 8 CPUs and 16Gb RAM
+   available. To run on `<n>` CPUs instead, replace `--cpu 8` with
+   `--cpu <n>`. To run single threaded on a single CPU remove the
+   `--cpu 8` option.***
 
 ```
-v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir <coronavirus-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --cpu 8 --split -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir <sarscov2-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
 ## <a name="sarscov2models"></a>SARS-CoV-2 VADR models
 
-As of Feb 19, 2021, the VADR model library used by GenBank for
-SARS-CoV-2 annotation ([`vadr-models-corona-1.1.3-1` model
-library](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.3-1))
-includes three SARS-CoV-2 models: `NC_045512`, `NC_045512-del28254` and
-`NC045512-MW422255`. You can determine which model was used to
-annotate any given input sequence in the `.sqa` vadr output files
-described more [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md).
+As of April 13, 2021, the VADR model library used by GenBank for
+SARS-CoV-2 annotation ([`vadr-models-corona-1.2-2` model
+library](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.2-2))
+includes four SARS-CoV-2 models: `NC_045512`, `NC_045512-del28254`,
+`NC045512-MW422255` (B.1.1.7), and `NC_045512-MW809059` (B.1.525). You
+can determine which model was used to annotate any given input
+sequence in the `.sqa` vadr output files described more
+[here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md).
 
 The `NC_045512` model has a length of 29903 nt and is based on the
 RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
@@ -51,8 +59,9 @@ relative to the `NC_045512` RefSeq, extending the length of ORF8 by
 four amino acids in the `NC_045512-del28254` model relative to the
 `NC_045512` RefSeq model.
 
-The `NC_045512-MW422255` model has a length of 29984 nt and is based on the [MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1) sequence ***but***
-modified as follows:
+The `NC_045512-MW422255` model has a length of 29884 nt and is based
+on the [MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1)
+sequence ***but*** modified as follows:
 
  * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt on
    the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
@@ -65,24 +74,35 @@ The addition of NC_045512-MW422255 is aimed at facilitating submission
 of sequences from lineages currently referred to as B.1.1.7, 501Y.V1
 or 20I.
 
+The `NC_045512-MW809059` model has a length of 29830 nt and is based
+on the [MW809059.1](https://www.ncbi.nlm.nih.gov/nuccore/MW809059.1)
+sequence ***but*** modified as follows:
+
+ * extending the MW809059 sequence by 2 nt on the 5' end and 50 nt on
+   the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
+   sequence, using the nucleotides from NC_045512
+
+The addition of NC_045512-MW422255 is aimed at facilitating submission
+of sequences from the lineage currently referred to as B.1.525.
+
 The following table includes information on the 12 CDS features
-in the two models:
+in the NC_045512 RefSeq and the two variant models:
 
 
-| CDS product                    | gene                 | `NC_045512` model positions | `NC_045512-MW422255` model positions |
-|--------------------------------|----------------------|-----------------------------|--------------------------------------|
-| ORF1ab polyprotein                       | ORF1ab               | 266-13468,13468-21555 | 266-13459,13459-21546 |
-| ORF1a polyprotein                        | ORF1ab               | 266-13483         | 266-13474         |
-| surface glycoprotein                     | S                    | 21563-25384       | 21554-25366       |
-| ORF3a protein                            | ORF3a                | 25393-26220       | 25375-26202       |
-| envelope protein                         | E                    | 26245-26472       | 26227-26454       |
-| membrane glycoprotein                    | M                    | 26523-27191       | 26505-27173       |
-| ORF6 protein                             | ORF6                 | 27202-27387       | 27184-27369       |
-| ORF7a protein                            | ORF7a                | 27394-27759       | 27376-27741       |
-| ORF7b                                    | ORF7b                | 27756-27887       | 27738-27869       |
-| *ORF8 protein*                             | *ORF8*                 | *27894-28259*       | *27876-27956*       |
-| nucleocapsid phosphoprotein              | N                    | 28274-29533       | 28255-29514       |
-| ORF10 protein                            | ORF10                | 29558-29674       | 29539-29655       |
+| CDS product                    | gene    | `NC_045512` model positions | `NC_045512-MW422255` model positions | `NC_045512-MW809059` model positions |
+|--------------------------------|---------|-----------------------------|--------------------------------------|--------------------------------------|
+| ORF1ab polyprotein             | ORF1ab  | 266-13468,13468-21555 | 266-13459,13459-21546 | 266-13459,13459-21546 |
+| ORF1a polyprotein              | ORF1ab  | 266-13483             | 266-13474             | 266-13474             |
+| surface glycoprotein           | S       | 21563-25384           | 21554-25366           | 21554-25366           |
+| ORF3a protein                  | ORF3a   | 25393-26220           | 25375-26202           | 25375-26202           |
+| envelope protein               | E       | 26245-26472           | 26227-26454           | 26227-26454           | 
+| membrane glycoprotein          | M       | 26523-27191           | 26505-27173           | 26505-27173           |
+| ORF6 protein                   | ORF6    | 27202-27387           | 27184-27369           | 27184-27366           |
+| ORF7a protein                  | ORF7a   | 27394-27759           | 27376-27741           | 27373-27738           |
+| ORF7b                          | ORF7b   | 27756-27887           | 27738-27869           | 27735-27866           |
+| *ORF8 protein*                 | *ORF8*  | *27894-28259*         | *27876-27956*         | *27873-28238*         |
+| nucleocapsid phosphoprotein    | N       | 28274-29533           | 28255-29514           | 28253-29509           |
+| ORF10 protein                  | ORF10   | 29558-29674           | 29539-29655           | 29534-29650           |
 
 The ORF8 protein CDS is italicized above because it
 is 285nt (95aa) shorter in the NC_045512-MW422255 model due to an
