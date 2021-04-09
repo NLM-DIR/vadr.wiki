@@ -33,7 +33,7 @@
    `--cpu 8` option.***
 
 ```
-v-annotate.pl --cpu 8 --split -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir <sarscov2-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --cpu 8 --split -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir <sarscov2-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
@@ -117,18 +117,18 @@ SARS-CoV-2 sequences from GenBank using the same command and options that
 GenBank currently uses to screen incoming SARS-CoV-2 sequences. 
 
 The fasta file of those three sequences can be downloaded
-[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/sars-cov2.3.fa).
+[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/sars-cov2.3.fa).
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the coronavirus model directory is in `/usr/local/vadr-models-corona-1.1.3-1`
+For this example, the coronavirus model directory is in `/usr/local/vadr-models-corona-1.2-2`
 and the `sars-cov2.3.fa` sequence file is in the current directory, and we will create a new directory called `my3`
 into which output files will be written.
 
 To annotate these sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
 
 ```
-v-annotate.pl --mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir /usr/local/vadr-models-corona-1.1.3-1 sars-cov2.3.fa my3
+v-annotate.pl --cpu 8 --split -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir /usr/local/vadr-models-corona-1.1.3-1 sars-cov2.3.fa my3
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -136,45 +136,47 @@ The options used are explained [further below](#exampleoptions).
 When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
 # v-annotate.pl :: classify and annotate sequences using a CM library
-# VADR 1.1.3 (Feb 2021)
+# VADR 1.2 (April 2021)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Thu Feb 18 21:23:35 2021
-# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.1.3/Bio-Easel
-# $VADRBLASTDIR:     /usr/local/vadr-install-1.1.3/ncbi-blast/bin
-# $VADREASELDIR:     /usr/local/vadr-install-1.1.3/infernal/binaries
-# $VADRINFERNALDIR:  /usr/local/vadr-install-1.1.3/infernal/binaries
-# $VADRMODELDIR:     /usr/local/vadr-install-1.1.3/vadr-models
-# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.1.3/vadr
+# date:              Fri Apr  9 16:19:15 2021
+# $VADRBIOEASELDIR:  /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/Bio-Easel
+# $VADRBLASTDIR:     /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/ncbi-blast/bin
+# $VADREASELDIR:     /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/infernal/binaries
+# $VADRINFERNALDIR:  /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/infernal/binaries
+# $VADRMODELDIR:     /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/vadr-models-calici
+# $VADRSCRIPTSDIR:   /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/vadr
 #
 # sequence file:                                                                       sars-cov2.3.fa
 # output directory:                                                                    my3
 # specify that alert codes in <s> cause FAILure:                                       lowscore,fsthicnf,fstlocnf,insertnn,deletinn [--alt_fail]
-# .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':       NC_045512 [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                              /usr/local/vadr-models-corona-1.1.3-1 [--mdir]
+# .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':       sarscov2 [--mkey]
+# model files are in directory <s>, not in $VADRMODELDIR:                              /panfs/pan1/dnaorg/virseqannot/code/vadr-models-sarscov2-1.2-2dev2 [--mdir]
 # in feature table for failed seqs, never change feature type to misc_feature:         yes [--nomisc]
 # lowsim5{s,f}/LOW_{FEATURE_}SIMILARITY_START minimum length is <n>:                   2 [--lowsim5term]
 # lowsim3{s,f}/LOW_{FEATURE_}SIMILARITY_END minimum length is <n>:                     2 [--lowsim3term]
 # fstlocnf/POSSIBLE_FRAMESHIFT_LOW_CONF minimum average probability for alert is <x>:  0.0 [--fstlowthr]
-# set max allowed memory for cmalign to <n> Mb:                                        64000 [--mxsize]
 # use max length ungapped region from blastn to seed the alignment:                    yes [-s]
 # replace stretches of Ns with expected nts, where possible:                           yes [-r]
+# split input file into chunks, run each chunk separately:                             yes [--split]
+# parallelize across <n> CPU workers (requires --split or --glsearch):                 8 [--cpu]
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ```
 
 Next, `v-annotate.pl` will output information as it proceeds through different steps of the analysis:
 ```
-# Validating input                                                                        ... done. [    1.6 seconds]
-# Preprocessing for N replacement: blastn classification (3 seqs)                         ... done. [    2.3 seconds]
-# Preprocessing for N replacement: coverage determination from blastn results (3 seqs)    ... done. [    0.0 seconds]
-# Replacing Ns based on results of blastn-based pre-processing                            ... done. [    0.0 seconds]
-# Classifying sequences with blastn (3 seqs)                                              ... done. [    1.5 seconds]
-# Determining sequence coverage from blastn results (3 seqs)                              ... done. [    0.0 seconds]
-# Joining alignments from cmalign and blastn for model NC_045512 (3 seqs)                 ... done. [    0.0 seconds]
-# Determining annotation                                                                  ... done. [    1.2 seconds]
-# Validating proteins with blastx (NC_045512: 3 seqs)                                     ... done. [    4.9 seconds]
-# Generating feature table output                                                         ... done. [    0.0 seconds]
-# Generating tabular output                                                               ... done. [    0.0 seconds]
+# Validating input                                                                        ... done. [    0.3 seconds]
+# Splitting sequence file into chunks to run independently in parallel on 8 processors    ... done. [    0.0 seconds]
+# Executing 1 script to process 1 partition(s) of all 3 sequence(s)                       ... done. [   13.1 seconds]
+# Merging and finalizing output                                                           ... done. [    1.1 seconds]
 ```
+
+With the `--split --cpu 8` options, the input fasta script is split up
+into chunks of about 10 full length SARS-CoV-2 each and runs
+`v-annotate.pl` separately on those chunks on 8 different CPUs in
+parallel. When all sequences are finished processing the main script
+merges the output together. In this example, there are only 3
+sequences so there is only 1 chunk run on 1 CPU, but with larger input
+sequence files, there will be more chunks run in parallel.
 
 The `v-annotate.pl` output then includes a summary of the classification of sequences, and the alerts reported:
 ```
@@ -201,39 +203,31 @@ The `v-annotate.pl` output then includes a summary of the classification of sequ
 ```
 And finally a long list of the output files created (truncated for brevity):
 ```
-# Output printed to screen saved in:                                                         my3.vadr.log
-# List of executed commands saved in:                                                        my3.vadr.cmd
-# List and description of all output files saved in:                                         my3.vadr.filelist
-# copy of input fasta file saved in:                                                         my3.vadr.in.fa
-# copy of input fasta file with descriptions removed for blastn saved in:                    my3.vadr.blastn.fa
-# esl-seqstat -a output for input fasta file saved in:                                       my3.vadr.seqstat
-# copy of input fasta file with Ns replaced with descriptions removed for blastn saved in:   my3.vadr.blastn.rpn.fa
-# model NC_045512 feature gene#1 predicted seqs saved in:                                    my3.vadr.NC_045512.gene.1.fa
-# model NC_045512 feature CDS#1 predicted seqs saved in:                                     my3.vadr.NC_045512.CDS.1.fa
-# model NC_045512 feature CDS#2 predicted seqs saved in:                                     my3.vadr.NC_045512.CDS.2.fa
-
-...snip...
-
-# 5 column feature table output for passing sequences saved in:                              my3.vadr.pass.tbl
-# 5 column feature table output for failing sequences saved in:                              my3.vadr.fail.tbl
-# list of passing sequences saved in:                                                        my3.vadr.pass.list
-# list of failing sequences saved in:                                                        my3.vadr.fail.list
-# list of alerts in the feature tables saved in:                                             my3.vadr.alt.list
-# fasta file with passing sequences saved in:                                                my3.vadr.pass.fa
-# fasta file with failing sequences saved in:                                                my3.vadr.fail.fa
-# per-sequence tabular annotation summary file saved in:                                     my3.vadr.sqa
-# per-sequence tabular classification summary file saved in:                                 my3.vadr.sqc
-# per-feature tabular summary file saved in:                                                 my3.vadr.ftr
-# per-model-segment tabular summary file saved in:                                           my3.vadr.sgm
-# per-model tabular summary file saved in:                                                   my3.vadr.mdl
-# per-alert tabular summary file saved in:                                                   my3.vadr.alt
-# alert count tabular summary file saved in:                                                 my3.vadr.alc
-# ungapped seed alignment summary file (-s) saved in:                                        my3.vadr.sda
-# replaced stretches of Ns summary file (-r) saved in:                                       my3.vadr.rpn
+# Output printed to screen saved in:                              my3.vadr.log
+# List of executed commands saved in:                             my3.vadr.cmd
+# List and description of all output files saved in:              my3.vadr.filelist
+# esl-seqstat -a output for input fasta file saved in:            my3.vadr.seqstat
+# 5 column feature table output for passing sequences saved in:   my3.vadr.pass.tbl
+# 5 column feature table output for failing sequences saved in:   my3.vadr.fail.tbl
+# list of passing sequences saved in:                             my3.vadr.pass.list
+# list of failing sequences saved in:                             my3.vadr.fail.list
+# list of alerts in the feature tables saved in:                  my3.vadr.alt.list
+# fasta file with passing sequences saved in:                     my3.vadr.pass.fa
+# fasta file with failing sequences saved in:                     my3.vadr.fail.fa
+# per-sequence tabular annotation summary file saved in:          my3.vadr.sqa
+# per-sequence tabular classification summary file saved in:      my3.vadr.sqc
+# per-feature tabular summary file saved in:                      my3.vadr.ftr
+# per-model-segment tabular summary file saved in:                my3.vadr.sgm
+# per-model tabular summary file saved in:                        my3.vadr.mdl
+# per-alert tabular summary file saved in:                        my3.vadr.alt
+# alert count tabular summary file saved in:                      my3.vadr.alc
+# alignment doctoring tabular summary file saved in:              my3.vadr.dcr
+# ungapped seed alignment summary file (-s) saved in:             my3.vadr.sda
+# replaced stretches of Ns summary file (-r) saved in:            my3.vadr.rpn
 #
 # All output files created in directory ./my3/
 #
-# Elapsed time:  00:00:12.30
+# Elapsed time:  00:00:14.73
 #                hh:mm:ss
 # 
 [ok]
@@ -254,8 +248,9 @@ MT159720.1/1406-G-to-T
 Also, FASTA-formatted sequence files for each the passing and failing
 sequences are `my3.vadr.pass.fa` and `my3.vadr.fail.fa`.
 
-For the two sequences that passed, the annotation is available in the output `my3.vadr.pass.tbl` file and for the sequence that failed
-the annotation is in the `my3.vadr.fail.tbl` file.
+For the two sequences that passed, the annotation is available in the
+output `my3.vadr.pass.tbl` file and for the sequence that failed the
+annotation is in the `my3.vadr.fail.tbl` file.
 
 `my.vadr.pass.tbl`: (with the middle of the table for each sequence removed for brevity)
 ```
@@ -395,6 +390,7 @@ vadr documentation pages, linked to from
 [here](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-),
 or the VADR 1.0 paper ([reference below](#reference)).
 
+HERE HERE HERE 
 ### <a name="exampleoptions"></a>Explanation of options used in example command
 
 The options used in the above command are the recommended set of
