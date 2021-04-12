@@ -17,7 +17,7 @@
 
 2. Download the latest SARS-CoV-2 vadr models (version 1.2-2, gzipped
    tarball) from
-   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.2-2/vadr-models-sarscov2-1.2-2dev2.tar.gz),
+   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.2-2/vadr-models-sarscov2-1.2-2.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
    directory name created (`<sarscov2-models-dir-path>`) for step 3.
 
