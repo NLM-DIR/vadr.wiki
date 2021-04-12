@@ -15,32 +15,32 @@
 1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
 
-2. Download the latest coronavirus vadr models (gzipped tarball) from this [FTP
-   page](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/CURRENT),
-   unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the directory name created
-   (`<sarscov2-models-dir-path>`) for step 3.
+2. Download the latest SARS-CoV-2 vadr models (version 1.2-2, gzipped
+   tarball) from
+   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.2-2/vadr-models-sarscov2-1.2-2dev2.tar.gz),
+   unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
+   directory name created (`<sarscov2-models-dir-path>`) for step 3.
 
 3. Run the `v-annotate.pl` program on an input fasta file with
    SARS-CoV-2 sequences using the recommended command and options
    below (the command is long so you will likely have to scroll to the right to view the entire command).
 
-   ***NOTE: With 1.2 SARS-CoV-2 annotation using VADR now requires 2Gb
-   of RAM per thread, down from 64Gb RAM. This command runs
-   multithreaded on 8 CPUs,
-   and so is only recommended if you have 8 CPUs and 16Gb RAM
-   available. To run on `<n>` CPUs instead, replace `--cpu 8` with
-   `--cpu <n>`. To run single threaded on a single CPU remove the
-   `--cpu 8` option.***
+   ***NOTE: SARS-CoV-2 annotation using VADR v1.2 now requires 2Gb of
+   RAM per thread, down from 64Gb RAM with v1.1.3. This command runs
+   multithreaded on up to 8 CPUs, and so is only recommended if you have at
+   least 8 CPUs and 16Gb RAM available. To run on `<n>` CPUs instead,
+   replace `--cpu 8` with `--cpu <n>`. To run single threaded on a
+   single CPU remove the `--cpu 8` option.***
 
 ```
-v-annotate.pl --cpu 8 --split -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir <sarscov2-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --alt_fail lowscore,fstukcnf,insertnn,deletinn --mdir <sarscov2-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
 ## <a name="sarscov2models"></a>SARS-CoV-2 VADR models
 
 As of April 13, 2021, the VADR model library used by GenBank for
-SARS-CoV-2 annotation ([`vadr-models-corona-1.2-2` model
+SARS-CoV-2 annotation ([`vadr-models-sarscov2-1.2-2` model
 library](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.2-2))
 includes four SARS-CoV-2 models: `NC_045512`, `NC_045512-del28254`,
 `NC045512-MW422255` (B.1.1.7), and `NC_045512-MW809059` (B.1.525). You
@@ -121,14 +121,14 @@ The fasta file of those three sequences can be downloaded
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the coronavirus model directory is in `/usr/local/vadr-models-corona-1.2-2`
+For this example, the coronavirus model directory is in `/usr/local/vadr-models-sarscov2-1.2-2`
 and the `sars-cov2.3.fa` sequence file is in the current directory, and we will create a new directory called `my3`
 into which output files will be written.
 
 To annotate these sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
 
 ```
-v-annotate.pl --cpu 8 --split -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn --mdir /usr/local/vadr-models-corona-1.1.3-1 sars-cov2.3.fa my3
+v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --alt_fail lowscore,fstukcnf,insertnn,deletinn --mdir /usr/local/vadr-models-sarscov2-1.2-2 sars-cov2.3.fa my3
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -138,23 +138,22 @@ When you execute the above command, you should see output similar to the followi
 # v-annotate.pl :: classify and annotate sequences using a CM library
 # VADR 1.2 (April 2021)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Fri Apr  9 16:19:15 2021
-# $VADRBIOEASELDIR:  /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/Bio-Easel
-# $VADRBLASTDIR:     /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/ncbi-blast/bin
-# $VADREASELDIR:     /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/infernal/binaries
-# $VADRINFERNALDIR:  /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/infernal/binaries
-# $VADRMODELDIR:     /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/vadr-models-calici
-# $VADRSCRIPTSDIR:   /panfs/pan1/infernal/notebook/21_0223_vadr_1p2_release/test-installs/vadr-install-dir/vadr
+# date:              Mon Apr 12 07:19:14 2021
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.2/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.2/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.2/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.2/infernal/binaries
+# $VADRMODELDIR:     /usr/local/vadr-install-1.2/vadr-models-calici
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.2/vadr
 #
 # sequence file:                                                                       sars-cov2.3.fa
 # output directory:                                                                    my3
 # specify that alert codes in <s> cause FAILure:                                       lowscore,fsthicnf,fstlocnf,insertnn,deletinn [--alt_fail]
 # .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':       sarscov2 [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                              /panfs/pan1/dnaorg/virseqannot/code/vadr-models-sarscov2-1.2-2dev2 [--mdir]
+# model files are in directory <s>, not in $VADRMODELDIR:                              /usr/local/vadr-models-sarscov2-1.2-2 [--mdir]
 # in feature table for failed seqs, never change feature type to misc_feature:         yes [--nomisc]
 # lowsim5{s,f}/LOW_{FEATURE_}SIMILARITY_START minimum length is <n>:                   2 [--lowsim5term]
 # lowsim3{s,f}/LOW_{FEATURE_}SIMILARITY_END minimum length is <n>:                     2 [--lowsim3term]
-# fstlocnf/POSSIBLE_FRAMESHIFT_LOW_CONF minimum average probability for alert is <x>:  0.0 [--fstlowthr]
 # use max length ungapped region from blastn to seed the alignment:                    yes [-s]
 # replace stretches of Ns with expected nts, where possible:                           yes [-r]
 # split input file into chunks, run each chunk separately:                             yes [--split]
@@ -201,7 +200,7 @@ The `v-annotate.pl` output then includes a summary of the classification of sequ
 3     peptrans  yes*     PEPTIDE_TRANSLATION_PROBLEM  feature     26     1  mat_peptide may not be translated because its parent CDS has a problem
 #---  --------  -------  ---------------------------  -------  -----  ----  -----------
 ```
-And finally a long list of the output files created (truncated for brevity):
+And finally a list of the output files created:
 ```
 # Output printed to screen saved in:                              my3.vadr.log
 # List of executed commands saved in:                             my3.vadr.cmd
@@ -390,29 +389,29 @@ vadr documentation pages, linked to from
 [here](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-),
 or the VADR 1.0 paper ([reference below](#reference)).
 
-HERE HERE HERE 
 ### <a name="exampleoptions"></a>Explanation of options used in example command
 
 The options used in the above command are the recommended set of
 options for SARS-CoV-2 annotation because they are currently (as of
-Jan 5, 2021) being used by NCBI sequence indexers when they evaluate
+April 13, 2021) being used by NCBI sequence indexers when they evaluate
 an incoming SARS-CoV-2 sequence submission.  The options are each briefly
 explained in the table below. More information can be found
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
-and the `-s` and `-r` options are explained more below the table as well.
+and the `-r` and `-s` options are explained more below the table as well.
 
 |option|explanation|
 |------|-----------|
-|`--mxsize 64000` | set the maximum allowed dynamic programming matrix size for the cmalign program to 64Gb|
+|`--split` | split input file into chunks of about 300Kb and run each chunk separately (300Kb can be changed to `<n>` by adding option `--nkb <n>`| 
+|`--cpu 8` | for input sequence files > 300Kb, run multi-threaded by parallelizing across up to 8 CPU workers (8 can be changed to `<n1>` with `--cpu <n1>`, 300Kb can be changed to `<n>` by adding option `--nkb <n>`), requires `--split`|
+|`--glsearch` | use the glsearch program from the FASTA package for the alignment stage, not cmalign, reducing required memory |
 |`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment |
 |`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
 |`--nomisc` | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
+| `--mkey sarcov2` | use the model files with prefix `sarscov2` in the directory from `--mdir` |
 |`--lowsim5term 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the 5' sequence end to `2` nt |
 |`--lowsim3term 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the 3' sequence end to `2` nt |
-| `--mkey NC_045512` | use the model files with prefix `NC_045512` in the directory from `--mdir` |
-| `--mdir /usr/local/vadr-models-corona-1.1-1` | specify that the models to use are in directory /usr/local/vadr-models-corona-1.1-2 |
-| `--fstlowthr 0.0` | specify that all possible frameshifts are reported as alerts (minimum average posterior probability of `0.0`) |
-| `--alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn` | specify that lowscore, frameshirt alerts (fsthicnf,fstlocnf) and large insertions and deletions (insertnn,deletinn) cause a sequence to fail | 
+| `--alt_fail lowscore,fstukcnf,insertnn,deletinn` | specify that lowscore, frameshift (fstukcnf) alerts and large insertions and deletions (insertnn,deletinn) cause a sequence to fail | 
+| `--mdir /usr/local/vadr-models-sarscov2-1.2-2` | specify that the models to use are in directory /usr/local/vadr-models-sarscov2-1.1-2 |
 
 ### <a name="exampleoptions"></a>The `-r` option
 
@@ -470,8 +469,8 @@ length ungapped alignment region using blastn, and fixing that part of
 the alignment to accelerate the usually much slower cmalign alignment step.
 This heuristic works particularly well for many SARS-CoV-2 sequences
 that are highly similar (\~99% identical) to the RefSeq NC_045512.  If
-we run the above example command without `-s`, it would require several
-minutes per sequence instead of several seconds per sequence. When
+we run the above example command without `-s`, it would require about 30 
+seconds per sequence instead of less than ten seconds per sequence. When
 `-s` is used, an additional output file with suffix `.sda` is output
 (format described [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#explanation-of-sda-suffixed-output-files)).
 More information on `-s`, including information on other related
@@ -480,34 +479,26 @@ options is
 
 ## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library
 
-The command above will only compare your input sequences to the three 
+The command above will only compare your input sequences to the four 
 models described above (NC_045512,
-NC_045512-del28254 and NC_045512-MW422255). If you want to annotate
+NC_045512-del28254, NC_045512-MW422255, and NC_045512-MW809059). If you want to annotate
 `v-annotate.pl` to perform the additional step of checking if each
-input sequence is more similar to SARS-CoV-2 or a different
+input sequence is more similar to SARS-CoV-2 or to a different
 *Coronaviridae* RefSeq, or if your input file contains non-SARS-CoV-2
 *Coronaviridae* sequences, you can download a different model file that includes
-the NC_045512 RefSeq and 54 other *Coronaviridae* RefSeqs from
-[this FTP page](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.2-1).
-
+the four SARS-CoV-2 models and 54 other *Coronaviridae* RefSeqs (v1.2-2, gzipped tarball) from
+[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.2-2/vadr-models-corona-1.2-2dev2.tar.gz).
 After downloading and unpacking that model set, 
 change the `--mkey` option in the example
 command above from
 
-`--mkey NC_045512`
+`--mkey sarscov2`
 
 to
 
 `--mkey corona`
 
 But be aware that changing this option will result in slower running times.
-
-Note also that this is an older model file and it only includes the
-`NC_045512` model, and not the other 2 models in the 1.1.3-1 set. (I
-decided to stop including the 54 other *Coronaviridae* models in the
-1.1.3-1 set to make the file size of the model set smaller and more
-portable, but if you're interested in combining these two model sets,
-contact me.)
 
 ## <a name="build"> Building new *Coronaviridae* models
 
