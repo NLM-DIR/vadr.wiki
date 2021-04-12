@@ -21,7 +21,31 @@
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
    directory name created (`<sarscov2-models-dir-path>`) for step 3.
 
-3. Run the `v-annotate.pl` program on an input fasta file with
+3. <a name="trim">Remove terminal ambiguous nucleotides from your
+   input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
+   script in `$VADRSCRIPTSDIR/miniscripts/`.  The GenBank SARS-CoV-2
+   submission processing pipeline removes ambiguous nucleotides from
+   the beginning and ends of sequences and also sequences that are
+   less than 50nt or more than 30,000nt (after trimming) prior to
+   running VADR, so to make sure your local VADR results are
+   consistent with GenBank's VADR results, you should trim terminal
+   ambiguous nucleotides first.
+   
+   ***WARNING: the `fasta-trim-terminal-ambigs.pl` script will not
+   exactly reproduce the trimming that the GenBank pipeline does in
+   some rare cases, but should fix the large majority of the
+   discrepancies you might see between local VADR results and GenBank
+   results.***
+
+   To remove terminal ambiguous nucleotides from your sequence file
+   `<input-fasta-file>` and to remove short and long sequences to create a new trimmed file
+   `<trimmed-fasta-file>`, execute:
+
+```
+$VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 30000 <input-fasta-file> > <trimmed-fasta-file>
+```        
+
+4. Run the `v-annotate.pl` program on an input trimmed fasta file with
    SARS-CoV-2 sequences using the recommended command and options
    below (the command is long so you will likely have to scroll to the right to view the entire command).
 
@@ -117,15 +141,23 @@ SARS-CoV-2 sequences from GenBank using the same command and options that
 GenBank currently uses to screen incoming SARS-CoV-2 sequences. 
 
 The fasta file of those three sequences can be downloaded
-[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/sars-cov2.3.fa).
+[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/pretrim.sars-cov2.3.fa).
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the coronavirus model directory is in `/usr/local/vadr-models-sarscov2-1.2-2`
-and the `sars-cov2.3.fa` sequence file is in the current directory, and we will create a new directory called `my3`
-into which output files will be written.
+For this example, the SARS-CoV-2 model directory is in `/usr/local/vadr-models-sarscov2-1.2-2`
+and the `pretrim.sars-cov2.3.fa` sequence file is in the current directory. We will create a new file
+`sars-cov2.3.fa` with trimmed sequences in the next step, and then a new directory called `my3` in the
+the following step into which VADR output files will be written.
 
-To annotate these sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
+First, as explained [above](#trim), remove terminal ambiguous nucleotides and sequences that are shorter than 50nt or
+longer than 30,000nt with the command:
+
+```
+$VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 30000 pretrim.sars-cov2.3.fa > sars-cov2.3.fa
+```
+
+Next, to annotate the trimmed sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
 
 ```
 v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --alt_fail lowscore,fstukcnf,insertnn,deletinn --mdir /usr/local/vadr-models-sarscov2-1.2-2 sars-cov2.3.fa my3
