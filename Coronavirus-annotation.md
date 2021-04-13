@@ -147,17 +147,19 @@ The fasta file of those three sequences can be downloaded
 
 For this example, the SARS-CoV-2 model directory is in `/usr/local/vadr-models-sarscov2-1.2-2`
 and the `pretrim.sars-cov2.3.fa` sequence file is in the current directory. We will create a new file
-`sars-cov2.3.fa` with trimmed sequences in the next step, and then a new directory called `my3` in the
-the following step into which VADR output files will be written.
+`sars-cov2.3.fa` with trimmed sequences in the next step. 
 
-First, as explained [above](#trim), remove terminal ambiguous nucleotides and sequences that are shorter than 50nt or
+As explained [above](#trim), remove terminal ambiguous nucleotides and sequences that are shorter than 50nt or
 longer than 30,000nt with the command:
 
 ```
 $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 30000 pretrim.sars-cov2.3.fa > sars-cov2.3.fa
 ```
 
-Next, to annotate the trimmed sequences using the recommended `v-annotate.pl` options for SARS-CoV-2, run the command (scroll to right to see full command):
+Next, to annotate the trimmed sequences using the recommended
+`v-annotate.pl` options for SARS-CoV-2, run the following command (scroll to the
+right to see full command), which will create a new directory called
+`my3` into which VADR output files will be written.
 
 ```
 v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --alt_fail lowscore,fstukcnf,insertnn,deletinn --mdir /usr/local/vadr-models-sarscov2-1.2-2 sars-cov2.3.fa my3
@@ -498,7 +500,8 @@ represent the expected nucleotides at the corresponding positions).
 
 The `-s` option speeds up `v-annotate.pl` by identifying the maximum
 length ungapped alignment region using blastn, and fixing that part of
-the alignment to accelerate the usually much slower cmalign alignment step.
+the alignment and only using a more expensive alignment program
+(glsearch or cmalign) for the remainder of the sequence.
 This heuristic works particularly well for many SARS-CoV-2 sequences
 that are highly similar (\~99% identical) to the RefSeq NC_045512.  If
 we run the above example command without `-s`, it would require about 30 
