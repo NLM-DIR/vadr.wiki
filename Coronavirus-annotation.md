@@ -54,7 +54,8 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 3
    multithreaded on up to 8 CPUs, and so is only recommended if you have at
    least 8 CPUs and 16Gb RAM available. To run on `<n>` CPUs instead,
    replace `--cpu 8` with `--cpu <n>`. To run single threaded on a
-   single CPU remove the `--cpu 8` option.***
+   single CPU remove the `--cpu 8` option. The `--split` and `--cpu` options
+   are incompatible with `-p`.***
 
 ```
 v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --alt_fail lowscore,fstukcnf,insertnn,deletinn --mdir <sarscov2-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
