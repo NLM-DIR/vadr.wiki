@@ -8,6 +8,8 @@
 
 ## [Building new *Coronaviridae* models](#build)
 
+## [Additional VADR documentation](#docs)
+
 ---
 
 ## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.2:
@@ -73,42 +75,33 @@ can determine which model was used to annotate any given input
 sequence in the `.sqa` vadr output files described more
 [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md).
 
-The `NC_045512` model has a length of 29903 nt and is based on the
+1. `NC_045512` model: based on the
 RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
-sequence.
+sequence, has a length of 29903 nt.
  
-The `NC_045512-del28254` model is identical to the `NC_045512` model
+2. `NC_045512-del28254` model:  identical to the `NC_045512` model
 except that the single nucleotide at position 28254 is deleted. This
 single nucleotide deletion affects the stop codon for the ORF8 CDS
 relative to the `NC_045512` RefSeq, extending the length of ORF8 by
 four amino acids in the `NC_045512-del28254` model relative to the
-`NC_045512` RefSeq model.
+`NC_045512` RefSeq model. Length is 29902 nt.
 
-The `NC_045512-MW422255` model has a length of 29884 nt and is based
-on the [MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1)
-sequence ***but*** modified as follows:
-
- * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt on
-   the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
-   sequence, using the nucleotides from NC_045512
-
- * replacing the 8 N nucleotides with the corresponding nucleotide
+3. `NC_045512-MW422255` model: aimed at facilitating submission of
+sequences from the B.1.1.7 lineage. The length of this model is 29884
+nt. It is based on the
+[MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1) sequence
+***but*** modified as follows: 
+   * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt 
+     on the 3' end so the 5' and 3' ends match up with the NC_045512
+     RefSeq sequence, using the nucleotides from NC_045512
+   * replacing the 8 N nucleotides with the corresponding nucleotide
    from NC_045512
 
-The addition of NC_045512-MW422255 is aimed at facilitating submission
-of sequences from lineages currently referred to as B.1.1.7, 501Y.V1
-or 20I.
 
-The `NC_045512-MW809059` model has a length of 29830 nt and is based
-on the [MW809059.1](https://www.ncbi.nlm.nih.gov/nuccore/MW809059.1)
-sequence ***but*** modified as follows:
-
- * extending the MW809059 sequence by 2 nt on the 5' end and 50 nt on
-   the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
-   sequence, using the nucleotides from NC_045512
-
-The addition of NC_045512-MW422255 is aimed at facilitating submission
-of sequences from the lineage currently referred to as B.1.525.
+4. `NC_045512-MW809059` model: aimed at facilitating submission of sequences from the lineage currently referred to as B.1.525. The length of this model is 29830 nt. It is based on the [MW809059.1](https://www.ncbi.nlm.nih.gov/nuccore/MW809059.1) sequence ***but*** modified as follows:  
+   * extending the MW809059 sequence by 2 nt on the 5' end and 50 nt on
+     the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
+     sequence, using the nucleotides from NC_045512
 
 The following table includes information on the 12 CDS features
 in the NC_045512 RefSeq and the two variant models:
@@ -540,6 +533,32 @@ But be aware that changing this option will result in slower running times.
 
 You can use VADR's `v-build.pl` program to build additional models of 
 *Coronaviridae* GenBank sequences. More information is [here](https://github.com/ncbi/vadr/blob/master/documentation/build.md).
+
+---
+## <a name="docs"> Additional VADR documentation
+
+* [VADR README](https://github.com/ncbi/vadr/blob/master/README.md#top)
+* [VADR installation instructions](https://github.com/ncbi/vadr/blob/master/documentation/install.md#top)
+  * [Installation using `vadr-install.sh`](https://github.com/ncbi/vadr/blob/master/documentation/install.md#install)
+  * [Setting environment variables](https://github.com/ncbi/vadr/blob/master/documentation/install.md#environment)
+  * [Verifying successful installation](https://github.com/ncbi/vadr/blob/master/documentation/install.md#tests)
+  * [Further information](https://github.com/ncbi/vadr/blob/master/documentation/install.md#further)
+* [`v-build.pl` example usage and command-line options](https://github.com/ncbi/vadr/blob/master/documentation/build.md#top)
+  * [`v-build.pl` example usage](https://github.com/ncbi/vadr/blob/master/documentation/build.md#exampleusage)
+  * [`v-build.pl` command-line options](https://github.com/ncbi/vadr/blob/master/documentation/build.md#options)
+  * [Building a VADR model library](https://github.com/ncbi/vadr/blob/master/documentation/build.md#library)
+  * [How the VADR 1.0 model library was constructed](https://github.com/ncbi/vadr/blob/master/documentation/build.md#1.0library)
+* [`v-annotate.pl` example usage, command-line options and alert information](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#top)
+  * [`v-annotate.pl` example usage](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#exampleusage)
+  * [`v-annotate.pl` command-line options](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#options)
+  * [Basic Information on `v-annotate.pl` alerts](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#alerts)
+  * [Additional information on `v-annotate.pl` alerts](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#alerts2)
+* [VADR output file formats](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#top)
+  * [VADR output files created by all VADR scripts](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#generic)
+  * [`v-build.pl` output files](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#build)
+  * [`v-annotate.pl` output files](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#annotate)
+  * [VADR `coords` coordinate string format](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#coords)
+  * [VADR sequence naming conventions](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#seqnames)
 
 ---
 ## Reference <a name="reference"></a>
