@@ -8,7 +8,7 @@
 
 ## [Building new *Coronaviridae* models](#build)
 
-## [Additional documentation on VADR](#docs)
+## [Additional VADR documentation](#docs)
 
 ---
 
