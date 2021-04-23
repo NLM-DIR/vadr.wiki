@@ -8,6 +8,8 @@
 
 ## [Building new *Coronaviridae* models](#build)
 
+## [Additional documentation on VADR](#docs)
+
 ---
 
 ## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.2:
@@ -531,6 +533,32 @@ But be aware that changing this option will result in slower running times.
 
 You can use VADR's `v-build.pl` program to build additional models of 
 *Coronaviridae* GenBank sequences. More information is [here](https://github.com/ncbi/vadr/blob/master/documentation/build.md).
+
+---
+## <a name="docs"> Additional VADR documentation
+
+* [VADR README](https://github.com/ncbi/vadr/blob/master/README.md#top)
+* [VADR installation instructions](https://github.com/ncbi/vadr/blob/master/documentation/install.md#top)
+  * [Installation using `vadr-install.sh`](https://github.com/ncbi/vadr/blob/master/documentation/install.md#install)
+  * [Setting environment variables](https://github.com/ncbi/vadr/blob/master/documentation/install.md#environment)
+  * [Verifying successful installation](https://github.com/ncbi/vadr/blob/master/documentation/install.md#tests)
+  * [Further information](https://github.com/ncbi/vadr/blob/master/documentation/install.md#further)
+* [`v-build.pl` example usage and command-line options](https://github.com/ncbi/vadr/blob/master/documentation/build.md#top)
+  * [`v-build.pl` example usage](https://github.com/ncbi/vadr/blob/master/documentation/build.md#exampleusage)
+  * [`v-build.pl` command-line options](https://github.com/ncbi/vadr/blob/master/documentation/build.md#options)
+  * [Building a VADR model library](https://github.com/ncbi/vadr/blob/master/documentation/build.md#library)
+  * [How the VADR 1.0 model library was constructed](https://github.com/ncbi/vadr/blob/master/documentation/build.md#1.0library)
+* [`v-annotate.pl` example usage, command-line options and alert information](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#top)
+  * [`v-annotate.pl` example usage](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#exampleusage)
+  * [`v-annotate.pl` command-line options](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#options)
+  * [Basic Information on `v-annotate.pl` alerts](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#alerts)
+  * [Additional information on `v-annotate.pl` alerts](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#alerts2)
+* [VADR output file formats](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#top)
+  * [VADR output files created by all VADR scripts](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#generic)
+  * [`v-build.pl` output files](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#build)
+  * [`v-annotate.pl` output files](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#annotate)
+  * [VADR `coords` coordinate string format](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#coords)
+  * [VADR sequence naming conventions](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#seqnames)
 
 ---
 ## Reference <a name="reference"></a>
