@@ -439,7 +439,7 @@ and the `-r` and `-s` options are explained more below the table as well.
 |`--lowsim5term 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the 5' sequence end to `2` nt |
 |`--lowsim3term 2` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the 3' sequence end to `2` nt |
 | `--alt_fail lowscore,fstukcnf,insertnn,deletinn` | specify that lowscore, frameshift (fstukcnf) alerts and large insertions and deletions (insertnn,deletinn) cause a sequence to fail | 
-| `--mdir /usr/local/vadr-models-sarscov2-1.2-2` | specify that the models to use are in directory /usr/local/vadr-models-sarscov2-1.1-2 |
+| `--mdir /usr/local/vadr-models-sarscov2-1.2-2` | specify that the models to use are in directory /usr/local/vadr-models-sarscov2-1.2-2 |
 
 ### <a name="exampleoptions"></a>The `-r` option
 
