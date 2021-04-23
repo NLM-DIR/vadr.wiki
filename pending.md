@@ -101,9 +101,9 @@ of sequences from the lineage currently referred to as B.1.525.
 The length of this model is 29830 nt. It is based 
 on the [MW809059.1](https://www.ncbi.nlm.nih.gov/nuccore/MW809059.1)
 sequence ***but*** modified as follows:
- * extending the MW809059 sequence by 2 nt on the 5' end and 50 nt on
-   the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
-   sequence, using the nucleotides from NC_045512
+         * extending the MW809059 sequence by 2 nt on the 5' end and 50 nt on
+           the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
+           sequence, using the nucleotides from NC_045512
 
 The following table includes information on the 12 CDS features
 in the NC_045512 RefSeq and the two variant models:
