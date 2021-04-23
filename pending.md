@@ -73,19 +73,18 @@ can determine which model was used to annotate any given input
 sequence in the `.sqa` vadr output files described more
 [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md).
 
-The `NC_045512` model has a length of 29903 nt and is based on the
+1. `NC_045512` model: based on the
 RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
-sequence.
+sequence, has a length of 29903 nt.
  
-The `NC_045512-del28254` model is identical to the `NC_045512` model
+2. `NC_045512-del28254` model:  identical to the `NC_045512` model
 except that the single nucleotide at position 28254 is deleted. This
 single nucleotide deletion affects the stop codon for the ORF8 CDS
 relative to the `NC_045512` RefSeq, extending the length of ORF8 by
 four amino acids in the `NC_045512-del28254` model relative to the
-`NC_045512` RefSeq model.
+`NC_045512` RefSeq model. Length is 29902 nt.
 
-The `NC_045512-MW422255` model has a length of 29884 nt and is based
-on the [MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1)
+3. `NC_045512-MW422255` model: based on the [MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1)
 sequence ***but*** modified as follows:
 
  * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt on
@@ -97,9 +96,9 @@ sequence ***but*** modified as follows:
 
 The addition of NC_045512-MW422255 is aimed at facilitating submission
 of sequences from lineages currently referred to as B.1.1.7, 501Y.V1
-or 20I.
+or 20I. The length of this model is 29884 nt.
 
-The `NC_045512-MW809059` model has a length of 29830 nt and is based
+4. `NC_045512-MW809059` mode: based
 on the [MW809059.1](https://www.ncbi.nlm.nih.gov/nuccore/MW809059.1)
 sequence ***but*** modified as follows:
 
@@ -109,6 +108,7 @@ sequence ***but*** modified as follows:
 
 The addition of NC_045512-MW422255 is aimed at facilitating submission
 of sequences from the lineage currently referred to as B.1.525.
+The length of this model is 29830 nt.
 
 The following table includes information on the 12 CDS features
 in the NC_045512 RefSeq and the two variant models:
