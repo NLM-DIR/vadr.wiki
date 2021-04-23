@@ -85,8 +85,11 @@ four amino acids in the `NC_045512-del28254` model relative to the
 `NC_045512` RefSeq model. Length is 29902 nt.
 
 3. `NC_045512-MW422255` model: aimed at facilitating submission of sequences from the B.1.1.7 lineage. The length of this model is 29884 nt. It is based on the [MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1) sequence ***but*** modified as follows: 
-   * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt on the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq sequence, using the nucleotides from NC_045512
-   * replacing the 8 N nucleotides with the corresponding nucleotide from NC_045512
+   * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt 
+     on the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq sequence, using the nucleotides from NC_045512
+   * replacing the 8 N nucleotides with the corresponding 
+   nucleotide from NC_045512
+
 
 4. `NC_045512-MW809059` model: aimed at facilitating submission
 of sequences from the lineage currently referred to as B.1.525.
