@@ -12,8 +12,7 @@
 
 ---
 
-## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR
-   v1.2 or later version:
+## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.2 or later version:
 
 1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
