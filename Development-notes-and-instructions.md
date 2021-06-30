@@ -44,7 +44,7 @@ VADR depends on several other repositories at github:
 * [infernal](https://github.com/EddyRivasLab/infernal)
 * [hmmer](https://github.com/EddyRivasLab/hmmer)
 
-Further, Bio-Easel and infernal also depends on [easel](https://github.com/EddyRivasLab/easel).
+Further, Bio-Easel, infernal and hmmer also depend on [easel](https://github.com/EddyRivasLab/easel).
 
 vadr also requires NCBI BLAST version 2.11.0+.
 
