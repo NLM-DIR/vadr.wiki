@@ -63,10 +63,10 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 3
 v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn --mdir <sarscov2-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
-5. <a name="mapcoords">OPTIONALLY map non-NC_045512 model coordinates 
-   in the output `.alt.list` file to NC_045512 coordinates using the
-   `vadr-map-model-coords.pl`
-   script in `$VADRSCRIPTSDIR/miniscripts/`. The output `alt.list` 
+5. <a name="mapcoords">(MOSTLY RELEVANT FOR ADVANCED USERS) OPTIONALLY
+   map non-NC_045512 model coordinates in the output `.alt.list` file
+   to NC_045512 coordinates using the `vadr-map-model-coords.pl`
+   script in `$VADRSCRIPTSDIR/miniscripts/`. The output `alt.list`
    file includes information on all fatal alerts that cause sequences
    to fail along with the relevant model coordinates for those alerts.
    Some users may be interested in converting all non-NC_045512 model
