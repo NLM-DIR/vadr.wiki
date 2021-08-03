@@ -2,7 +2,11 @@
 
 ## [SARS-CoV-2 VADR models](#sarscov2models)
 
+## [Many alerts/errors in ORF3a, ORF6, ORF7a, ORF7b, ORF8, and ORF10 do not cause a sequence to FAIL](#miscfeaturization)
+
 ## [Example annotation of SARS-CoV-2 sequences](#example)
+ * [Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files](#tutorialmapcoords)
+ * [Explanation of options used in example annotation](#exampleoptions)
 
 ## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library](#extended)
 
@@ -151,6 +155,25 @@ script in the `$VADRSCRIPTSDIR/miniscripts` directory. For example:
 $VADRSCRIPTSDIR/miniscripts/vadr-map-two-complete-models.pl <sarscov2-models-dir-path>/sarscov2.mmap NC_045512-MW422255 NC_045512`
 ```
 
+---
+## <a name="miscfeaturization"></a>Many alerts/errors in ORF3a, ORF6, ORF7a, ORF7b, ORF8, and ORF10 do not cause a sequence to FAIL
+
+As of August 5, 2021, many common problems (e.g. early stop codons,
+frameshift mutations, etc.) in ORF3a, ORF6, ORF7a, ORF7b, ORF8, and
+ORF10 will no longer cause a sequence to fail VADR as they did
+previously. Instead such problems will cause that feature to not be
+annotated as a CDS but rather as a `misc_feature`, and no protein
+translation product and corresponding entry in the GenBank Protein
+database will be created. (Since February 2021, ORF8 was
+misc_featur-izable in this way, but ORF3a, ORF6, ORF7a, ORF7b, and
+ORF10 were not.)  
+
+Because the alerts related to these problems no longer cause failure
+they will not be reported in the `.alt.list` or GenBank submission
+portal detailed error report `.tsv` file but information on them will
+still be output to the VADR `.alt` output file.
+
+---
 ## <a name="example">Example annotation of SARS-CoV-2 sequences
 
 This section shows output from an example `v-annotate.pl` annotation of three
@@ -423,7 +446,7 @@ vadr documentation pages, linked to from
 [here](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-),
 or the VADR 1.0 paper ([reference below](#reference)).
 
-### <a name="tutorialmapcoords"></a>Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` output files>
+### <a name="tutorialmapcoords"></a>Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files>
 
 VADR uses four different SARS-CoV-2 models as explained
 [above](#sarscov2models) and reports which model is used to annotate
@@ -564,6 +587,7 @@ More information on `-s`, including information on other related
 options is
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-options-related-to-blastn-derived-seeded-alignment-acceleration).
 
+---
 ## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library
 
 The command above will only compare your input sequences to the four 
