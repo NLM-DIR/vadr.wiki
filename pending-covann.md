@@ -166,7 +166,12 @@ annotated as a CDS but rather as a `misc_feature`, and no protein
 translation product and corresponding entry in the GenBank Protein
 database will be created. (Since February 2021, ORF8 was
 misc_featur-izable in this way, but ORF3a, ORF6, ORF7a, ORF7b, and
-ORF10 were not.)  
+ORF10 were not.) 
+
+A sequence *will* fail if 3 or more of the listed ORF features are
+annotated as misc_features with the `nmiscftr` alert
+(*TOO_MANY_MISC_FEATURES*). In the GenBank submission portal, this
+alert will trigger manual review by GenBank staff.
 
 Because the alerts related to these problems no longer cause failure
 they will not be reported in the `.alt.list` or GenBank submission
