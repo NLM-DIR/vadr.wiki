@@ -1,4 +1,4 @@
-## [How to annotate SARS-CoV-2 sequences with VADR v1.2 or later version](#howto)
+## [How to annotate SARS-CoV-2 sequences with VADR v1.3 or later version](#howto)
 
 ## [SARS-CoV-2 VADR models](#sarscov2models)
 
