@@ -5,6 +5,7 @@
 ## [Many alerts/errors in ORF3a, ORF6, ORF7a, ORF7b, ORF8, and ORF10 do not cause a sequence to FAIL](#miscfeaturization)
 
 ## [Example annotation of SARS-CoV-2 sequences](#example)
+ * [How to interpret VADR alert and error messages](#howtointerpret)
  * [Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files](#tutorialmapcoords)
  * [Explanation of options used in example annotation](#exampleoptions)
 
@@ -451,11 +452,21 @@ the `CDS_HAS_STOP_CODON` errors at the end of the feature table.
 
 The annotation information is also available in other files with
 different formats, such as the `my4/my4.vadr.ftr` file, which may be
-easier to parse for some applications.  For more information on how to
-interpret these results and files, including file formats, see the
+easier to parse for some applications.
+
+### <a name="howtointerpret"></a>How to interpret VADR alert/error messages and other output]
+
+For examples of alerts/errors and more information on how to interpret the
+VADR output related to those alerts in the output feature tables, `.alt.list`
+file and the GenBank submission portal detailed error report `.tsv`
+files, see [this vadr documentation page](https://github.com/ncbi/vadr/blob/master/alerts.md).
+
+For more information on how to interpret VADR results and additional
+files, including information on file formats, see the
 vadr documentation pages, linked to from
 [here](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-),
 or the VADR 1.0 paper ([reference below](#reference)).
+
 
 ### <a name="tutorialmapcoords"></a>Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files>
 
