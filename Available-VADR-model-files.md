@@ -23,7 +23,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 ---
 
 ##<a name="calici"></a>**Norovirus and other *Caliciviridae* RefSeq VADR models**
-* ***THIS SET OF MODELS IS INSTALLED WITH VADR*** (current set is installed with VADR v1.2) and is referred
+* ***THIS SET OF MODELS IS INSTALLED WITH VADR*** (current set is installed with VADR v1.3) and is referred
   to in the documentation as the "default" set of models
 * these models are currently used to validate and annotate incoming Norovirus sequence submissions to GenBank
   using the following options:
