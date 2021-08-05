@@ -454,7 +454,7 @@ The annotation information is also available in other files with
 different formats, such as the `my4/my4.vadr.ftr` file, which may be
 easier to parse for some applications.
 
-### <a name="howtointerpret"></a>How to interpret VADR alert/error messages and other output]
+### <a name="howtointerpret"></a>How to interpret VADR alert/error messages and other output
 
 For examples of alerts/errors and more information on how to interpret the
 VADR output related to those alerts in the output feature tables, `.alt.list`
@@ -468,7 +468,7 @@ vadr documentation pages, linked to from
 or the VADR 1.0 paper ([reference below](#reference)).
 
 
-### <a name="tutorialmapcoords"></a>Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files>
+### <a name="tutorialmapcoords"></a>Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files
 
 VADR uses four different SARS-CoV-2 models as explained
 [above](#sarscov2models) and reports which model is used to annotate
