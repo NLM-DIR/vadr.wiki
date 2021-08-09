@@ -29,7 +29,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
   using the following options:
 
   ```
-  v-annotate.pl --group Norovirus --nomisc --noprotid <fasta-file-to-annotate> <output-directory-to-create>
+  v-annotate.pl --split --cpu 1 --group Norovirus --nomisc --noprotid <fasta-file-to-annotate> <output-directory-to-create>
   ```
 
 * ***Previously*** (v 1.1.3 and earlier) the default set of models included both *Caliciviridae* and *Flaviviridae* models, but 
@@ -49,7 +49,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
   using the following options:
 
   ```
-  v-annotate.pl --group Dengue --nomisc --noprotid --mkey flavi <fasta-file-to-annotate> <output-directory-to-create>
+  v-annotate.pl --split --cpu 1 --group Dengue --nomisc --noprotid --mkey flavi <fasta-file-to-annotate> <output-directory-to-create>
   ```
 
 * ***Previously*** (v 1.1.3 and earlier) the default set of models included both *Caliciviridae* and *Flaviviridae* models, but 
@@ -61,11 +61,11 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 ---
 ##<a name="cox1"></a>**Metazoan Cytochrome c oxidase I (COX1) VADR models**
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT)
-* these models are currently used to validate and annotate incoming Norovirus sequence submissions to GenBank
+* these models are currently used to validate and annotate incoming cox1 (nucleotide) sequence submissions to GenBank
   using the following options:
 
   ```
-  v-annotate.pl --xmaxdel 3 --xmaxins 3 --xlongest --mkey cox1 --alt_pass lowcovrg --alt_fail fsthicnf,fstlocnf --fstlowthr 0.0 --fstminnt 5 --nomisc --noprotid --xsub <cox1-models-dir-path>/cox1.phy.xsub --mdir <cox1-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+  v-annotate.pl --split --cpu 4 --xmaxdel 3 --xmaxins 3 --xlongest --mkey cox1 --alt_pass lowcovrg --alt_fail fstlocfi,fstlocf5,fstlocf3 --fstminnti 5 --fstminnt5 5 --fstminnt3 5 --nomisc --noprotid --xsub <cox1-models-dir-path>/cox1.phy.xsub --mdir <cox1-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
   ```
 
 * see the `00README.txt` file included in the tarball of models for more
