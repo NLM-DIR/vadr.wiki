@@ -80,7 +80,7 @@ v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim
    for each alert, execute:
 
 ```
-$VADRSCRIPTSDIR/miniscripts/vadr-map-model-coords.pl <sarscov2-model-dir-path>/sarscov2.mmap <output-directory>/<output-alt-list-file> NC_045512
+$VADRSCRIPTSDIR/miniscripts/vadr-map-model-coords.pl <output-directory>/<output-alt-list-file> <sarscov2-model-dir-path>/sarscov2.mmap NC_045512
 ```        
 
 ---
