@@ -22,9 +22,9 @@
 1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
 
-2. Download the latest SARS-CoV-2 vadr models (version 1.3-1, gzipped
+2. Download the latest SARS-CoV-2 vadr models (version 1.3-2, gzipped
    tarball) from
-   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.3-1/vadr-models-sarscov2-1.3-1.tar.gz),
+   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.3-2/vadr-models-sarscov2-1.3-2.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
    directory name created (`<sarscov2-models-dir-path>`) for step 3.
 
@@ -56,105 +56,48 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 3
    SARS-CoV-2 sequences using the recommended command and options
    below (the command is long so you will likely have to scroll to the right to view the entire command).
 
-   ***NOTE: The options below have changed for vadr 1.3. Also, the following
-   command runs multithreaded on up to 8 CPUs, and so is only
-   recommended if you have at least 8 CPUs and 16Gb RAM available. To
-   run on `<n>` CPUs instead, replace `--cpu 8` with `--cpu <n>`. To
-   run single threaded on a single CPU remove the `--cpu 8`
-   option. The `--split` and `--cpu` options are incompatible with
-   `-p`.***
+   ***NOTE: The following command runs multithreaded on up to 8 CPUs,
+   and so is only recommended if you have at least 8 CPUs and 16Gb RAM
+   available. To run on `<n>` CPUs instead, replace `--cpu 8` with
+   `--cpu <n>`. To run single threaded on a single CPU remove the
+   `--cpu 8` option. The `--split` and `--cpu` options are
+   incompatible with `-p`.***
 
 ```
 v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn --mdir <sarscov2-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
-5. <a name="mapcoords">(MOSTLY RELEVANT FOR ADVANCED USERS) OPTIONALLY
-   map non-NC_045512 model coordinates in the output `.alt.list` file
-   to NC_045512 coordinates using the `vadr-map-model-coords.pl`
-   script in `$VADRSCRIPTSDIR/miniscripts/`. The output `alt.list`
-   file includes information on all fatal alerts that cause sequences
-   to fail along with the relevant model coordinates for those alerts.
-   Some users may be interested in converting all non-NC_045512 model
-   coordinates to NC_045512 coordinates to help with further analysis.
-   To add an additional tab-delimited field with NC_045512 coordinates
-   for each alert, execute:
-
-```
-$VADRSCRIPTSDIR/miniscripts/vadr-map-model-coords.pl <output-directory>/<output-alt-list-file> <sarscov2-model-dir-path>/sarscov2.mmap NC_045512
-```        
-
 ---
 ## <a name="sarscov2models"></a>SARS-CoV-2 VADR models
 
-As of April 13, 2021, the VADR model library used by GenBank for
-SARS-CoV-2 annotation ([`vadr-models-sarscov2-1.3-1` model
-library](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.3-1))
-includes four SARS-CoV-2 models: `NC_045512`, `NC_045512-del28254`,
-`NC045512-MW422255` (B.1.1.7), and `NC_045512-MW809059` (B.1.525). You
-can determine which model was used to annotate any given input
-sequence in the `.sqa` vadr output files described more
-[here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md).
-
-1. `NC_045512` model: based on the
-RefSeq [NC_045512.2](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
-sequence, has a length of 29903 nt.
- 
-2. `NC_045512-del28254` model:  identical to the `NC_045512` model
-except that the single nucleotide at position 28254 is deleted. This
-single nucleotide deletion affects the stop codon for the ORF8 CDS
-relative to the `NC_045512` RefSeq, extending the length of ORF8 by
-four amino acids in the `NC_045512-del28254` model relative to the
-`NC_045512` RefSeq model. Length is 29902 nt.
-
-3. `NC_045512-MW422255` model: aimed at facilitating submission of
-sequences from the B.1.1.7 lineage. The length of this model is 29884
-nt. It is based on the
-[MW422255.1](https://www.ncbi.nlm.nih.gov/nuccore/MW422255.1) sequence
-***but*** modified as follows: 
-   * extending the MW422255 sequence by 54 nt on the 5' end and 67 nt 
-     on the 3' end so the 5' and 3' ends match up with the NC_045512
-     RefSeq sequence, using the nucleotides from NC_045512
-   * replacing the 8 N nucleotides with the corresponding nucleotide
-   from NC_045512
-
-
-4. `NC_045512-MW809059` model: aimed at facilitating submission of sequences from the lineage currently referred to as B.1.525. The length of this model is 29830 nt. It is based on the [MW809059.1](https://www.ncbi.nlm.nih.gov/nuccore/MW809059.1) sequence ***but*** modified as follows:  
-   * extending the MW809059 sequence by 2 nt on the 5' end and 50 nt on
-     the 3' end so the 5' and 3' ends match up with the NC_045512 RefSeq
-     sequence, using the nucleotides from NC_045512
+As of December 3, 2021, the VADR model library used by GenBank for
+SARS-CoV-2 annotation ([`vadr-models-sarscov2-1.3-2` model
+file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.3-2/vadr-models-sarscov2-1.3-2.tar.gz)
+includes a single SARS-CoV-2 model based on the
+[`NC_045512.2`](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
+RefSeq sequence of length 29903 nt. Previously, four SARS-CoV-2 models
+were used but our internal testing showed that using multiple models
+sometimes leads to undesired results. Some features introduced in vadr
+v1.3 make it so that using the single RefSeq model is sufficient.
 
 The following table includes information on the 12 CDS features
-in the NC_045512 RefSeq and the two variant models:
+in the NC_045512 RefSeq:
 
 
-| CDS product                    | gene    | `NC_045512` model positions | `NC_045512-MW422255` model positions | `NC_045512-MW809059` model positions |
-|--------------------------------|---------|-----------------------------|--------------------------------------|--------------------------------------|
-| ORF1ab polyprotein             | ORF1ab  | 266-13468,13468-21555 | 266-13459,13459-21546 | 266-13459,13459-21546 |
-| ORF1a polyprotein              | ORF1ab  | 266-13483             | 266-13474             | 266-13474             |
-| surface glycoprotein           | S       | 21563-25384           | 21554-25366           | 21554-25366           |
-| ORF3a protein                  | ORF3a   | 25393-26220           | 25375-26202           | 25375-26202           |
-| envelope protein               | E       | 26245-26472           | 26227-26454           | 26227-26454           | 
-| membrane glycoprotein          | M       | 26523-27191           | 26505-27173           | 26505-27173           |
-| ORF6 protein                   | ORF6    | 27202-27387           | 27184-27369           | 27184-27366           |
-| ORF7a protein                  | ORF7a   | 27394-27759           | 27376-27741           | 27373-27738           |
-| ORF7b                          | ORF7b   | 27756-27887           | 27738-27869           | 27735-27866           |
-| *ORF8 protein*                 | *ORF8*  | *27894-28259*         | *27876-27956*         | *27873-28238*         |
-| nucleocapsid phosphoprotein    | N       | 28274-29533           | 28255-29514           | 28253-29509           |
-| ORF10 protein                  | ORF10   | 29558-29674           | 29539-29655           | 29534-29650           |
-
-The ORF8 protein CDS is italicized above because it
-is 285nt (95aa) shorter in the NC_045512-MW422255 model due to an
-earlier stop codon and it is annotated as `truncated ORF8 protein` in
-the output VADR feature table file in sequences classified to the
-NC_045512-MW422255 model.
-
-To create a text file that shows how each position of one model maps
-to another model, you can use the `vadr-map-two-complete-models.pl`
-script in the `$VADRSCRIPTSDIR/miniscripts` directory. For example:
-
-```
-$VADRSCRIPTSDIR/miniscripts/vadr-map-two-complete-models.pl <sarscov2-models-dir-path>/sarscov2.mmap NC_045512-MW422255 NC_045512`
-```
+| CDS product                    | gene    | `NC_045512` model positions |
+|--------------------------------|---------|-----------------------------|
+| ORF1ab polyprotein             | ORF1ab  | 266-13468,13468-21555 |
+| ORF1a polyprotein              | ORF1ab  | 266-13483             |
+| surface glycoprotein           | S       | 21563-25384           |
+| ORF3a protein                  | ORF3a   | 25393-26220           |
+| envelope protein               | E       | 26245-26472           |
+| membrane glycoprotein          | M       | 26523-27191           |
+| ORF6 protein                   | ORF6    | 27202-27387           |
+| ORF7a protein                  | ORF7a   | 27394-27759           |
+| ORF7b                          | ORF7b   | 27756-27887           |
+| ORF8 protein                   | ORF8    | 27894-28259           |
+| nucleocapsid phosphoprotein    | N       | 28274-29533           |
+| ORF10 protein                  | ORF10   | 29558-29674           |
 
 ---
 ## <a name="miscfeaturization"></a>Many alerts/errors in ORF3a, ORF6, ORF7a, ORF7b, ORF8, and ORF10 do not cause a sequence to FAIL
@@ -197,7 +140,7 @@ The fasta file of those three sequences can be downloaded
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the SARS-CoV-2 model directory is in `/usr/local/vadr-models-sarscov2-1.3-1`
+For this example, the SARS-CoV-2 model directory is in `/usr/local/vadr-models-sarscov2-1.3-2`
 and the `pretrim.sars-cov2.4.fa` sequence file is in the current directory. We will create a new file
 `sars-cov2.4.fa` with trimmed sequences in the next step. 
 
@@ -214,7 +157,7 @@ right to see full command), which will create a new directory called
 `my4` into which VADR output files will be written.
 
 ```
-v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn --mdir /usr/local/vadr-models-sarscov2-1.3-1 sars-cov2.4.fa my4
+v-annotate.pl --split --cpu 8 --glsearch -s -r --nomisc --mkey sarscov2 --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn --mdir /usr/local/vadr-models-sarscov2-1.3-2 sars-cov2.4.fa my4
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -236,7 +179,7 @@ When you execute the above command, you should see output similar to the followi
 # output directory:                                                               my4
 # specify that alert codes in <s> cause FAILure:                                  lowscore,insertnn,deletinn [--alt_fail]
 # .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':  sarscov2 [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                         /usr/local/vadr-models-sarscov2-1.3-1 [--mdir]
+# model files are in directory <s>, not in $VADRMODELDIR:                         /usr/local/vadr-models-sarscov2-1.3-2 [--mdir]
 # in feature table for failed seqs, never change feature type to misc_feature:    yes [--nomisc]
 # lowsim5s/LOW_SIMILARITY_START minimum length is <n>:                            6 [--lowsim5seq]
 # lowsim3s/LOW_SIMILARITY_END minimum length is <n>:                              6 [--lowsim3seq]
@@ -269,22 +212,21 @@ The `v-annotate.pl` output then includes a summary of the classification of sequ
 # Summary of classified sequences:
 #
 #                                           num   num   num
-#idx  model               group         subgroup    seqs  pass  fail
-#---  ------------------  ------------  ----------  ----  ----  ----
-1     NC_045512           Sarbecovirus  SARS-CoV-2     3     2     1
-2     NC_045512-MW422255  Sarbecovirus  SARS-CoV-2     1     0     1
-#---  ------------------  ------------  ----------  ----  ----  ----
--     *all*               -             -              4     2     2
--     *none*              -             -              0     0     0
-#---  ------------------  ------------  ----------  ----  ----  ----
+#idx  model      group         subgroup    seqs  pass  fail
+#---  ---------  ------------  ----------  ----  ----  ----
+1     NC_045512  Sarbecovirus  SARS-CoV-2     4     2     2
+#---  ---------  ------------  ----------  ----  ----  ----
+-     *all*      -             -              4     2     2
+-     *none*     -             -              0     0     0
+#---  ---------  ------------  ----------  ----  ----  ----
 #
 # Summary of reported alerts:
 #
 #     alert     causes   short                            per    num   num  long
 #idx  code      failure  description                     type  cases  seqs  description
 #---  --------  -------  ---------------------------  -------  -----  ----  -----------
-1     cdsstopn  yes*     CDS_HAS_STOP_CODON           feature      3     2  in-frame stop codon exists 5' of stop position predicted by homology to reference
-2     cdsstopp  yes*     CDS_HAS_STOP_CODON           feature      3     2  stop codon in protein-based alignment
+1     cdsstopn  yes*     CDS_HAS_STOP_CODON           feature      4     2  in-frame stop codon exists 5' of stop position predicted by homology to reference
+2     cdsstopp  yes*     CDS_HAS_STOP_CODON           feature      4     2  stop codon in protein-based alignment
 3     peptrans  yes*     PEPTIDE_TRANSLATION_PROBLEM  feature     26     1  mat_peptide may not be translated because its parent CDS has a problem
 #---  --------  -------  ---------------------------  -------  -----  ----  -----------
 ```
@@ -436,8 +378,8 @@ And the second sequence in the `my.vadr.fail.tbl` (with the middle removed for b
 			note	Coronavirus 3' stem-loop II-like motif (s2m)
 
 Additional note(s) to submitter:
-ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) in-frame stop codon exists 5' of stop position predicted by homology to reference [TAA, shifted S:3702,M:3702]; seq-coords:21608..21610:+; mdl-coords:21662..21664:+; mdl:NC_045512-MW422255;
-ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) stop codon in protein-based alignment [-]; seq-coords:21608..21610:+; mdl-coords:21662..21664:+; mdl:NC_045512-MW422255;
+ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) in-frame stop codon exists 5' of stop position predicted by homology to reference [TAA, shifted S:3702,M:3711]; seq-coords:21608..21610:+; mdl-coords:21671..21673:+; mdl:NC_045512;
+ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) stop codon in protein-based alignment [-]; seq-coords:21608..21610:+; mdl-coords:21671..21673:+; mdl:NC_045512;
 ```
 
 Feature table format is described at https://www.ncbi.nlm.nih.gov/Sequin/table.html.
@@ -467,58 +409,6 @@ vadr documentation pages, linked to from
 [here](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-),
 or the VADR 1.0 paper ([reference below](#reference)).
 
-
-### <a name="tutorialmapcoords"></a>Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files
-
-VADR uses four different SARS-CoV-2 models as explained
-[above](#sarscov2models) and reports which model is used to annotate
-each input sequence in various output files including the `.alt.list`
-file and the 'detailed error report .tsv' file created by the GenBank
-submission portal for any submission which includes at least one
-failure (for which the user selected not to auto-remove failing
-sequences). The `alt.list` and `.tsv` files include information on 
-each fatal alert or error. 
-
-For example, the file `my4/my4.vadr.alt.list` created above is shown below (middle
-lines omitted for brevity), with model information in the `model` field. The `.tsv` file
-from the GenBank submission portial contains the identical fields and information as the `.alt.list`.
-
-```
-#sequence	model	feature-type	feature-name	error	seq-coords	mdl-coords	error-description
-MT159720.1/1406-G-to-T	NC_045512	CDS	ORF1ab polyprotein	CDS_HAS_STOP_CODON	1406..1408:+	1406..1408:+	in-frame stop codon exists 5' of stop position predicted by homology to reference [TAG, shifted S:20147,M:20147]
-MT159720.1/1406-G-to-T	NC_045512	CDS	ORF1ab polyprotein	CDS_HAS_STOP_CODON	1406..1408:+	1406..1408:+	stop codon in protein-based alignment [-]
-MT159720.1/1406-G-to-T	NC_045512	CDS	ORF1a polyprotein	CDS_HAS_STOP_CODON	1406..1408:+	1406..1408:+	in-frame stop codon exists 5' of stop position predicted by homology to reference [TAG, shifted S:12075,M:12075]
-
-...snip...
-
-
-MT159720.1/1406-G-to-T	NC_045512	mat_peptide	2'-O-ribose methyltransferase	PEPTIDE_TRANSLATION_PROBLEM	-	-	mat_peptide may not be translated because its parent CDS has a problem [-]
-MT159720.1/1406-G-to-T	NC_045512	mat_peptide	nsp11	PEPTIDE_TRANSLATION_PROBLEM	-	-	mat_peptide may not be translated because its parent CDS has a problem [-]
-MW422255.1/21610-T-to-A	NC_045512-MW422255	CDS	surface glycoprotein	CDS_HAS_STOP_CODON	21608..21610:+	21662..21664:+	in-frame stop codon exists 5' of stop position predicted by homology to reference [TAA, shifted S:3702,M:3702]
-MW422255.1/21610-T-to-A	NC_045512-MW422255	CDS	surface glycoprotein	CDS_HAS_STOP_CODON	21608..21610:+	21662..21664:+	stop codon in protein-based alignment [-]
-```
-
-The `.alt.list` and `.tsv` files also include the relevant model
-positions for each alert in the `mdl-coords` field. Note that the
-`MW422255.1/21610-T-to-A` sequence matched best to the
-`NC_045512-MW422255` model. Some users who use only the NC_045512
-RefSeq for any sequence analysis prior to VADR may want to convert
-non-NC_045512 model coordinates into the corresponding positions in
-the NC_045512 RefSeq. This can be done with the
-`vadr-map-model-coords.pl` that is included with VADR in the
-`miniscripts/` directory.
-
-You can run that script to add an additional tab-delimited field at
-the end of each line with NC_045512 model coordinates for each alert
-with the following command:
-
-```
-perl $GDIR/vadr/miniscripts/vadr-map-model-coords.pl my4/my4.vadr.alt.list <sarscov2-models-dir-path>/sarscov2.mmap NC_045512
-```
-
-For more explanation of the information in the `.alt.list` and `.tsv` file format including examples of many
-of the different types of alerts see [this page](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md).
-
 ### <a name="exampleoptions"></a>Explanation of options used in example command
 
 The options used in the above command are the recommended set of
@@ -541,7 +431,7 @@ and the `-r` and `-s` options are explained more below the table as well.
 |`--lowsim5seq 6` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the 5' sequence end to `6` nt |
 |`--lowsim3seq 6` | set the minimum length for an alert related to sequence of low similarity to the RefSeq at the 3' sequence end to `6` nt |
 | `--alt_fail lowscore,insertnn,deletinn` | specify that lowscore alert and large insertions and deletions (insertnn,deletinn) cause a sequence to fail | 
-| `--mdir /usr/local/vadr-models-sarscov2-1.3-1` | specify that the models to use are in directory /usr/local/vadr-models-sarscov2-1.3-1 |
+| `--mdir /usr/local/vadr-models-sarscov2-1.3-2` | specify that the models to use are in directory /usr/local/vadr-models-sarscov2-1.3-2 |
 
 ### <a name="exampleoptions"></a>The `-r` option
 
@@ -566,13 +456,13 @@ with that doctored sequence. Some information on the Ns in each sequence includi
 (format described [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#explanation-of-rpn-suffixed-output-files)).
 For the example above, the `my3.vadr.rpn` file looks like this (scroll to right to see full file):
 ```
-#seq  seq                        seq                            num_Ns  num_Ns  fract_Ns  ngaps  ngaps  ngaps    ngaps    ngaps      nnt      nnt  replaced_coords      
-#idx  name                       len  model               p/f      tot      rp        rp    tot    int     rp  rp-full  rp-part  rp-full  rp-part  seq(S),mdl(M),#rp(N);
-#---  -----------------------  -----  ------------------  ----  ------  ------  --------  -----  -----  -----  -------  -------  -------  -------  ---------------------
-1     MT159720.1               29882  NC_045512           PASS       0       0         -      0      0      0        0        0        0        0  -                    
-2     MT308693.1               29788  NC_045512           PASS     344     326     0.948      2      2      2        2        0      326        0  S:11487..11522,M:11536..11571,N:36/36;S:19237..19526,M:19286..19575,N:290/290;
-3     MT159720.1/1406-G-to-T   29882  NC_045512           FAIL       0       0         -      0      0      0        0        0        0        0  -                    
-4     MW422255.1/21610-T-to-A  29763  NC_045512-MW422255  FAIL       8       0     0.000      0      0      0        0        0        0        0  -                    
+#seq  seq                        seq                   num_Ns  num_Ns  fract_Ns  ngaps  ngaps  ngaps    ngaps    ngaps      nnt      nnt  replaced_coords      
+#idx  name                       len  model      p/f      tot      rp        rp    tot    int     rp  rp-full  rp-part  rp-full  rp-part  seq(S),mdl(M),#rp(N);
+#---  -----------------------  -----  ---------  ----  ------  ------  --------  -----  -----  -----  -------  -------  -------  -------  ---------------------
+1     MT159720.1               29882  NC_045512  PASS       0       0         -      0      0      0        0        0        0        0  -                    
+2     MT308693.1               29788  NC_045512  PASS     344     326     0.948      2      2      2        2        0      326        0  S:11487..11522,M:11536..11571,N:36/36;S:19237..19526,M:19286..19575,N:290/290;
+3     MT159720.1/1406-G-to-T   29882  NC_045512  FAIL       0       0         -      0      0      0        0        0        0        0  -                    
+4     MW422255.1/21610-T-to-A  29763  NC_045512  FAIL       8       0     0.000      0      0      0        0        0        0        0  -                    
 ```
 
 If we run the above command without `-r`, the Ns are not replaced and
@@ -612,15 +502,14 @@ options is
 ---
 ## <a name="extended"> Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library
 
-The command above will only compare your input sequences to the four 
-models described above (NC_045512,
-NC_045512-del28254, NC_045512-MW422255, and NC_045512-MW809059). If you want to annotate
+The command above will only compare your input sequences to the 
+SARS-CoV-2 NC_045512 model described above. If you want to annotate
 `v-annotate.pl` to perform the additional step of checking if each
 input sequence is more similar to SARS-CoV-2 or to a different
 *Coronaviridae* RefSeq, or if your input file contains non-SARS-CoV-2
 *Coronaviridae* sequences, you can download a different model file that includes
-the four SARS-CoV-2 models and 54 other *Coronaviridae* RefSeqs (v1.3-1, gzipped tarball) from
-[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-1/vadr-models-corona-1.3-1.tar.gz).
+the SARS-CoV-2 model and 54 other *Coronaviridae* RefSeqs (v1.3-2, gzipped tarball) from
+[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/vadr-models-corona-1.3-2.tar.gz).
 After downloading and unpacking that model set, 
 change the `--mkey` option in the example
 command above from
