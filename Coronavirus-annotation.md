@@ -508,8 +508,8 @@ SARS-CoV-2 NC_045512 model described above. If you want to annotate
 input sequence is more similar to SARS-CoV-2 or to a different
 *Coronaviridae* RefSeq, or if your input file contains non-SARS-CoV-2
 *Coronaviridae* sequences, you can download a different model file that includes
-the SARS-CoV-2 model and 54 other *Coronaviridae* RefSeqs (v1.3-2, gzipped tarball) from
-[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/vadr-models-corona-1.3-2.tar.gz).
+the SARS-CoV-2 model and 54 other *Coronaviridae* RefSeqs (v1.3-3, gzipped tarball) from
+[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-3/vadr-models-corona-1.3-3.tar.gz).
 After downloading and unpacking that model set, 
 change the `--mkey` option in the example
 command above from
