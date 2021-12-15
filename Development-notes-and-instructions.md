@@ -287,13 +287,19 @@ then go over and make a new release from vadr's `develop` branch:
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.2 develop
      # 3 .pl, parse_blast.pl vadr.pm and vadr_seed.pm, README.md, INSTALL, RELEASE-NOTES, vadr-install.sh
+```
+
+And then update documentation and install script:
+```bash
    $ git commit -a -m "Bumps version to 0.2"
      # do and commit any other work needed to test/stabilize vadr release.
      # Then, when code is ready:
+     # update RELEASE-NOTES.md: look at commit logs on github and at jira tracking ticket
      # update examples in documentation/*.md (version) 
      # update vadr-install.sh (versions of all software *and* models)
      # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
-   $ git commit -a -m "Bumps version to 0.2 again"
+     # run anecdotal and large tests on installed version
+   $ git commit -a -m "Updates install file and documentation for 0.2 release"
 ```
 When you're finished merge the vadr release branch as follows:
 
@@ -310,8 +316,6 @@ When you're finished merge the vadr release branch as follows:
       # and if you had pushed release-0.2 to origin:
    $ git push origin --delete release-0.2
 ```
-
-Finally, run the `vadr-install.sh` script, and make sure the installed files work.
 
 ### <a name="git-release-yesdependencies"> </a> **Release process *with* new features in dependencies**
 
@@ -352,14 +356,14 @@ When the vadr release is ready we need to merge the Bio-Easel release branches:
    $ git push origin --delete release-0.06
 ```
 
-and finally, we do the same pattern on vadr itself (see above 'When you're finished merge the vadr branch as follows')
+and finally, update documentation and install script and merge vadr
+release branch to master (see 'update documentation and install script
+above') 
 
 Dependencies always have a tag for their own release (Bio-Easel 0.05),
 and may have additional tags for packages that depend on them (vadr
 0.2 bundles sequip 0.02? Then there's a vadr-0.02 tag pointing to that
 sequip commit object).
-
-And really finally, test the `vadr-install.sh` script to make sure it works.
 
 ________________________________________________________________
 ## <a name="git-hotfix"> **Fixing bugs: "hotfix" branches** </a> 
