@@ -6,7 +6,6 @@
 
 ## [Example annotation of SARS-CoV-2 sequences](#example)
  * [How to interpret VADR alert and error messages](#howtointerpret)
- * [Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files](#tutorialmapcoords)
  * [Explanation of options used in example annotation](#exampleoptions)
 
 ## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library](#extended)
@@ -582,7 +581,7 @@ You can use VADR's `v-build.pl` program to build additional models of
 |Apr 13, 2021    | ***[1.2](https://github.com/ncbi/vadr/tree/vadr-1.2)***     | ***[1.2-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.2-2/)*** | `--split --cpu 8 -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --alt_fail lowscore,fstukcnf,insertnn,deletinn --glsearch` | NC_045512, MW422255-NC_045512, NC_045512-del28254 and NC_045512-MW809059 | significantly lower memory requirements, faster processing due to parallelization, adds B.1.525 model |  <a name="build393"></a>
 |Aug 5,  2021    | ***[1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)***     | ***[1.3-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-1/)*** | `--split --cpu 8 -s -r --nomisc --mkey sarscov2 --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn --glsearch` | NC_045512, MW422255-NC_045512, NC_045512-del28254 and NC_045512-MW809059 | many problems in ORF3a, ORF6, ORF7a, ORF7b and ORF10 no longer cause failure |  <a name="build454"></a>
 |Dec 2,  2021    | [1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)           | ***[1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/)*** | unchanged | NC_045512 only | reverts to single NC_045512 model | <a name="build484"></a>
-|Dec 22, 2021    | ***[1.4](https://github.com/ncbi/vadr/tree/vadr-1.4)***     | ***[1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/)*** | unchanged | NC_045512 only | blastn usage changed to yield more acceleration with `-s` and more N-rich regions replaced with `-r` | <a name="build514?"></a>
+|Dec 22, 2021    | ***[1.4](https://github.com/ncbi/vadr/tree/vadr-1.4)***     | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | blastn usage changed to yield more acceleration with `-s` and more N-rich regions replaced with `-r` | <a name="build514?"></a>
 
 ---
 ## Reference <a name="reference"></a>
