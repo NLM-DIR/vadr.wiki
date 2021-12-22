@@ -468,7 +468,7 @@ For the example above, the `my4.vadr.rpn` file looks like this (scroll to right 
 1     MT159720.1               29882  NC_045512  PASS       0       0         -      0      0      0        0        0        0        0  -                                                             
 2     MT308693.1               29788  NC_045512  PASS     344     326     0.948      2      2      2        2        0      326        0  [S:11487..11522,M:11536..11571,D:0,N:36/36,E:?/?,F:-,R:Y];[S:19237..19526,M:19286..19575,D:0,N:290/290,E:?/?,F:-,R:Y];
 3     MT159720.1/1406-G-to-T   29882  NC_045512  FAIL       0       0         -      0      0      0        0        0        0        0  -                                                             
-4     MW422255.1/21610-T-to-A  29763  NC_045512  FAIL       8       0     0.000      0      0      0        0        0        0        0  -               ```
+4     MW422255.1/21610-T-to-A  29763  NC_045512  FAIL       8       0     0.000      0      0      0        0        0        0        0  -               ````
 
 If we run the above command without `-r`, the Ns are not replaced and
 the `MT308693.1` sequence fails because the N regions trigger
@@ -534,6 +534,7 @@ You can use VADR's `v-build.pl` program to build additional models of
 *Coronaviridae* GenBank sequences. More information is [here](https://github.com/ncbi/vadr/blob/master/documentation/build.md).
 
 ---
+
 ## <a name="docs"> Additional VADR documentation
 
 * [VADR README](https://github.com/ncbi/vadr/blob/master/README.md#top)
@@ -566,6 +567,7 @@ You can use VADR's `v-build.pl` program to build additional models of
   * [VADR sequence naming conventions](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#seqnames)
 
 ---
+
 ## <a name="versions"> Version history for GenBank submission processing
 
 |date            | vadr version                                            | models version | command-line options | models |
