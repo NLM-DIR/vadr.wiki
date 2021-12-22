@@ -461,6 +461,7 @@ corresponding 'expected' nucleotides from the NC_045512 RefSeq, and then determi
 with that doctored sequence. Some information on the Ns in each sequence including on those that were replaced is output to a file with suffix `.rpn` 
 (format described [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#explanation-of-rpn-suffixed-output-files)).
 For the example above, the `my4.vadr.rpn` file looks like this (scroll to right to see full file):
+
 ```
 #seq  seq                        seq                   num_Ns  num_Ns  fract_Ns  nregs  nregs  nregs    nregs    nregs      nnt      nnt  detail_on_regions[S:seq,M:mdl,D:lendiff,N:#Ns,                
 #idx  name                       len  model      p/f      tot      rp        rp    tot    int     rp  rp-full  rp-part  rp-full  rp-part  E:#non_N_match_expected,F:flush_direction,R:region_replaced?];
@@ -468,7 +469,8 @@ For the example above, the `my4.vadr.rpn` file looks like this (scroll to right 
 1     MT159720.1               29882  NC_045512  PASS       0       0         -      0      0      0        0        0        0        0  -                                                             
 2     MT308693.1               29788  NC_045512  PASS     344     326     0.948      2      2      2        2        0      326        0  [S:11487..11522,M:11536..11571,D:0,N:36/36,E:?/?,F:-,R:Y];[S:19237..19526,M:19286..19575,D:0,N:290/290,E:?/?,F:-,R:Y];
 3     MT159720.1/1406-G-to-T   29882  NC_045512  FAIL       0       0         -      0      0      0        0        0        0        0  -                                                             
-4     MW422255.1/21610-T-to-A  29763  NC_045512  FAIL       8       0     0.000      0      0      0        0        0        0        0  -               ````
+4     MW422255.1/21610-T-to-A  29763  NC_045512  FAIL       8       0     0.000      0      0      0        0        0        0        0  -               
+```
 
 If we run the above command without `-r`, the Ns are not replaced and
 the `MT308693.1` sequence fails because the N regions trigger
