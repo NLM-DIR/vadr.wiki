@@ -1,4 +1,4 @@
-## [How to annotate SARS-CoV-2 sequences with VADR v1.3 or later version](#howto)
+## [How to annotate SARS-CoV-2 sequences with VADR v1.4 or later version](#howto)
 
 ## [SARS-CoV-2 VADR models](#sarscov2models)
 
@@ -6,7 +6,6 @@
 
 ## [Example annotation of SARS-CoV-2 sequences](#example)
  * [How to interpret VADR alert and error messages](#howtointerpret)
- * [Optionally converting non-NC_045512 model coordinates to NC_045512 coordinates in `.alt.list` and GenBank detailed error report `.tsv` output files](#tutorialmapcoords)
  * [Explanation of options used in example annotation](#exampleoptions)
 
 ## [Identifying and annotating *Coronaviridae* sequences other than SARS-CoV-2 using a larger VADR model library](#extended)
@@ -15,9 +14,13 @@
 
 ## [Additional VADR documentation](#docs)
 
+## [Version history for GenBank submission processing](#versions)
+
+## [VADR 1.0 paper reference](#reference)
+
 ---
 
-## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.3 or later version:
+## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.4 or later version:
 
 1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
@@ -165,9 +168,9 @@ The options used are explained [further below](#exampleoptions).
 When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
 # v-annotate.pl :: classify and annotate sequences using a model library
-# VADR 1.3 (Aug 2021)
+# VADR 1.4 (Dec 2021)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Tue Aug  3 09:49:47 2021
+# date:              Tue Dec 21 18:00:51 2021
 # $VADRBIOEASELDIR:  /usr/local/vadr-install-1.3/Bio-Easel
 # $VADRBLASTDIR:     /usr/local/vadr-install-1.3/ncbi-blast/bin
 # $VADREASELDIR:     /usr/local/vadr-install-1.3/infernal/binaries
@@ -183,7 +186,8 @@ When you execute the above command, you should see output similar to the followi
 # in feature table for failed seqs, never change feature type to misc_feature:    yes [--nomisc]
 # lowsim5s/LOW_SIMILARITY_START minimum length is <n>:                            6 [--lowsim5seq]
 # lowsim3s/LOW_SIMILARITY_END minimum length is <n>:                              6 [--lowsim3seq]
-# use max length ungapped region from blastn to seed the alignment:               yes [-s]
+# align with glsearch from the FASTA package, not to a cm with cmalign:           yes [--glsearch]
+# use top-scoring HSP from blastn to seed the alignment:                          yes [-s]
 # replace stretches of Ns with expected nts, where possible:                      yes [-r]
 # split input file into chunks, run each chunk separately:                        yes [--split]
 # parallelize across <n> CPU workers (requires --split or --glsearch):            8 [--cpu]
@@ -401,19 +405,20 @@ easier to parse for some applications.
 For examples of alerts/errors and more information on how to interpret the
 VADR output related to those alerts in the output feature tables, `.alt.list`
 file and the GenBank submission portal detailed error report `.tsv`
-files, see [this vadr documentation page](https://github.com/ncbi/vadr/blob/master/alerts.md).
+files, see [this vadr documentation page](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md).
 
-For more information on how to interpret VADR results and additional
-files, including information on file formats, see the
-vadr documentation pages, linked to from
-[here](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-),
-or the VADR 1.0 paper ([reference below](#reference)).
+See the vadr [README documentation
+section](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-)
+for more information on how to interpret VADR results and output,
+including information on file formats. 
+
+You can find the VADR 1.0 paper ([reference below](#reference)).
 
 ### <a name="exampleoptions"></a>Explanation of options used in example command
 
 The options used in the above command are the recommended set of
 options for SARS-CoV-2 annotation because they are currently (as of
-August 5, 2021) being used by NCBI sequence indexers when they evaluate
+December 23, 2021) being used with vadr 1.4 by NCBI sequence indexers when they evaluate
 an incoming SARS-CoV-2 sequence submission.  The options are each briefly
 explained in the table below. More information can be found
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
@@ -454,15 +459,16 @@ With the `-r` option, `v-annotate.pl` replaces the Ns in these two stretches wit
 corresponding 'expected' nucleotides from the NC_045512 RefSeq, and then determines annotation
 with that doctored sequence. Some information on the Ns in each sequence including on those that were replaced is output to a file with suffix `.rpn` 
 (format described [here](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#explanation-of-rpn-suffixed-output-files)).
-For the example above, the `my3.vadr.rpn` file looks like this (scroll to right to see full file):
+For the example above, the `my4.vadr.rpn` file looks like this (scroll to right to see full file):
+
 ```
-#seq  seq                        seq                   num_Ns  num_Ns  fract_Ns  ngaps  ngaps  ngaps    ngaps    ngaps      nnt      nnt  replaced_coords      
-#idx  name                       len  model      p/f      tot      rp        rp    tot    int     rp  rp-full  rp-part  rp-full  rp-part  seq(S),mdl(M),#rp(N);
-#---  -----------------------  -----  ---------  ----  ------  ------  --------  -----  -----  -----  -------  -------  -------  -------  ---------------------
-1     MT159720.1               29882  NC_045512  PASS       0       0         -      0      0      0        0        0        0        0  -                    
-2     MT308693.1               29788  NC_045512  PASS     344     326     0.948      2      2      2        2        0      326        0  S:11487..11522,M:11536..11571,N:36/36;S:19237..19526,M:19286..19575,N:290/290;
-3     MT159720.1/1406-G-to-T   29882  NC_045512  FAIL       0       0         -      0      0      0        0        0        0        0  -                    
-4     MW422255.1/21610-T-to-A  29763  NC_045512  FAIL       8       0     0.000      0      0      0        0        0        0        0  -                    
+#seq  seq                        seq                   num_Ns  num_Ns  fract_Ns  nregs  nregs  nregs    nregs    nregs      nnt      nnt  detail_on_regions[S:seq,M:mdl,D:lendiff,N:#Ns,                
+#idx  name                       len  model      p/f      tot      rp        rp    tot    int     rp  rp-full  rp-part  rp-full  rp-part  E:#non_N_match_expected,F:flush_direction,R:region_replaced?];
+#---  -----------------------  -----  ---------  ----  ------  ------  --------  -----  -----  -----  -------  -------  -------  -------  --------------------------------------------------------------
+1     MT159720.1               29882  NC_045512  PASS       0       0         -      0      0      0        0        0        0        0  -                                                             
+2     MT308693.1               29788  NC_045512  PASS     344     326     0.948      2      2      2        2        0      326        0  [S:11487..11522,M:11536..11571,D:0,N:36/36,E:?/?,F:-,R:Y];[S:19237..19526,M:19286..19575,D:0,N:290/290,E:?/?,F:-,R:Y];
+3     MT159720.1/1406-G-to-T   29882  NC_045512  FAIL       0       0         -      0      0      0        0        0        0        0  -                                                             
+4     MW422255.1/21610-T-to-A  29763  NC_045512  FAIL       8       0     0.000      0      0      0        0        0        0        0  -               
 ```
 
 If we run the above command without `-r`, the Ns are not replaced and
@@ -485,9 +491,10 @@ represent the expected nucleotides at the corresponding positions).
 
 ### <a name="exampleoptions"></a>The `-s` option
 
-The `-s` option speeds up `v-annotate.pl` by identifying the maximum
-length ungapped alignment region using blastn, and fixing that part of
-the alignment and only using a more expensive alignment program
+The `-s` option speeds up `v-annotate.pl` by identifying seeding
+the global alignment of each sequence using the top-scoring HSP 
+from blastn, keeping that region fixed 
+and only using a more expensive alignment program
 (glsearch or cmalign) for the remainder of the sequence.
 This heuristic works particularly well for many SARS-CoV-2 sequences
 that are highly similar (\~99% identical) to the RefSeq NC_045512.  If
@@ -528,6 +535,7 @@ You can use VADR's `v-build.pl` program to build additional models of
 *Coronaviridae* GenBank sequences. More information is [here](https://github.com/ncbi/vadr/blob/master/documentation/build.md).
 
 ---
+
 ## <a name="docs"> Additional VADR documentation
 
 * [VADR README](https://github.com/ncbi/vadr/blob/master/README.md#top)
@@ -560,12 +568,28 @@ You can use VADR's `v-build.pl` program to build additional models of
   * [VADR sequence naming conventions](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#seqnames)
 
 ---
+
+## <a name="versions"> Version history for GenBank submission processing
+
+|date            | vadr version                                            | models version | command-line options | models | notes |
+|----------------|---------------------------------------------------------|----------------|----------------------|--------|-------|
+|Jun 22, 2020    | ***[1.1](https://github.com/ncbi/vadr/tree/vadr-1.1)***     | ***[1.1-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1-1/)***  | `--mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsimterm 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf` | NC_045512 | first version with `-s` and `-r` | <a name="build230"></a>
+|Jul 28, 2020    | ***[1.1.1](https://github.com/ncbi/vadr/tree/vadr-1.1.1)*** | [1.1-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1-1/)   | unchanged | NC_045512  | NC_045512 | first version that trims feature table coordinates based on Ns | <a name="build275"></a>
+|Dec 3,  2020    | ***[1.1.2](https://github.com/ncbi/vadr/tree/vadr-1.1.2)*** | [1.1-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1-1/)    | `--mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf` | NC_045512 | only minor changes related to SARS-CoV-2 | <a name="build307"></a>
+|Jan 8,  2021    | [1.1.2](https://github.com/ncbi/vadr/tree/vadr-1.1.2)       | ***[1.1.2-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.2-1/)*** | unchanged | NC_045512 and MW422255-NC_045512 | adds B.1.1.7 model | <a name="build321"></a>
+|Feb 19, 2021    | ***[1.1.3](https://github.com/ncbi/vadr/tree/vadr-1.1.3)*** | ***[1.1.3-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.3-1/)*** | `--mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsim5term 2 --lowsim3term 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf,insertnn,deletinn` | NC_045512, MW422255-NC_045512 and NC_045512-del28254 | adds model, many problems in ORF8 no longer cause failure | <a name="build351?"></a>
+|Apr 13, 2021    | ***[1.2](https://github.com/ncbi/vadr/tree/vadr-1.2)***     | ***[1.2-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.2-2/)*** | `--split --cpu 8 -s -r --nomisc --mkey sarscov2 --lowsim5term 2 --lowsim3term 2 --alt_fail lowscore,fstukcnf,insertnn,deletinn --glsearch` | NC_045512, MW422255-NC_045512, NC_045512-del28254 and NC_045512-MW809059 | significantly lower memory requirements, faster processing due to parallelization, adds B.1.525 model |  <a name="build393"></a>
+|Aug 5,  2021    | ***[1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)***     | ***[1.3-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-1/)*** | `--split --cpu 8 -s -r --nomisc --mkey sarscov2 --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn --glsearch` | NC_045512, MW422255-NC_045512, NC_045512-del28254 and NC_045512-MW809059 | many problems in ORF3a, ORF6, ORF7a, ORF7b and ORF10 no longer cause failure |  <a name="build454"></a>
+|Dec 2,  2021    | [1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)           | ***[1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/)*** | unchanged | NC_045512 only | reverts to single NC_045512 model | <a name="build484"></a>
+|Dec 22, 2021    | ***[1.4](https://github.com/ncbi/vadr/tree/vadr-1.4)***     | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | blastn usage changed to yield more acceleration with `-s` and more N-rich regions replaced with `-r` | <a name="build520"></a>
+
+---
 ## Reference <a name="reference"></a>
 * The recommended citation for using VADR is:
   Alejandro A Schäffer, Eneida L Hatcher, Linda Yankie, Lara Shonkwiler,
-  J Rodney Brister, Ilene Karsch-Mizrachi, Eric P Nawrocki; VADR:
+  J Rodney Brister, Ilene Karsch-Mizrachi, Eric P Nawrocki; *VADR:
   validation and annotation of virus sequence submissions to
-  GenBank. BMC Bioinformatics 21, 211
+  GenBank.* BMC Bioinformatics 21, 211
   (2020). https://doi.org/10.1186/s12859-020-3537-3
 
 ---
