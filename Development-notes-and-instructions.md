@@ -46,7 +46,7 @@ VADR depends on several other repositories at github:
 
 Further, Bio-Easel, infernal and hmmer also depend on [easel](https://github.com/EddyRivasLab/easel).
 
-vadr also requires NCBI BLAST version 2.11.0+.
+vadr also requires NCBI BLAST version 2.12.0+.
 
 To clone a vadr repository for the first time, and get it set up *for
 development* follow the steps below. 
@@ -85,42 +85,42 @@ can skip this step to build the stable master branches.
 You'll also want to download the BLAST-2.10.0+ distribution with
 pre-compiled binaries either for Linux:
 ```bash
-   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.10.0/ncbi-blast-2.10.0+-x64-linux.tar.gz
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.12.0/ncbi-blast-2.12.0+-x64-linux.tar.gz
 ``` 
 or for Mac/OSX:
 ```bash
-   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.10.0/ncbi-blast-2.10.0+-x64-macosx.tar.gz
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.12.0/ncbi-blast-2.12.0+-x64-macosx.tar.gz
 ```
 
 And then unpack it:
 ```bash
    $ tar xfz blast.tar.gz
    $ rm blast.tar.gz
-   $ mv ncbi-blast-2.10.0+ ncbi-blast
+   $ mv ncbi-blast-2.12.0+ ncbi-blast
 ```
 
 And you'll want to download the VADR virus libraries:
 ```bash
-   $ curl -k -L -o vadr-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-1.1-1.tar.gz
-   $ tar xfz vadr-models.tar.gz
-   $ rm vadr-models.tar.gz
-   $ curl -k -L -o vadr-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT/vadr-models-coronaviridae-1.1-1.tar.gz
-   $ tar xfz vadr-models-coronaviridae-1.1-1.tar.gz
-   $ rm vadr-models-coronaviridae-1.1-1.tar.gz
+   $ curl -k -L -o vadr-models-flavi-1.2-1.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flaviviridae/1.2-1/vadr-models-flavi-1.2-1.tar.gz
+   $ tar xfz vadr-models-flavi-1.2-1.tar.gz
+   $ rm vadr-models-flavi-1.2-1.tar.gz
+   $ curl -k -L -o vadr-models-calici-1.2-1.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/caliciviridae/1.2-1/vadr-models-calici-1.2-1.tar.gz
+   $ tar xfz vadr-models-calici-1.2-1.tar.gz
+   $ rm vadr-models-calici-1.2-1.tar.gz
 ```
 
 And optionally, the VADR cox1 models:
 ```bash
-   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/1.1-4/vadr-models-cox1-1.1-4.tar.gz
-   $ tar xfz vadr-models-cox1-1.1-4.tar.gz
-   $ rm vadr-models-cox1-1.1-4.tar.gz
+   $ curl -k -L -o vadr-models-cox1-1.2-1.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/1.2-1/vadr-models-cox1-1.2-1.tar.gz
+   $ tar xfz vadr-models-cox1-1.2-1.tar.gz
+   $ rm vadr-models-cox1-1.2-1.tar.gz
 ```
 
 And optionally, the VADR SARS-CoV-2 models:
 ```bash
-   $ curl -k -L -o vadr-cox1-models.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1.3-1/vadr-models-corona-1.1.3-1.tar.gz
-   $ tar xfz vadr-models-corona-1.1.3-1.tar.gz
-   $ rm vadr-models-corona-1.1.3-1.tar.gz
+   $ curl -k -L -o vadr-models-sarscov2-1.3-2.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.3-2/vadr-models-sarscov2-1.3-2.tar.gz
+   $ tar xfz vadr-models-sarscov2-1.3-2.tar.gz
+   $ rm vadr-models-sarscov2-1.3-2.tar.gz
 ```
 
 ## **steps for building** <a name="build"> </a>
