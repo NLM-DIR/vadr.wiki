@@ -1,4 +1,4 @@
-## [How to annotate SARS-CoV-2 sequences with VADR v1.4 or later version](#howto)
+## [How to annotate SARS-CoV-2 sequences with VADR v1.4.1](#howto)
 
 ## [SARS-CoV-2 VADR models](#sarscov2models)
 
@@ -20,7 +20,7 @@
 
 ---
 
-## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.4 or later version:
+## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.4.1:
 
 1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
@@ -418,7 +418,7 @@ You can find the VADR 1.0 paper ([reference below](#reference)).
 
 The options used in the above command are the recommended set of
 options for SARS-CoV-2 annotation because they are currently (as of
-December 23, 2021) being used with vadr 1.4 by NCBI sequence indexers when they evaluate
+January 10, 2022) being used with vadr 1.4.1 by NCBI sequence indexers when they evaluate
 an incoming SARS-CoV-2 sequence submission.  The options are each briefly
 explained in the table below. More information can be found
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
@@ -582,6 +582,7 @@ You can use VADR's `v-build.pl` program to build additional models of
 |Aug 5,  2021    | ***[1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)***     | ***[1.3-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-1/)*** | `--split --cpu 8 -s -r --nomisc --mkey sarscov2 --lowsim5seq 6 --lowsim3seq 6 --alt_fail lowscore,insertnn,deletinn --glsearch` | NC_045512, MW422255-NC_045512, NC_045512-del28254 and NC_045512-MW809059 | many problems in ORF3a, ORF6, ORF7a, ORF7b and ORF10 no longer cause failure |  <a name="build454"></a>
 |Dec 2,  2021    | [1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)           | ***[1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/)*** | unchanged | NC_045512 only | reverts to single NC_045512 model | <a name="build484"></a>
 |Dec 22, 2021    | ***[1.4](https://github.com/ncbi/vadr/tree/vadr-1.4)***     | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | blastn usage changed to yield more acceleration with `-s` and more N-rich regions replaced with `-r` | <a name="build520"></a>
+|Jan 11, 2022    | ***[1.4.1](https://github.com/ncbi/vadr/tree/vadr-1.4.1)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | fixes bug that prevented some *dupregin* alerts (DUPLICATE_REGIONS) from being reported, TOO_MANY_MISC_FEATURES minimum raised from 3 to 4 misc_features | <a name="build526"></a>
 
 ---
 ## Reference <a name="reference"></a>
