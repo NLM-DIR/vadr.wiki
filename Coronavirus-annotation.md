@@ -171,12 +171,12 @@ When you execute the above command, you should see output similar to the followi
 # VADR 1.4 (Dec 2021)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # date:              Tue Dec 21 18:00:51 2021
-# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.3/Bio-Easel
-# $VADRBLASTDIR:     /usr/local/vadr-install-1.3/ncbi-blast/bin
-# $VADREASELDIR:     /usr/local/vadr-install-1.3/infernal/binaries
-# $VADRINFERNALDIR:  /usr/local/vadr-install-1.3/infernal/binaries
-# $VADRMODELDIR:     /usr/local/vadr-install-1.3/vadr-models-calici
-# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.3/vadr
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.4/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.4/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.4/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.4/infernal/binaries
+# $VADRMODELDIR:     /usr/local/vadr-install-1.4/vadr-models-calici
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.4/vadr
 #
 # sequence file:                                                                  sars-cov2.4.fa
 # output directory:                                                               my4
