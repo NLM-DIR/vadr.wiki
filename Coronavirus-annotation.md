@@ -386,7 +386,7 @@ ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) in-frame stop codon exists
 ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) stop codon in protein-based alignment [-]; seq-coords:21608..21610:+; mdl-coords:21671..21673:+; mdl:NC_045512;
 ```
 
-Feature table format is described at https://www.ncbi.nlm.nih.gov/Sequin/table.html.
+Feature table format is described at https://www.ncbi.nlm.nih.gov/genbank/feature_table/
 
 Note that the end of the `fail.tbl` file lists ERRORs for
 `MW422255.1/21610-T-to-A`, the fourth sequence in the input file,
