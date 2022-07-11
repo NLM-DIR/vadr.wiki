@@ -16,7 +16,7 @@
 
 ## [Version history for GenBank submission processing](#versions)
 
-## [VADR 1.0 paper reference](#reference)
+## [References](#reference)
 
 ---
 
@@ -418,7 +418,7 @@ You can find citations for the VADR 1.0 paper and a manuscript on changes made t
 
 The options used in the above command are the recommended set of
 options for SARS-CoV-2 annotation because they are currently (as of
-July 6, 2022) being used with vadr 1.4.2 by NCBI sequence indexers when they evaluate
+July 11, 2022) being used with vadr 1.4.2 by NCBI sequence indexers when they evaluate
 an incoming SARS-CoV-2 sequence submission.  The options are each briefly
 explained in the table below. More information can be found
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
@@ -583,7 +583,7 @@ You can use VADR's `v-build.pl` program to build additional models of
 |Dec 2,  2021    | [1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)           | ***[1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/)*** | unchanged | NC_045512 only | reverts to single NC_045512 model | <a name="build484"></a>
 |Dec 23, 2021    | ***[1.4](https://github.com/ncbi/vadr/tree/vadr-1.4)***     | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | blastn usage changed to yield more acceleration with `-s` and more N-rich regions replaced with `-r` | <a name="build520"></a>
 |Jan 11, 2022    | ***[1.4.1](https://github.com/ncbi/vadr/tree/vadr-1.4.1)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | fixes bug that prevented some *dupregin* alerts (DUPLICATE_REGIONS) from being reported, TOO_MANY_MISC_FEATURES minimum raised from 3 to 4 misc_features | <a name="build526"></a>
-|Jul 6, 2022     | ***[1.4.2](https://github.com/ncbi/vadr/tree/vadr-1.4.2)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | modifies LOW_FEATURE_SIMILARITY* reporting for stem_loop.1 (reference positions 29728..29768) to sequences to pass with deletions in this feature | <a name="build?"></a>
+|Jul 11, 2022     | ***[1.4.2](https://github.com/ncbi/vadr/tree/vadr-1.4.2)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | modifies LOW_FEATURE_SIMILARITY* reporting for stem_loop.1 (reference positions 29728..29768) to sequences to pass with deletions in this feature | <a name="build561"></a>
 
 ---
 ## References <a name="reference"></a>
