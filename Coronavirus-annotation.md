@@ -1,4 +1,4 @@
-## [How to annotate SARS-CoV-2 sequences with VADR v1.4.1](#howto)
+## [How to annotate SARS-CoV-2 sequences with VADR v1.4.2](#howto)
 
 ## [SARS-CoV-2 VADR models](#sarscov2models)
 
@@ -16,11 +16,11 @@
 
 ## [Version history for GenBank submission processing](#versions)
 
-## [VADR 1.0 paper reference](#reference)
+## [References](#reference)
 
 ---
 
-## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.4.1:
+## <a name="howto"></a>How to annotate SARS-CoV-2 sequences with VADR v1.4.2:
 
 1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
@@ -171,12 +171,12 @@ When you execute the above command, you should see output similar to the followi
 # VADR 1.4 (Dec 2021)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # date:              Tue Dec 21 18:00:51 2021
-# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.4/Bio-Easel
-# $VADRBLASTDIR:     /usr/local/vadr-install-1.4/ncbi-blast/bin
-# $VADREASELDIR:     /usr/local/vadr-install-1.4/infernal/binaries
-# $VADRINFERNALDIR:  /usr/local/vadr-install-1.4/infernal/binaries
-# $VADRMODELDIR:     /usr/local/vadr-install-1.4/vadr-models-calici
-# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.4/vadr
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.3/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.3/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.3/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.3/infernal/binaries
+# $VADRMODELDIR:     /usr/local/vadr-install-1.3/vadr-models-calici
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.3/vadr
 #
 # sequence file:                                                                  sars-cov2.4.fa
 # output directory:                                                               my4
@@ -386,7 +386,7 @@ ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) in-frame stop codon exists
 ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) stop codon in protein-based alignment [-]; seq-coords:21608..21610:+; mdl-coords:21671..21673:+; mdl:NC_045512;
 ```
 
-Feature table format is described at https://www.ncbi.nlm.nih.gov/genbank/feature_table/
+Feature table format is described at https://www.ncbi.nlm.nih.gov/Sequin/table.html.
 
 Note that the end of the `fail.tbl` file lists ERRORs for
 `MW422255.1/21610-T-to-A`, the fourth sequence in the input file,
@@ -412,13 +412,13 @@ section](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-)
 for more information on how to interpret VADR results and output,
 including information on file formats. 
 
-You can find the VADR 1.0 paper ([reference below](#reference)).
+You can find citations for the VADR 1.0 paper and a manuscript on changes made to VADR for more efficient SARS-CoV-2 annotation [below](#reference).
 
 ### <a name="exampleoptions"></a>Explanation of options used in example command
 
 The options used in the above command are the recommended set of
 options for SARS-CoV-2 annotation because they are currently (as of
-January 10, 2022) being used with vadr 1.4.1 by NCBI sequence indexers when they evaluate
+July 11, 2022) being used with vadr 1.4.2 by NCBI sequence indexers when they evaluate
 an incoming SARS-CoV-2 sequence submission.  The options are each briefly
 explained in the table below. More information can be found
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
@@ -583,15 +583,20 @@ You can use VADR's `v-build.pl` program to build additional models of
 |Dec 2,  2021    | [1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)           | ***[1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/)*** | unchanged | NC_045512 only | reverts to single NC_045512 model | <a name="build484"></a>
 |Dec 23, 2021    | ***[1.4](https://github.com/ncbi/vadr/tree/vadr-1.4)***     | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | blastn usage changed to yield more acceleration with `-s` and more N-rich regions replaced with `-r` | <a name="build520"></a>
 |Jan 11, 2022    | ***[1.4.1](https://github.com/ncbi/vadr/tree/vadr-1.4.1)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | fixes bug that prevented some *dupregin* alerts (DUPLICATE_REGIONS) from being reported, TOO_MANY_MISC_FEATURES minimum raised from 3 to 4 misc_features | <a name="build526"></a>
+|Jul 11, 2022     | ***[1.4.2](https://github.com/ncbi/vadr/tree/vadr-1.4.2)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | modifies LOW_FEATURE_SIMILARITY* reporting for stem_loop.1 (reference positions 29728..29768) to sequences to pass with deletions in this feature | <a name="build561"></a>
 
 ---
-## Reference <a name="reference"></a>
+## References <a name="reference"></a>
 * The recommended citation for using VADR is:
   Alejandro A Schäffer, Eneida L Hatcher, Linda Yankie, Lara Shonkwiler,
   J Rodney Brister, Ilene Karsch-Mizrachi, Eric P Nawrocki; *VADR:
   validation and annotation of virus sequence submissions to
   GenBank.* BMC Bioinformatics 21, 211
   (2020). https://doi.org/10.1186/s12859-020-3537-3
+
+* A submitted manuscript describing changes made to VADR for faster SARS-CoV-2 annotation:
+  Eric P Nawrocki; *Faster SARS-CoV-2 sequence validation and annotation for GenBank using VADR.*
+  bioRxiv (2022). https://doi.org/10.1101/2022.04.25.489427
 
 ---
 #### Questions, comments, feature or model requests? Send a mail to eric.nawrocki@nih.gov.
