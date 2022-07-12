@@ -171,12 +171,12 @@ When you execute the above command, you should see output similar to the followi
 # VADR 1.4 (Dec 2021)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # date:              Tue Dec 21 18:00:51 2021
-# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.3/Bio-Easel
-# $VADRBLASTDIR:     /usr/local/vadr-install-1.3/ncbi-blast/bin
-# $VADREASELDIR:     /usr/local/vadr-install-1.3/infernal/binaries
-# $VADRINFERNALDIR:  /usr/local/vadr-install-1.3/infernal/binaries
-# $VADRMODELDIR:     /usr/local/vadr-install-1.3/vadr-models-calici
-# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.3/vadr
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.4/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.4/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.4/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.4/infernal/binaries
+# $VADRMODELDIR:     /usr/local/vadr-install-1.4/vadr-models-calici
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.4/vadr
 #
 # sequence file:                                                                  sars-cov2.4.fa
 # output directory:                                                               my4
@@ -386,7 +386,7 @@ ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) in-frame stop codon exists
 ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) stop codon in protein-based alignment [-]; seq-coords:21608..21610:+; mdl-coords:21671..21673:+; mdl:NC_045512;
 ```
 
-Feature table format is described at https://www.ncbi.nlm.nih.gov/Sequin/table.html.
+Feature table format is described at https://www.ncbi.nlm.nih.gov/genbank/feature_table/
 
 Note that the end of the `fail.tbl` file lists ERRORs for
 `MW422255.1/21610-T-to-A`, the fourth sequence in the input file,
