@@ -23,11 +23,16 @@ contain any sequencing or assembly artifacts may 'fail'
 **GenBank is not currently using VADR to
 automatically process MPXV sequence submissions like it does for
 [SARS-CoV-2](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)**.
-Review of MPXV sequence submissions are still all manually reviewed,
+GenBank MPXV sequence submissions are still all manually reviewed,
 but indexers might use VADR as part of their analysis.
 
+***WARNING: VADR is slow for long sequences like MPXV and it can take
+30 minutes or more to annotate some MPXV sequences that differ from
+the RefSeq NC_063383 in certain ways. Other sequences may take less than one minute.***
 
-1. Download and install the latest version of VADR, following the
+Steps for using VADR for MPXV annotation:
+
+1. Download and install the latest version of VADR (v1.4.2), following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
 
 2. Download the latest MPXV VADR models (version 1.4.2-1, gzipped
@@ -105,7 +110,7 @@ MODEL NC_063383 blastdb:"NC_063383.vadr.protein.fa" length:"197209" group:"Ortho
 The `indfstrn_exc` part of the addition makes is that an indfstrn
 (indefinite strand) alert is not reported due to the repeated sequence
 at the beginning and end of the monkeypox genome 
-(positions 1 to 6422 and the complement of positions 190788..197209).
+(positions 1 to 6422 and the complement of positions 190788 to 197209).
 
 ---
 ## <a name="example">Example annotation of MPXV sequences
