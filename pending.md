@@ -454,6 +454,11 @@ this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--s-opti
   GenBank.* BMC Bioinformatics 21, 211
   (2020). https://doi.org/10.1186/s12859-020-3537-3
 
+* A submitted manuscript describing changes made to VADR for faster SARS-CoV-2 annotation which are also
+  applied to MPXV sequences in the sequences above:
+  Eric P Nawrocki; *Faster SARS-CoV-2 sequence validation and annotation for GenBank using VADR.*
+  bioRxiv (2022). https://doi.org/10.1101/2022.04.25.489427
+
 ---
 #### Questions, comments, feature or model requests? Send a mail to eric.nawrocki@nih.gov.
 
