@@ -10,6 +10,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 ---
 
 * [SARS-CoV-2 and other *Coronaviridae* RefSeq models](#corona)
+* [Monkeypox virus (MPXV) RefSeq model](#mpxv)
 * [Norovirus and other *Caliciviridae* RefSeq models](#calici)
 * [Dengue virus and other *Flaviviridae* RefSeq models](#flavi)
 * [Metazoan Cytochrome c oxidase I (COX1) models models](#cox1)
@@ -20,6 +21,12 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * See the [SARS-CoV-2 instruction page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation) for instructions and example usage.
 * [FTP page with current SARS-CoV-2 model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/CURRENT)
 * [FTP page with current *Coronaviridae* model file (includes current SARS-CoV-2 models) gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
+---
+## <a name="mpxv"></a>**Monkeypox virus (MPXV) RefSeq VADR models**
+
+* See the [Monkeypox virus instruction page](https://github.com/ncbi/vadr/wiki/Monkeypox-virus-annotation) for instructions and example usage.
+* [FTP page with current MPXV model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/CURRENT)
+
 ---
 
 ## <a name="calici"></a>**Norovirus and other *Caliciviridae* RefSeq VADR models**
@@ -59,6 +66,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flavi) for these models (includes set 1.2-1 (March 2021) and later)
 
 ---
+
 ## <a name="cox1"></a>**Metazoan Cytochrome c oxidase I (COX1) VADR models**
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/CURRENT)
 * these models are currently used to validate and annotate incoming cox1 (nucleotide) sequence submissions to GenBank
