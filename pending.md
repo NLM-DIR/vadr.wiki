@@ -1,21 +1,6 @@
----------
-TEMPORARY
-
-Other possible sections:
-- GenBank is currently NOT currently running vadr to validate and annotate
-  incoming monkeypox sequences, and it is unclear if or when it will
-  be used. 
-
-- This model is still preliminary... especially exceptions
-  list exceptions and motivation for them
-  include --r_lowsimok
-
-TEMPORARY
----------
-
 ## [How to annotate Monkeypox virus (MPXV) sequences with VADR v1.4.2](#howto)
 
-## [MPXVVADR model](#mpxvmodel)
+## [MPXV VADR model](#mpxvmodel)
 
 ## [Example annotation of MPXV sequences](#example)
  * [How to interpret VADR alert and error messages](#howtointerpret)
@@ -29,11 +14,18 @@ TEMPORARY
 ## <a name="howto"></a>How to annotate MPXV sequences with VADR v1.4.2:
 
 The steps below explain how to use VADR for MPXV validation and
-annotation. These are only recommendations and testing of VADR for
-MPXV is still ongoing and these recommendations are subject to change,
-possibly significantly. Many 'good' MPXV sequences that do not contain
-any sequencing or assembly artifacts may 'fail' `v-annotate.pl` using
-the steps below.
+annotation. These are only recommendations. Testing of VADR for MPXV
+is still ongoing and these recommendations are subject to change,
+possibly significantly.  Many 'good' MPXV sequences that do not
+contain any sequencing or assembly artifacts may 'fail'
+`v-annotate.pl` using the steps below.
+
+**GenBank is not currently using VADR to
+automatically process MPXV sequence submissions like it does for
+[SARS-CoV-2](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)**.
+Review of MPXV sequence submissions are still all manually reviewed,
+but indexers might use VADR as part of their analysis.
+
 
 1. Download and install the latest version of VADR, following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
