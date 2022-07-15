@@ -138,7 +138,7 @@ This section shows output from an example `v-annotate.pl` annotation of three
 SARS-CoV-2 sequences from GenBank using the same command and options that 
 GenBank currently uses to screen incoming SARS-CoV-2 sequences. 
 
-The fasta file of those three sequences can be downloaded
+The fasta file of those four sequences can be downloaded
 [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/pretrim.sars-cov2.4.fa).
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
@@ -171,12 +171,12 @@ When you execute the above command, you should see output similar to the followi
 # VADR 1.4 (Dec 2021)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # date:              Tue Dec 21 18:00:51 2021
-# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.3/Bio-Easel
-# $VADRBLASTDIR:     /usr/local/vadr-install-1.3/ncbi-blast/bin
-# $VADREASELDIR:     /usr/local/vadr-install-1.3/infernal/binaries
-# $VADRINFERNALDIR:  /usr/local/vadr-install-1.3/infernal/binaries
-# $VADRMODELDIR:     /usr/local/vadr-install-1.3/vadr-models-calici
-# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.3/vadr
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.4/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.4/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.4/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.4/infernal/binaries
+# $VADRMODELDIR:     /usr/local/vadr-install-1.4/vadr-models-calici
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.4/vadr
 #
 # sequence file:                                                                  sars-cov2.4.fa
 # output directory:                                                               my4
@@ -286,7 +286,7 @@ For the two sequences that passed, the annotation is available in the
 output `my4.vadr.pass.tbl` file and for the two sequences that failed the
 annotation is in the `my4.vadr.fail.tbl` file.
 
-`my.vadr.pass.tbl`: (with the middle of the table for each sequence removed for brevity)
+`my4.vadr.pass.tbl`: (with the middle of the table for each sequence removed for brevity)
 ```
 >Feature MT159720.1
 266	21555	gene
@@ -357,7 +357,7 @@ annotation is in the `my4.vadr.fail.tbl` file.
 
 ```
 
-And the second sequence in the `my.vadr.fail.tbl` (with the middle removed for brevity):
+And the second sequence in the `my4.vadr.fail.tbl` (with the middle removed for brevity):
 ```
 >Feature MW422255.1/21610-T-to-A
 212	21492	gene
@@ -427,7 +427,7 @@ and the `-r` and `-s` options are explained more below the table as well.
 |option|explanation|
 |------|-----------|
 |`--split` | split input file into chunks of about 300Kb and run each chunk separately (300Kb can be changed to `<n>` by adding option `--nkb <n>`| 
-|`--cpu 8` | for input sequence files > 300Kb, run multi-threaded by parallelizing across up to 8 CPU workers (8 can be changed to `<n1>` with `--cpu <n1>`, 300Kb can be changed to `<n>` by adding option `--nkb <n>`), requires `--split`|
+|`--cpu 8` | for input sequence files > 300Kb, run multi-threaded by parallelizing across up to 8 CPU workers (8 can be changed to `<n1>` with `--cpu <n1>`), requires `--split`|
 |`--glsearch` | use the glsearch program from the FASTA package for the alignment stage, not cmalign, reducing required memory |
 |`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment |
 |`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
