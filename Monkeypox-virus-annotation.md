@@ -33,13 +33,21 @@ the RefSeq NC_063383 in certain ways. Other sequences may take less than one min
 Steps for using VADR for MPXV annotation:
 
 1. Download and install the latest version of VADR (v1.4.2), following the
-   instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md)
-
+   instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
+   Alternatively, you can use the StaPH-B VADR 1.4.2
+   docker image created by Curtis Kapsack (docker image names:
+   `staphb/vadr:1.4.2` and `staphb/vadr:latest`), available on 
+   [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
+   [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
+   [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.4.2).
+  
 2. Download the latest MPXV VADR models (version 1.4.2-1, gzipped
    tarball) from
    [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/1.4.2-1/vadr-models-mpxv-1.4.2-1.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
    directory name created (`<mpxv-models-dir-path>`) for step 3.
+   (If you are using the docker image you can skip this step as the
+   MPXV VADR models are included.)
 
 3. <a name="trim">Remove terminal ambiguous nucleotides from your
    input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
