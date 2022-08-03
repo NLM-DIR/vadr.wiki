@@ -35,7 +35,7 @@ Steps for using VADR for MPXV annotation:
 1. Download and install the latest version of VADR (v1.4.2), following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
    Alternatively, you can use the StaPH-B VADR 1.4.2
-   docker image created by Curtis Kapsack (docker image names:
+   docker image created by Curtis Kapsak (docker image names:
    `staphb/vadr:1.4.2` and `staphb/vadr:latest`), available on 
    [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
    [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
