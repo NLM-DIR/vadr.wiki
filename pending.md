@@ -1,10 +1,3 @@
-[//]: # (Alternatively, you can use the StaPH-B VADR 1.5)
-[//]: # (docker image created by Curtis Kapsak (docker image names:)
-[//]: # (`staphb/vadr:1.5` and `staphb/vadr:latest`), available on )
-[//]: # ([dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and)
-[//]: # ([quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief)
-[//]: # ([README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.5).)
-
 ## [How to annotate Monkeypox virus (MPXV) sequences with VADR v1.5](#howto)
 
 ## [MPXV VADR model](#mpxvmodel)
@@ -48,8 +41,6 @@ Steps for using VADR for MPXV annotation:
    [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/1.4.2-1/vadr-models-mpxv-1.4.2-1.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
    directory name created (`<mpxv-models-dir-path>`) for step 3.
-   (If you are using the docker image you can skip this step as the
-   MPXV VADR models are included.)
 
 3. <a name="trim">Remove terminal ambiguous nucleotides from your
    input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
