@@ -1,4 +1,4 @@
-## [How to annotate Monkeypox virus (MPXV) sequences with VADR v1.4.2](#howto)
+## [How to annotate Monkeypox virus (MPXV) sequences with VADR v1.5](#howto)
 
 ## [MPXV VADR model](#mpxvmodel)
 
@@ -11,7 +11,7 @@
 ## [References](#reference)
 
 ---
-## <a name="howto"></a>How to annotate MPXV sequences with VADR v1.4.2:
+## <a name="howto"></a>How to annotate MPXV sequences with VADR v1.5:
 
 The steps below explain how to use VADR for MPXV validation and
 annotation. These are only recommendations. Testing of VADR for MPXV
@@ -24,30 +24,23 @@ contain any sequencing or assembly artifacts may 'fail'
 automatically process MPXV sequence submissions like it does for
 [SARS-CoV-2](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)**.
 GenBank MPXV sequence submissions are still all manually reviewed,
-but indexers might use VADR as part of their analysis.
+but indexers might use VADR as part of their analysis, using the command-line options listed
+in step 4 below.
 
-***WARNING: VADR is slow for long sequences like MPXV and it can take
+***WARNING: VADR is slow for long sequences like MPXV and in rare cases it can take
 30 minutes or more to annotate some MPXV sequences that differ from
-the RefSeq NC_063383 in certain ways. Other sequences may take less than one minute.***
+the RefSeq NC_063383 in certain ways. The vast majority of sequences should take less than one minute.***
 
 Steps for using VADR for MPXV annotation:
 
-1. Download and install the latest version of VADR (v1.4.2), following the
+1. Download and install the latest version of VADR (v1.5), following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
-   Alternatively, you can use the StaPH-B VADR 1.4.2
-   docker image created by Curtis Kapsak (docker image names:
-   `staphb/vadr:1.4.2` and `staphb/vadr:latest`), available on 
-   [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
-   [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
-   [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.4.2).
   
 2. Download the latest MPXV VADR models (version 1.4.2-1, gzipped
    tarball) from
    [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/1.4.2-1/vadr-models-mpxv-1.4.2-1.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
    directory name created (`<mpxv-models-dir-path>`) for step 3.
-   (If you are using the docker image you can skip this step as the
-   MPXV VADR models are included.)
 
 3. <a name="trim">Remove terminal ambiguous nucleotides from your
    input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
@@ -82,7 +75,7 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 2
    incompatible with `-p`.***
 
 ```
-v-annotate.pl --split --cpu 4 --glsearch -s -r --nomisc --mkey mpxv --r_lowsimok --r_lowsimxd 100 --r_lowsimxl 2000 --alt_pass discontn,dupregin --mdir <mpxv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --split --cpu 4 --glsearch --minimap2 -s -r --nomisc --mkey mpxv --r_lowsimok --r_lowsimxd 100 --r_lowsimxl 2000 --alt_pass discontn,dupregin --s_overhang 150 --mdir <mpxv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
@@ -148,7 +141,7 @@ right to see full command), which will create a new directory called
 `my3` into which VADR output files will be written.
 
 ```
-v-annotate.pl --split --cpu 4 --glsearch -s -r --nomisc --mkey mpxv --r_lowsimok --r_lowsimxd 100 --r_lowsimxl 2000 --alt_pass discontn,dupregin --mdir /usr/local/vadr-models-mpxv-1.4.2-1 mpxv.3.fa my3
+v-annotate.pl --split --cpu 4 --glsearch --minimap2 -s -r --nomisc --mkey mpxv --r_lowsimok --r_lowsimxd 100 --r_lowsimxl 2000 --alt_pass discontn,dupregin --s_overhang 150 --mdir /usr/local/vadr-models-mpxv-1.4.2-1 mpxv.3.fa my3
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -156,15 +149,16 @@ The options used are explained [further below](#exampleoptions).
 When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
 # v-annotate.pl :: classify and annotate sequences using a model library
-# VADR 1.4.2 (Jul 2022)
+# VADR 1.5 (Sep 2022)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Fri Jul 15 09:49:27 2022
-# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.4.2/Bio-Easel
-# $VADRBLASTDIR:     /usr/local/vadr-install-1.4.2/ncbi-blast/bin
-# $VADREASELDIR:     /usr/local/vadr-install-1.4.2/infernal/binaries
-# $VADRINFERNALDIR:  /usr/local/vadr-install-1.4.2/infernal/binaries
-# $VADRMODELDIR:     /usr/local/vadr-install-1.4.2/vadr-models-calici
-# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.4.2/vadr
+# date:              Thu Sep 29 11:26:10 2022
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.5/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.5/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.5/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.5/infernal/binaries
+# $VADRMINIMAP2DIR:  /usr/local/vadr-install-1.5/minimap2
+# $VADRMODELDIR:     /usr/local/vadr-install-1.5/vadr-models-calici
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.5/vadr
 #
 # sequence file:                                                                  mpxv.3.fa
 # output directory:                                                               my3
@@ -174,6 +168,8 @@ When you execute the above command, you should see output similar to the followi
 # in feature table for failed seqs, never change feature type to misc_feature:    yes [--nomisc]
 # align with glsearch from the FASTA package, not to a cm with cmalign:           yes [--glsearch]
 # use top-scoring HSP from blastn to seed the alignment:                          yes [-s]
+# for -s, set length of nt overhang for subseqs to align to <n>:                  150 [--s_overhang]
+# use minimap2 to derive seed and use it if >= length of blastn seed:             yes [--minimap2]
 # replace stretches of Ns with expected nts, where possible:                      yes [-r]
 # with -r, do not report lowsim{5,3,i}s within identified N-rich regions:         yes [--r_lowsimok]
 # w/--r_lowsimok, maximum length of N-rich region is <n>:                         2000 [--r_lowsimxl]
@@ -189,7 +185,7 @@ Next, `v-annotate.pl` will output information as it proceeds through different s
 # Splitting sequence file into chunks to run independently in parallel on 4 processors                      ... done. [    0.5 seconds]
 # Executing 3 scripts in parallel on 4 processors to process 3 partition(s) of all 3 sequence(s)            ... 
 #	   3 of    3 jobs finished (0.1 minutes spent waiting)
-# done. [   89.9 seconds]
+# done. [   46.9 seconds]
 # Merging and finalizing output                                                                             ... done. [    3.1 seconds]
 ```
 
@@ -251,7 +247,7 @@ And finally a list of the output files created:
 #
 # All output files created in directory ./my3/
 #
-# Elapsed time:  00:01:34.13
+# Elapsed time:  00:00:49.90
 #                hh:mm:ss
 # 
 [ok]
@@ -259,7 +255,7 @@ And finally a list of the output files created:
 
 Note that all the output files will be in the newly created `my3` directory.
 The `Summary of classified sequences` listed that two sequences passed and one failed.
-The file `my4.vadr.pass.list`, lists the two sequences that passed:
+The file `my3.vadr.pass.list`, lists the two sequences that passed:
 ```
 ON853669.1
 ON843168.1
@@ -276,7 +272,7 @@ For the two sequences that passed, the annotation is available in the
 output `my3.vadr.pass.tbl` file and for the two sequences that failed the
 annotation is in the `my3.vadr.fail.tbl` file.
 
-Here is the output for the first sequence in the `my.vadr.pass.tbl` 
+Here is the output for the first sequence in the `my3.vadr.pass.tbl` 
 file: (with the middle of the table for each sequence removed for
 brevity)
 
@@ -385,17 +381,21 @@ section](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-)
 for more information on how to interpret VADR results and output,
 including information on file formats. 
 
-You can find the VADR 1.0 paper ([reference below](#reference)).
+You can find information on the VADR 1.0 paper and a submitted manuscript that describes
+some of the acceleration strategies that VADR uses for viruses with relatively long genomes ([below](#reference)).
 
 ### <a name="exampleoptions"></a>Explanation of options used in example command
 
 The options used in the above command are the recommended set of
-options for SARS-CoV-2 annotation because they are currently (as of
-January 10, 2022) being used with vadr 1.4.1 by NCBI sequence indexers when they evaluate
-an incoming SARS-CoV-2 sequence submission.  The options are each briefly
+options for MPXV annotation.  These options are currently used by
+GenBank indexers when they run VADR for validating and annotating
+incoming MPXV sequence submissions. (All submissions are currently
+manually reviewed, no automated processing/approval using VADR is in
+place for MPXV sequences at this time.)  The options are each briefly
 explained in the table below. More information can be found
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
-and the `-r` and `-s` options are explained more below the table as well.
+and the `-r` and `-s` options are explained more below the table as
+well.
 
 |option|explanation|
 |------|-----------|
@@ -404,12 +404,14 @@ and the `-r` and `-s` options are explained more below the table as well.
 |`--glsearch` | use the glsearch program from the FASTA package for the alignment stage, required for MPXV annotation |
 |`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment, required for MPXV annotation |
 |`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
+|`--minimap2` | use the minimap2 program to derive seeds and use them instead of blastn-based seeds if they are longer |
 |`--nomisc` | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
 | `--mkey mpxv` | use the model files with prefix `mpxv` in the directory from `--mdir` |
 |`--r_lowsimok` | do not report LOW_SIMILARITY* errors due to N-rich regions |
 |`--r_lowsimxl 2000` | for `--r_lowsimok`, LOW_SIMILARITY* errors will not be reported only for low similarity regions of at most 2000nt |
 |`--r_lowsimxd 100` | for `--r_lowsimok`, LOW_SIMILARITY* errors will not be reported only for low similarity regions in which the difference in expected length compared to the model RefSeq is at most 100nt |
 | `--alt_pass discont,dupregin` | specify that discontn and dupregion alerts that occur due to repetitive regions, which are common in MPXV sequences, do NOT cause a sequence to fail |
+| `--s_overhang 150` | specify that the number of nucleotides overlap between the seed and flanking regions aligned with glsearch be 150 nt |
 | `--mdir /usr/local/vadr-models-mpxv-1.4.2-1` | specify that the models to use are in directory /usr/local/vadr-models-mpxv-1.4.2-1 |
 
 The `-r` option is also used for SARS-CoV-2 annotation with VADR, for more information on the option in that context, see
