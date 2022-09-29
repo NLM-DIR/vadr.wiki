@@ -1,3 +1,10 @@
+[//]: # (Alternatively, you can use the StaPH-B VADR 1.5)
+[//]: # (docker image created by Curtis Kapsak (docker image names:)
+[//]: # (`staphb/vadr:1.5` and `staphb/vadr:latest`), available on )
+[//]: # ([dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and)
+[//]: # ([quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief)
+[//]: # ([README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.5).)
+
 ## [How to annotate Monkeypox virus (MPXV) sequences with VADR v1.5](#howto)
 
 ## [MPXV VADR model](#mpxvmodel)
@@ -35,12 +42,6 @@ Steps for using VADR for MPXV annotation:
 
 1. Download and install the latest version of VADR (v1.5), following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
-[//]: # (Alternatively, you can use the StaPH-B VADR 1.5)
-[//]: # (docker image created by Curtis Kapsak (docker image names:)
-[//]: # (`staphb/vadr:1.5` and `staphb/vadr:latest`), available on )
-[//]: # ([dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and)
-[//]: # ([quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief)
-[//]: # ([README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.5).)
   
 2. Download the latest MPXV VADR models (version 1.4.2-1, gzipped
    tarball) from
