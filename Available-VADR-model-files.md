@@ -10,7 +10,8 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 ---
 
 * [SARS-CoV-2 and other *Coronaviridae* RefSeq models](#corona)
-* [Monkeypox virus (MPXV) RefSeq model](#mpxv)
+* [Mpox virus (MPXV) RefSeq model](#mpxv)
+* [RSV models](#rsv)
 * [Norovirus and other *Caliciviridae* RefSeq models](#calici)
 * [Dengue virus and other *Flaviviridae* RefSeq models](#flavi)
 * [Metazoan Cytochrome c oxidase I (COX1) models models](#cox1)
@@ -22,13 +23,18 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [FTP page with current SARS-CoV-2 model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/CURRENT)
 * [FTP page with current *Coronaviridae* model file (includes current SARS-CoV-2 models) gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
 ---
-## <a name="mpxv"></a>**Monkeypox virus (MPXV) RefSeq VADR models**
+## <a name="mpxv"></a>**Mpox virus (MPXV) RefSeq VADR models**
 
-* See the [Monkeypox virus instruction page](https://github.com/ncbi/vadr/wiki/Monkeypox-virus-annotation) for instructions and example usage.
+* See the [Mpox virus instruction page](https://github.com/ncbi/vadr/wiki/Mpox-virus-annotation) for instructions and example usage.
 * [FTP page with current MPXV model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/CURRENT)
 
 ---
+## <a name="rsv"></a>**Respiratory syncytial virus (RSV) VADR models**
 
+* See the [RSV instruction page](https://github.com/ncbi/vadr/wiki/RSV-virus-annotation) for instructions and example usage.
+* [FTP page with current RSV model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/CURRENT)
+
+---
 ## <a name="calici"></a>**Norovirus and other *Caliciviridae* RefSeq VADR models**
 * ***THIS SET OF MODELS IS INSTALLED WITH VADR*** (current set is installed with VADR v1.3) and is referred
   to in the documentation as the "default" set of models
