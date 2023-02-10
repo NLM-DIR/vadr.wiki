@@ -1,4 +1,4 @@
-## [How to annotate Monkeypox virus (MPXV) sequences with VADR v1.5](#howto)
+## [How to annotate Mpox virus (MPXV) sequences with VADR v1.5](#howto)
 
 ## [MPXV VADR model](#mpxvmodel)
 
@@ -89,7 +89,7 @@ v-annotate.pl --split --cpu 4 --glsearch --minimap2 -s -r --nomisc --mkey mpxv -
 ---
 ## <a name="mpxvmodel"></a>MPXV VADR model
 
-As of July 15, 2022, the VADR model library for Monkeypox annotation
+As of July 15, 2022, the VADR model library for Mpox annotation
  ([`vadr-models-mpxv-1.4.2-1` model
 file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/1.4.2-1/vadr-models-mpxv-1.4.2-1.tar.gz)
 includes a single MPXV model based on the
@@ -118,7 +118,7 @@ MODEL NC_063383 blastdb:"NC_063383.vadr.protein.fa" length:"197209" group:"Ortho
 
 The `indfstrn_exc` part of the addition makes is that an indfstrn
 (indefinite strand) alert is not reported due to the repeated sequence
-at the beginning and end of the monkeypox genome 
+at the beginning and end of the mpox genome 
 (positions 1 to 6422 and the complement of positions 190788 to 197209).
 
 ---
@@ -362,7 +362,7 @@ Additional note(s) to submitter:
 ERROR: INDEFINITE_ANNOTATION_END: (CDS:CPXV166 protein) protein-based alignment does not extend close enough to nucleotide-based alignment 3' endpoint [30>8, valid stop codon in nucleotide-based prediction]; seq-coords:140165..140194:+; mdl-coords:140205..140205:+; mdl:NC_063383;
 ```
 
-Feature table format is described at https://www.ncbi.nlm.nih.gov/Sequin/table.html.
+Feature table format is described at https://www.ncbi.nlm.nih.gov/WebSub/html/help/feature-table.html.
 
 Note that the end of the `fail.tbl` file lists ERRORs for
 `ON803440.1`. In this case, the 3' end of the CPXV166 protein is not
@@ -401,9 +401,7 @@ incoming MPXV sequence submissions. (All submissions are currently
 manually reviewed, no automated processing/approval using VADR is in
 place for MPXV sequences at this time.)  The options are each briefly
 explained in the table below. More information can be found
-[here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
-and the `-r` and `-s` options are explained more below the table as
-well.
+[here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options).
 
 |option|explanation|
 |------|-----------|

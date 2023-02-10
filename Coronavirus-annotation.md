@@ -394,7 +394,7 @@ ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) in-frame stop codon exists
 ERROR: CDS_HAS_STOP_CODON: (CDS:surface glycoprotein) stop codon in protein-based alignment [-]; seq-coords:21608..21610:+; mdl-coords:21671..21673:+; mdl:NC_045512;
 ```
 
-Feature table format is described at https://www.ncbi.nlm.nih.gov/Sequin/table.html.
+Feature table format is described at https://www.ncbi.nlm.nih.gov/WebSub/html/help/feature-table.html.
 
 Note that the end of the `fail.tbl` file lists ERRORs for
 `MW422255.1/21610-T-to-A`, the fourth sequence in the input file,
@@ -595,16 +595,16 @@ You can use VADR's `v-build.pl` program to build additional models of
 
 ---
 ## References <a name="reference"></a>
-* The recommended citation for using VADR is:
+* The recommended citation for using VADR for SARS-CoV-2 validation and annotation is:
+  Eric P Nawrocki; *Faster SARS-CoV-2 sequence validation and annotation for GenBank using VADR.* NAR Genom Bioinform. Vol 5, Issue 1 (2023)
+  https://doi.org/10.1093/nargab/lqad002
+
+* The following paper describes VADR 1.0:
   Alejandro A Schäffer, Eneida L Hatcher, Linda Yankie, Lara Shonkwiler,
   J Rodney Brister, Ilene Karsch-Mizrachi, Eric P Nawrocki; *VADR:
   validation and annotation of virus sequence submissions to
   GenBank.* BMC Bioinformatics 21, 211
   (2020). https://doi.org/10.1186/s12859-020-3537-3
-
-* A submitted manuscript describing changes made to VADR for faster SARS-CoV-2 annotation:
-  Eric P Nawrocki; *Faster SARS-CoV-2 sequence validation and annotation for GenBank using VADR.*
-  bioRxiv (2022). https://doi.org/10.1101/2022.04.25.489427
 
 ---
 #### Questions, comments, feature or model requests? Send a mail to eric.nawrocki@nih.gov.
