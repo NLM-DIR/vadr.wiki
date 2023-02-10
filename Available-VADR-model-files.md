@@ -23,7 +23,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [FTP page with current SARS-CoV-2 model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/CURRENT)
 * [FTP page with current *Coronaviridae* model file (includes current SARS-CoV-2 models) gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
 * [SARS-CoV-2 model bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-sarscov2) (includes set 1.2-1 (March 2021) and later)
-* [*Coronaviridae* model bitbucket * repo](https://bitbucket.org/nawrockie/vadr-models-corona) (includes set 1.2-1 (March 2021) and later)
+* [*Coronaviridae* model bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-corona) (includes set 1.2-1 (March 2021) and later)
 ---
 ## <a name="mpxv"></a>**Mpox virus (MPXV) RefSeq VADR models**
 
