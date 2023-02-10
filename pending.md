@@ -375,7 +375,7 @@ this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--r-opti
 
 As of January 31, 2023, the VADR model library for RSV annotation
  ([`vadr-models-rsv-1.5-2` model
-file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/1.5-2/vadr-models-rsv-1.5-2.tar.gz)
+file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/1.5-2/vadr-models-rsv-1.5-2.tar.gz))
 includes two RSV models. One model is based on 
 [`KY654518.1`](https://www.ncbi.nlm.nih.gov/nuccore/KY654518.1)
 a human RSV A GenBank sequence of length 15,277 nt. The other model
