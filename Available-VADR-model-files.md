@@ -34,7 +34,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 ---
 ## <a name="rsv"></a>**Respiratory syncytial virus (RSV) VADR models**
 
-* See the [RSV instruction page](https://github.com/ncbi/vadr/wiki/RSV-virus-annotation) for instructions and example usage.
+* See the [RSV instruction page](https://github.com/ncbi/vadr/wiki/RSV-annotation) for instructions and example usage.
 * [FTP page with current RSV model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/CURRENT)
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-rsv) for these models
 
