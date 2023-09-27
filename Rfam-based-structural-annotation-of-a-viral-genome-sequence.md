@@ -17,9 +17,10 @@ Infernal to create a structure annotated Stockholm file to use with
 *(The 'Preliminary steps' section below includes instructions for downloading
  and installing these required files/programs)*
 
-  - [infernal](http://eddylab.org/infernal/) - inference of RNA alignments
+  - [infernal](http://eddylab.org/infernal/): software for RNA
+    sequence and secondary structure analysis using covariance models (CMs)
 
-  - [Rfam](http://rfam.org) library of CMs
+  - [Rfam](http://rfam.org): database of RNA families with a library of CMs
 
   - [jiffy-infernal-hmmer-scripts](https://github.com/nawrockie/jiffy-infernal-hmmer-scripts): collection of perl scripts for handling Infernal/HMMER/Easel output
 
