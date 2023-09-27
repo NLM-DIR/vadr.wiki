@@ -1,3 +1,17 @@
+When building a VADR model of a virus sequence, secondary structural
+elements can be included in the covariance model used for
+annotating new sequences. Including these structural elements can make
+alignment of new sequences more accurate, as well as allow annotation
+of those structural elements in the VADR output.
+
+The secondary structural elements must be added to a single
+sequence 'alignment' in [Stockholm
+format](https://en.wikipedia.org/wiki/Stockholm_format) provided as
+input to the `v-build.pl` program using the `--stk` option. This page
+will walk you through how to use the Rfam database of RNA families and
+Infernal to create a structure annotated Stockholm file to use with
+`v-build.pl`. 
+
 ### Required files/programs:
 
 *(The 'Preliminary steps' section below includes instructions for downloading
