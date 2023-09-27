@@ -45,7 +45,7 @@ $ git clone https://github.com/nawrockie/jiffy-infernal-hmmer-scripts.git
 For this example we'll use the Dengue serotype 2 RefSeq sequence NC_001474.
 You can download this file from
 [GenBank](https://www.ncbi.nlm.nih.gov/nuccore/NC_001474) (Follow
-links 'Send to' -> 'File' -> 'Format:Fasta').
+links 'Send to' -> 'Complete Record' + 'File' + 'Format:Fasta' -> 'Create File' ).
 
 It is important that the sequence name be specifically in the format 'Accession.version' (e.g. `NC_001474.2`).
 
@@ -238,7 +238,11 @@ perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --one_m5 10540 --one_m3 11
 After this the `merge1.pfam` 'alignment' will include the sequence from the first alignment file used in the previous `ali-sscons-merge.pl` 
 call but will have gaps added to make it the full length (`10723`) of the viral genome, and it will also include a `SS_cons` annotation
 line that includes the predicted secondary structure from both `db1.pfam` and `db2.pfam`. You then use this as the *first* alignment
-in subsequent `ali-sscons-merge.pl` calls to add in the additional secondary structure from the additional hits with the commands:
+in subsequent `ali-sscons-merge.pl` calls to add in the additional
+secondary structure from the additional hits with the below three
+commands. Because the first alignment in these cases will be the full
+length, the `--one_m5` and `--one_m3` options should not be used.
+
 
 ```
 $ perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 10630 --two_m3 0 merge1.pfam cre.pfam > merge2.pfam
