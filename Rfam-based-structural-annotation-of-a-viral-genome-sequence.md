@@ -80,7 +80,7 @@ The `cmscan` program will scan all Rfam models against the `NC_001474`
 genome sequence and report any high-scoring hits.
 
 ```
-cmscan Rfam.cm NC_001474.fa > NC_001474.cmscan
+$ cmscan Rfam.cm NC_001474.fa > NC_001474.cmscan
 ```
 
 ---
