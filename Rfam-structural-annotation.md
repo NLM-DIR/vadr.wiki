@@ -1,47 +1,55 @@
-# Rfam-based structural annotation of a viral genome sequence
+### Required files/programs:
 
-Required files/programs:
+  - [infernal](http://eddylab.org/infernal/) - inference of RNA alignments
 
-  - [infernal](http://eddylab.org/infernal/)
-
-  - viral genome sequence, fasta format. Step 1 below explains how to download this. 
+  - viral genome sequence in fasta format. Step 1 below explains how to download this. 
  
   - Rfam.cm file downloadable [here](https://ftp.ebi.ac.uk/pub/databases/Rfam/CURRENT/Rfam.cm.gz)
 
-  - [Collection of perl scripts](https://github.com/nawrockie/jiffy-infernal-hmmer-scripts) for handling Infernal/HMMER/Easel output
+  - `jiffy-infernal-hmmer-scripts`: [Collection of perl scripts](https://github.com/nawrockie/jiffy-infernal-hmmer-scripts) for handling Infernal/HMMER/Easel output
 
 ```
-git clone https://github.com/nawrockie/jiffy-infernal-hmmer-scripts.git
+> git clone https://github.com/nawrockie/jiffy-infernal-hmmer-scripts.git
 ```
+
+---
 
 ### Preliminary step: gunzip and index the Rfam CM library:
 
 ```
-gunzip Rfam.cm.gz
-cmpress Rfam.cm
+> gunzip Rfam.cm.gz
+> cmpress Rfam.cm
 ```
 
 ### Step 1: Download the viral genome sequence from GenBank
 
 For this example we'll use the Dengue serotype 2 RefSeq sequence NC_001474.
 You can download this file from
-[GenBank](https://www.ncbi.nlm.nih.gov/nuccore/NC_001474) (`Send to -> File -> Format:Fasta`).
+[GenBank](https://www.ncbi.nlm.nih.gov/nuccore/NC_001474) (Follow
+links 'Send to' -> 'File' -> 'Format:Fasta').
 
 It is important that the sequence name be specifically in the format 'Accession.version' (e.g. `NC_001474.2`).
 
-**Note, this procedure is not exactly how the secondary structure for
+*Note, this procedure is not exactly how the secondary structure for
   the `NC_001474` model included in the VADR package was
   determined. That structure was determined in collaboration with
   Dengue experts and only includes trusted structural elements that
   were decided should be annotated on all incoming Dengue type 2
   GenBank sequences. Following this procedure will result in a
-  different secondary structure than the VADR model.**
+  different secondary structure than the VADR model.*
+
+---
 
 ### Step 2: Scan the sequence for all Rfam hits using Infernal's `cmscan' program
+
+The `cmscan` program will scan all Rfam models against the `NC_001474`
+genome sequence and report any high-scoring hits.
 
 ```
 cmscan Rfam.cm NC_001474.fa > NC_001474.cmscan
 ```
+
+---
 
 ### Step 3. Determine which set of *non-overlapping* hits you want to include in your global secondary structure prediction.
 
@@ -77,7 +85,7 @@ Hit scores:
   case, I would lean towards using `(5)` and `(6)` for two reasons: 
   
   A. Both hit `(1)` and the pair of hits `(5)` and `(6)` span about
-  the first 140 of 150 nts, but the summed score of hits `(5)` and
+  the first 140 or 150 nts, but the summed score of hits `(5)` and
   `(6)` is higher than the score of hit `(1)` by about 30 bits.
 
   B. The model for hit `(5)` is specific to Dengue virus
@@ -114,6 +122,8 @@ Hit scores:
   (6) !   3.3e-11   62.6   0.0  cHP                 97    141 +  cm    no 0.38  Flavivirus capsid hairpin cHP
 ```
 
+---
+
 ### Step 4: Run `cmsearch` to create alignments of each structural element
 
 For each of the hits above we'll use Infernal's `cmsearch` program
@@ -124,10 +134,10 @@ models so we do 4 `cmsearch` calls, saving the output alignments in
 a file using the `-A` option:
 
 ```
-cmfetch Rfam.cm Flavivirus_DB  | cmsearch -A db.stk  - NC_001474.fa
-cmfetch Rfam.cm Flavi_CRE      | cmsearch -A cre.stk - NC_001474.fa
-cmfetch Rfam.cm DENV_SLA       | cmsearch -A sla.stk - NC_001474.fa
-cmfetch Rfam.cm cHP            | cmsearch -A chp.stk - NC_001474.fa
+> cmfetch Rfam.cm Flavivirus_DB  | cmsearch -A db.stk  - NC_001474.fa
+> cmfetch Rfam.cm Flavi_CRE      | cmsearch -A cre.stk - NC_001474.fa
+> cmfetch Rfam.cm DENV_SLA       | cmsearch -A sla.stk - NC_001474.fa
+> cmfetch Rfam.cm cHP            | cmsearch -A chp.stk - NC_001474.fa
 ```
 
 After these 4 commands, we will have 4 stockholm formatted
@@ -150,42 +160,49 @@ NC_001474.2/97-141         AUGAAUAACCAACGGAAAAAGGCGAAAAACACGCCUUUCAAUAUG
 //
 ```
 
+---
+
 ### Step 5: Split any multiple sequence alignments into single sequence 'alignments'
 
 For the subsequent steps, we want each of our alignment files to only have a
 single sequence in it. Three of these alignments will have a single
 sequence in them, but one of them has 2 sequences in it: `db.stk`
-because two of the 5 hits that we saved `(2)` and `(4)` were to this
+because two of the five hits that we saved `(2)` and `(4)` were to this
 model, while the other 3 models only had 1 hit. 
 
 You may not have any models with more than 1 sequence in the output
-`cmsearch` alignment, but if you do, ese the
+`cmsearch` alignment, but if you do, use the
 `ali-multiseq-to-singleseq.pl` perl script to split those alignments
 into single sequence 'alignment' files, like this:
 
 ```
-perl jiffy-infernal-hmmer-scripts/ali-multiseq-to-singleseq.pl db.stk
+> perl jiffy-infernal-hmmer-scripts/ali-multiseq-to-singleseq.pl db.stk
 Saved single-sequence alignment with sequence NC_001474.2/10541-10612 to db.stk.1
 Saved single-sequence alignment with sequence NC_001474.2/10454-10525 to db.stk.2
 ```
+
+---
 
 ### Step 6: Convert the stockholm alignments to one-line-per-sequence 'Pfam' stockholm format *and* remove any gap columns
 
 The `esl-alimask` program is installed with infernal.
 
 ```
-esl-alimask --outformat pfam --keepins -g db.stk.1 > db1.pfam
-esl-alimask --outformat pfam --keepins -g db.stk.2 > db2.pfam
-esl-alimask --outformat pfam --keepins -g cre.stk > cre.pfam
-esl-alimask --outformat pfam --keepins -g sla.stk > sla.pfam
-esl-alimask --outformat pfam --keepins -g chp.stk > chp.pfam
+> esl-alimask --outformat pfam --keepins -g db.stk.1 > db1.pfam
+> esl-alimask --outformat pfam --keepins -g db.stk.2 > db2.pfam
+> esl-alimask --outformat pfam --keepins -g cre.stk > cre.pfam
+> esl-alimask --outformat pfam --keepins -g sla.stk > sla.pfam
+> esl-alimask --outformat pfam --keepins -g chp.stk > chp.pfam
 ```
+
+---
 
 ### Step 7: Merge the secondary structure annotations into a single structure annotation string the length of the full genome
 
 The next step is to merge the secondary structure annotation from each
 of the alignment files into a single secondary structure annotation
-string. 
+string. *It is crucial that none of the Rfam hits overlap in sequence
+coordinates in the viral genome, or else this step will not work.*
 
 You'll use the `ali-sscons-merge.pl` script for this and you'll have to figure out
 how many positions are missing from the 5' and 3' ends of each of the hits. For example, 
@@ -205,10 +222,12 @@ line that includes the predicted secondary structure from both `db1.pfam` and `d
 in subsequent `ali-sscons-merge.pl` calls to add in the additional secondary structure from the additional hits with the commands:
 
 ```
-perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 10630 --two_m3 0 merge1.pfam cre.pfam > merge2.pfam
-perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 0     --two_m3 10653 merge2.pfam sla.pfam > merge3.pfam
-perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 96    --two_m3 10582 merge3.pfam chp.pfam > merge4.pfam
+> perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 10630 --two_m3 0 merge1.pfam cre.pfam > merge2.pfam
+> perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 0     --two_m3 10653 merge2.pfam sla.pfam > merge3.pfam
+> perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 96    --two_m3 10582 merge3.pfam chp.pfam > merge4.pfam
 ```
+
+---
 
 ### Step 8: Combine the merged secondary structure with the full length genome sequence.
 
@@ -216,26 +235,28 @@ There are several commands required for this step.
 
 First, reformat the fasta file to a single sequence pfam format alignment:
 ```
-esl-reformat pfam NC_001474.fa > NC_001474.pfam
+> esl-reformat pfam NC_001474.fa > NC_001474.pfam
 ```
 
 And add RF annotation to it:
 ```
-perl jiffy-infernal-hmmer-scripts/ali-pfam-add-x-rf.pl NC_001474.pfam > NC_001474.rf.pfam
+> perl jiffy-infernal-hmmer-scripts/ali-pfam-add-x-rf.pl NC_001474.pfam > NC_001474.rf.pfam
 ```
 
 Next, extract the full length `SS_cons` annotation as a string and output it to a new text file:
 ```
-cat merge4.rf.pfam | grep SS_cons | awk '{ print $3 }' > merge.sscons
+> cat merge4.rf.pfam | grep SS_cons | awk '{ print $3 }' > merge.sscons
 ```
 
 And finally, add that `SS_cons` annotation to the `NC_001474` alignment and convert it
 to interleaved Stockholm format so it is easier to look at:
 
 ```
-perl jiffy-infernal-hmmer-scripts/ali-pfam-add-rflen-sscons.pl NC_001474.rf.pfam merge.sscons > NC_001474.sscons.pfam
-esl-reformat stockholm NC_001474.sscons.pfam > NC_001474.sscons.stk
+> perl jiffy-infernal-hmmer-scripts/ali-pfam-add-rflen-sscons.pl NC_001474.rf.pfam merge.sscons > NC_001474.sscons.pfam
+> esl-reformat stockholm NC_001474.sscons.pfam > NC_001474.sscons.stk
 ```
+
+---
 
 ### Step 9: Sanity check that basepairs are mostly Watson-Crick
 
@@ -251,14 +272,14 @@ wrong.
 To check this:
 
 ```
-esl-alistat --bpinfo NC_001474.bpinfo NC_001474.sscons.stk
-perl jiffy-infernal-hmmer-scripts/esl-alistat-bpinfo-count-compensatory-and-consistent.pl NC_001474.bpinfo > NC_001474.bpinfo.ct
+> esl-alistat --bpinfo NC_001474.bpinfo NC_001474.sscons.stk
+> perl jiffy-infernal-hmmer-scripts/esl-alistat-bpinfo-count-compensatory-and-consistent.pl NC_001474.bpinfo > NC_001474.bpinfo.ct
 ```
 
 Take a look at the `NC_001474.bpinfo.ct` file, extra column #8 (`mcwcgu`) will be 'yes' if most common basepair is WC or GU/UG, else 'no'. 
 
 ```
-head -n 24 NC_001474.bpinfo.ct 
+> head -n 24 NC_001474.bpinfo.ct 
 # Per-column basepair counts:
 # Alignment file: NC_001474.sscons.stk
 # Alignment idx:  1
@@ -288,7 +309,7 @@ head -n 24 NC_001474.bpinfo.ct
 The `mcwcgu` field will be the 26th space-delimited field for every non-blank line that does not begin with `#`, so to count them:
 
 ```
-grep -v ^\# NC_001474.bpinfo.ct | awk '{ print $26 }' | grep . | sort | uniq -c
+> grep -v ^\# NC_001474.bpinfo.ct | awk '{ print $26 }' | grep . | sort | uniq -c
       5 no
      84 yes
 ```
@@ -296,6 +317,8 @@ grep -v ^\# NC_001474.bpinfo.ct | awk '{ print $26 }' | grep . | sort | uniq -c
 If there were more `no` values than `yes` values, it would be an indication that our secondary structure annotation was probably messed up somehow.
 
 Another way we can catch problems isf if any of the steps above fail, hopefully with an informative error message.
+
+---
 
 ### Step 10: Use the structurally annotated stockholm alignment in VADR
 
@@ -305,8 +328,7 @@ If you haven't yet built your VADR model, you can use `v-build.pl` to build it a
 the `cmbuild` command used to build the CM use your new stockholm alignment `NC_001474.sscons.stk` with the command:
 
 ```
-v-build.pl -f --stk NC_001474.sscons.stk NC_001474 test
-
+> v-build.pl -f --stk NC_001474.sscons.stk NC_001474 test
 ```
 
 #### Option 2: Rebuild the CM using `cmbuild`
@@ -317,28 +339,30 @@ using `v-build.pl` you can rebuild the model using `cmbuild`. You'll want to use
 originally built the model with `v-build.pl`. That command should look something like:
 
 ```
-cmbuild -n NC_001474 --verbose --occfile NC_001474/NC_001474.vadr.cmbuild.occ --cp9occfile NC_001474/NC_001474.vadr.cmbuild.cp9occ --fp7occfile NC_001474/NC_001474.vadr.cmbuild.fp7occ NC_001474/NC_001474.vadr.cm NC_001474/NC_001474.vadr.stk > NC_001474/NC_001474.vadr.cmbuild
+> cmbuild -n NC_001474 --verbose --occfile NC_001474/NC_001474.vadr.cmbuild.occ --cp9occfile NC_001474/NC_001474.vadr.cmbuild.cp9occ --fp7occfile NC_001474/NC_001474.vadr.cmbuild.fp7occ NC_001474/NC_001474.vadr.cm NC_001474/NC_001474.vadr.stk > NC_001474/NC_001474.vadr.cmbuild
 ```
 
 The `*--occfile` options are not essential, so to rerun this, you'd do:
 
 ```
-cmbuild -n NC_001474 --verbose NC_001474.vadr.cm NC_001474.sscons.stk
+> cmbuild -n NC_001474 --verbose NC_001474.vadr.cm NC_001474.sscons.stk
 ```
 
 And you'll want to copy that CM over the original one, probably after saving a copy of the original, if it is in the directory `NC_001474` those commands would be:
 
 ```
-cp NC_001474/NC_001474.vadr.cm NC_001474/orig.NC_001474.vadr.cm 
-cp NC_001474.vadr.cm NC_001474/NC_001474.vadr.cm 
+> cp NC_001474/NC_001474.vadr.cm NC_001474/orig.NC_001474.vadr.cm 
+> cp NC_001474.vadr.cm NC_001474/NC_001474.vadr.cm 
 ```
 
 Finally, you need to run `cmpress` to index the file, but first delete the old index files for the original model:
 
 ```
-rm NC_001474/NC_001474.vadr.cm.*
-cmpress NC_001474/NC_001474.vadr.cm
+> rm NC_001474/NC_001474.vadr.cm.*
+> cmpress NC_001474/NC_001474.vadr.cm
 ```
+
+---
 
 ### Step 11 (optional): Add the Rfam hits as features in your VADR model
 
