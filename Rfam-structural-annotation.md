@@ -5,7 +5,7 @@
 
   - [infernal](http://eddylab.org/infernal/) - inference of RNA alignments
 
-  - [Rfam](rfam.org) library of CMs
+  - [Rfam](http://rfam.org) library of CMs
 
   - `jiffy-infernal-hmmer-scripts`: [Collection of perl scripts](https://github.com/nawrockie/jiffy-infernal-hmmer-scripts) for handling Infernal/HMMER/Easel output
 
