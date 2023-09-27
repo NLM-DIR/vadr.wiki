@@ -15,28 +15,30 @@
 
 #### install infernal
 ```
-> wget http://eddylab.org/software/infernal/infernal.tar.gz
-> tar zxf infernal.tar.gz
-> cd infernal-1.1.5
-> ./configure --prefix /your/install/path
->  make
-> make check                 # optional: run automated tests
-> make install               # optional: install Infernal programs, man pages
-> (cd hmmer; make install)   # optional: install HMMER programs
-> (cd easel; make install)   # optional: install Easel tools
+$ wget http://eddylab.org/software/infernal/infernal.tar.gz
+$ tar zxf infernal.tar.gz
+$ cd infernal-1.1.5
+$ ./configure --prefix /your/install/path
+$  make
+$ make check                 # optional: run automated tests
+$ make install               # optional: install Infernal programs, man pages
+$ (cd hmmer; make install)   # optional: install HMMER programs
+$ (cd easel; make install)   # optional: install Easel tools
 ```
 
 #### download, gunzip and index the Rfam CM library:
 ```
-> wget https://ftp.ebi.ac.uk/pub/databases/Rfam/CURRENT/Rfam.cm.gz
-> gunzip Rfam.cm.gz
-> cmpress Rfam.cm
+$ wget https://ftp.ebi.ac.uk/pub/databases/Rfam/CURRENT/Rfam.cm.gz
+$ gunzip Rfam.cm.gz
+$ cmpress Rfam.cm
 ```
 
 #### download the set of required perl scripts 
 ```
-> git clone https://github.com/nawrockie/jiffy-infernal-hmmer-scripts.git
+$ git clone https://github.com/nawrockie/jiffy-infernal-hmmer-scripts.git
 ```
+
+---
 
 ### Step 1: Download a viral genome sequence from GenBank
 
@@ -151,10 +153,10 @@ models so we do 4 `cmsearch` calls, saving the output alignments in
 a file using the `-A` option:
 
 ```
-> cmfetch Rfam.cm Flavivirus_DB  | cmsearch -A db.stk  - NC_001474.fa
-> cmfetch Rfam.cm Flavi_CRE      | cmsearch -A cre.stk - NC_001474.fa
-> cmfetch Rfam.cm DENV_SLA       | cmsearch -A sla.stk - NC_001474.fa
-> cmfetch Rfam.cm cHP            | cmsearch -A chp.stk - NC_001474.fa
+$ cmfetch Rfam.cm Flavivirus_DB  | cmsearch -A db.stk  - NC_001474.fa
+$ cmfetch Rfam.cm Flavi_CRE      | cmsearch -A cre.stk - NC_001474.fa
+$ cmfetch Rfam.cm DENV_SLA       | cmsearch -A sla.stk - NC_001474.fa
+$ cmfetch Rfam.cm cHP            | cmsearch -A chp.stk - NC_001474.fa
 ```
 
 After these 4 commands, we will have 4 stockholm formatted
@@ -193,7 +195,7 @@ You may not have any models with more than 1 sequence in the output
 into single sequence 'alignment' files, like this:
 
 ```
-> perl jiffy-infernal-hmmer-scripts/ali-multiseq-to-singleseq.pl db.stk
+$ perl jiffy-infernal-hmmer-scripts/ali-multiseq-to-singleseq.pl db.stk
 Saved single-sequence alignment with sequence NC_001474.2/10541-10612 to db.stk.1
 Saved single-sequence alignment with sequence NC_001474.2/10454-10525 to db.stk.2
 ```
@@ -205,11 +207,11 @@ Saved single-sequence alignment with sequence NC_001474.2/10454-10525 to db.stk.
 The `esl-alimask` program is installed with infernal.
 
 ```
-> esl-alimask --outformat pfam --keepins -g db.stk.1 > db1.pfam
-> esl-alimask --outformat pfam --keepins -g db.stk.2 > db2.pfam
-> esl-alimask --outformat pfam --keepins -g cre.stk > cre.pfam
-> esl-alimask --outformat pfam --keepins -g sla.stk > sla.pfam
-> esl-alimask --outformat pfam --keepins -g chp.stk > chp.pfam
+$ esl-alimask --outformat pfam --keepins -g db.stk.1 > db1.pfam
+$ esl-alimask --outformat pfam --keepins -g db.stk.2 > db2.pfam
+$ esl-alimask --outformat pfam --keepins -g cre.stk > cre.pfam
+$ esl-alimask --outformat pfam --keepins -g sla.stk > sla.pfam
+$ esl-alimask --outformat pfam --keepins -g chp.stk > chp.pfam
 ```
 
 ---
@@ -239,9 +241,9 @@ line that includes the predicted secondary structure from both `db1.pfam` and `d
 in subsequent `ali-sscons-merge.pl` calls to add in the additional secondary structure from the additional hits with the commands:
 
 ```
-> perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 10630 --two_m3 0 merge1.pfam cre.pfam > merge2.pfam
-> perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 0     --two_m3 10653 merge2.pfam sla.pfam > merge3.pfam
-> perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 96    --two_m3 10582 merge3.pfam chp.pfam > merge4.pfam
+$ perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 10630 --two_m3 0 merge1.pfam cre.pfam > merge2.pfam
+$ perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 0     --two_m3 10653 merge2.pfam sla.pfam > merge3.pfam
+$ perl jiffy-infernal-hmmer-scripts/ali-sscons-merge.pl --two_m5 96    --two_m3 10582 merge3.pfam chp.pfam > merge4.pfam
 ```
 
 ---
@@ -252,25 +254,25 @@ There are several commands required for this step.
 
 First, reformat the fasta file to a single sequence pfam format alignment:
 ```
-> esl-reformat pfam NC_001474.fa > NC_001474.pfam
+$ esl-reformat pfam NC_001474.fa > NC_001474.pfam
 ```
 
 And add RF annotation to it:
 ```
-> perl jiffy-infernal-hmmer-scripts/ali-pfam-add-x-rf.pl NC_001474.pfam > NC_001474.rf.pfam
+$ perl jiffy-infernal-hmmer-scripts/ali-pfam-add-x-rf.pl NC_001474.pfam > NC_001474.rf.pfam
 ```
 
 Next, extract the full length `SS_cons` annotation as a string and output it to a new text file:
 ```
-> cat merge4.rf.pfam | grep SS_cons | awk '{ print $3 }' > merge.sscons
+$ cat merge4.rf.pfam | grep SS_cons | awk '{ print $3 }' > merge.sscons
 ```
 
 And finally, add that `SS_cons` annotation to the `NC_001474` alignment and convert it
 to interleaved Stockholm format so it is easier to look at:
 
 ```
-> perl jiffy-infernal-hmmer-scripts/ali-pfam-add-rflen-sscons.pl NC_001474.rf.pfam merge.sscons > NC_001474.sscons.pfam
-> esl-reformat stockholm NC_001474.sscons.pfam > NC_001474.sscons.stk
+$ perl jiffy-infernal-hmmer-scripts/ali-pfam-add-rflen-sscons.pl NC_001474.rf.pfam merge.sscons > NC_001474.sscons.pfam
+$ esl-reformat stockholm NC_001474.sscons.pfam > NC_001474.sscons.stk
 ```
 
 ---
@@ -289,14 +291,14 @@ wrong.
 To check this:
 
 ```
-> esl-alistat --bpinfo NC_001474.bpinfo NC_001474.sscons.stk
-> perl jiffy-infernal-hmmer-scripts/esl-alistat-bpinfo-count-compensatory-and-consistent.pl NC_001474.bpinfo > NC_001474.bpinfo.ct
+$ esl-alistat --bpinfo NC_001474.bpinfo NC_001474.sscons.stk
+$ perl jiffy-infernal-hmmer-scripts/esl-alistat-bpinfo-count-compensatory-and-consistent.pl NC_001474.bpinfo > NC_001474.bpinfo.ct
 ```
 
 Take a look at the `NC_001474.bpinfo.ct` file, extra column #8 (`mcwcgu`) will be 'yes' if most common basepair is WC or GU/UG, else 'no'. 
 
 ```
-> head -n 24 NC_001474.bpinfo.ct 
+$ head -n 24 NC_001474.bpinfo.ct 
 # Per-column basepair counts:
 # Alignment file: NC_001474.sscons.stk
 # Alignment idx:  1
@@ -326,7 +328,7 @@ Take a look at the `NC_001474.bpinfo.ct` file, extra column #8 (`mcwcgu`) will b
 The `mcwcgu` field will be the 26th space-delimited field for every non-blank line that does not begin with `#`, so to count them:
 
 ```
-> grep -v ^\# NC_001474.bpinfo.ct | awk '{ print $26 }' | grep . | sort | uniq -c
+$ grep -v ^\# NC_001474.bpinfo.ct | awk '{ print $26 }' | grep . | sort | uniq -c
       5 no
      84 yes
 ```
@@ -345,7 +347,7 @@ If you haven't yet built your VADR model, you can use `v-build.pl` to build it a
 the `cmbuild` command used to build the CM use your new stockholm alignment `NC_001474.sscons.stk` with the command:
 
 ```
-> v-build.pl -f --stk NC_001474.sscons.stk NC_001474 test
+$ v-build.pl -f --stk NC_001474.sscons.stk NC_001474 test
 ```
 
 #### Option 2: Rebuild the CM using `cmbuild`
@@ -356,27 +358,27 @@ using `v-build.pl` you can rebuild the model using `cmbuild`. You'll want to use
 originally built the model with `v-build.pl`. That command should look something like:
 
 ```
-> cmbuild -n NC_001474 --verbose --occfile NC_001474/NC_001474.vadr.cmbuild.occ --cp9occfile NC_001474/NC_001474.vadr.cmbuild.cp9occ --fp7occfile NC_001474/NC_001474.vadr.cmbuild.fp7occ NC_001474/NC_001474.vadr.cm NC_001474/NC_001474.vadr.stk > NC_001474/NC_001474.vadr.cmbuild
+$ cmbuild -n NC_001474 --verbose --occfile NC_001474/NC_001474.vadr.cmbuild.occ --cp9occfile NC_001474/NC_001474.vadr.cmbuild.cp9occ --fp7occfile NC_001474/NC_001474.vadr.cmbuild.fp7occ NC_001474/NC_001474.vadr.cm NC_001474/NC_001474.vadr.stk > NC_001474/NC_001474.vadr.cmbuild
 ```
 
 The `*--occfile` options are not essential, so to rerun this, you'd do:
 
 ```
-> cmbuild -n NC_001474 --verbose NC_001474.vadr.cm NC_001474.sscons.stk
+$ cmbuild -n NC_001474 --verbose NC_001474.vadr.cm NC_001474.sscons.stk
 ```
 
 And you'll want to copy that CM over the original one, probably after saving a copy of the original, if it is in the directory `NC_001474` those commands would be:
 
 ```
-> cp NC_001474/NC_001474.vadr.cm NC_001474/orig.NC_001474.vadr.cm 
-> cp NC_001474.vadr.cm NC_001474/NC_001474.vadr.cm 
+$ cp NC_001474/NC_001474.vadr.cm NC_001474/orig.NC_001474.vadr.cm 
+$ cp NC_001474.vadr.cm NC_001474/NC_001474.vadr.cm 
 ```
 
 Finally, you need to run `cmpress` to index the file, but first delete the old index files for the original model:
 
 ```
-> rm NC_001474/NC_001474.vadr.cm.*
-> cmpress NC_001474/NC_001474.vadr.cm
+$ rm NC_001474/NC_001474.vadr.cm.*
+$ cmpress NC_001474/NC_001474.vadr.cm
 ```
 
 ---
