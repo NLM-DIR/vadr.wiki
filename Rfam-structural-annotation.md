@@ -7,7 +7,7 @@
 
   - [Rfam](http://rfam.org) library of CMs
 
-  - `jiffy-infernal-hmmer-scripts`: [Collection of perl scripts](https://github.com/nawrockie/jiffy-infernal-hmmer-scripts) for handling Infernal/HMMER/Easel output
+  - [jiffy-infernal-hmmer-scripts](https://github.com/nawrockie/jiffy-infernal-hmmer-scripts): collection of perl scripts for handling Infernal/HMMER/Easel output
 
 ---
 
