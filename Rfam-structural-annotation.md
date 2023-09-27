@@ -1,27 +1,44 @@
 ### Required files/programs:
 
+*(The 'Preliminary steps' section below includes instructions for downloading
+ and installing these required files/programs)*
+
   - [infernal](http://eddylab.org/infernal/) - inference of RNA alignments
 
-  - viral genome sequence in fasta format. Step 1 below explains how to download this. 
- 
-  - Rfam.cm file downloadable [here](https://ftp.ebi.ac.uk/pub/databases/Rfam/CURRENT/Rfam.cm.gz)
+  - Rfam library of CMs
 
   - `jiffy-infernal-hmmer-scripts`: [Collection of perl scripts](https://github.com/nawrockie/jiffy-infernal-hmmer-scripts) for handling Infernal/HMMER/Easel output
 
-```
-> git clone https://github.com/nawrockie/jiffy-infernal-hmmer-scripts.git
-```
-
 ---
 
-### Preliminary step: gunzip and index the Rfam CM library:
+### Preliminary steps:
 
+#### install infernal
 ```
+> wget http://eddylab.org/software/infernal/infernal.tar.gz
+> tar zxf infernal.tar.gz
+> cd infernal-1.1.5
+> ./configure --prefix /your/install/path
+>  make
+> make check                 # optional: run automated tests
+> make install               # optional: install Infernal programs, man pages
+> (cd hmmer; make install)   # optional: install HMMER programs
+> (cd easel; make install)   # optional: install Easel tools
+```
+
+#### download, gunzip and index the Rfam CM library:
+```
+> wget https://ftp.ebi.ac.uk/pub/databases/Rfam/CURRENT/Rfam.cm.gz
 > gunzip Rfam.cm.gz
 > cmpress Rfam.cm
 ```
 
-### Step 1: Download the viral genome sequence from GenBank
+#### download the set of required perl scripts 
+```
+> git clone https://github.com/nawrockie/jiffy-infernal-hmmer-scripts.git
+```
+
+### Step 1: Download a viral genome sequence from GenBank
 
 For this example we'll use the Dengue serotype 2 RefSeq sequence NC_001474.
 You can download this file from
