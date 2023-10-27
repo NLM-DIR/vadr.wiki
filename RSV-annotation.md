@@ -4,11 +4,13 @@
  * [How to interpret VADR alert and error messages](#howtointerpret)
  * [Explanation of options used in example annotation](#exampleoptions)
 
-## [RSV VADR model lbirary](#rsvmodel)
+## [RSV VADR model library](#rsvmodel)
  * [Changes made to `rsv.minfo` file](#changesminfo)
  * [Changes made to covariance models (`rsv.cm`)](#changescm)
  * [Changes made to blastx protein library (`.vadr.protein.fa` files)](#changesblastx)
  * [Construction of profile hidden Markov models (`rsv.hmm`)](#hmms)
+
+## [Link to related RSV model building tutorial](#tutorial)
 
 ## [Additional VADR documentation](#docs)
 
@@ -385,7 +387,7 @@ a human RSV B GenBank sequence of length 15,276 nt.
 The model files were developed during testing on existing INSDC RSV A
 and B sequences. The initial model files were created with the
 following command with VADR 1.5 in December 2022, and then later
-modified during testing as explained more below:
+modified during testing as explained more below. 
 
 ```
 v-build.pl KY654518 KY654518
@@ -399,7 +401,8 @@ models) as explained
 with the exception that `rsv` was used as the root for naming the
 library files instead of `my.vadr`. 
 
-After that, the following changes were made to the model library files:
+After that, the changes discussed below were made to the model library
+files: 
 
 ### <a name="changesminfo"></a>Changes made to `rsv.minfo` file
 
@@ -599,6 +602,17 @@ sh ./A.build.sh
 sh ./B.build.sh
 cat KY*hmm MZ*hmm > rsv.hmm
 ```
+---
+
+## <a name="tutorial"></a>Link to related RSV model building tutorial
+
+A [tutorial based on building an RSV model
+library](#https://github.com/ncbi/vadr/blob/master/documentation/advbuild.md#top)
+is included in the VADR documentation. That tutorial includes a long
+discussion of how to build a model library and includes a procedure
+similar to the one taken to build the RSV `vadr-models-rsv-1.5-2`
+model set.
+
 ---
 
 ## <a name="docs"> Additional VADR documentation

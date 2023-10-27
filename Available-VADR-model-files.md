@@ -37,6 +37,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * See the [RSV instruction page](https://github.com/ncbi/vadr/wiki/RSV-annotation) for instructions and example usage.
 * [FTP page with current RSV model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/CURRENT)
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-rsv) for these models
+* [A tutorial on building an RSV model library](https://github.com/ncbi/vadr/blob/master/documentation/advbuild.md#top)
 
 ---
 ## <a name="calici"></a>**Norovirus and other *Caliciviridae* RefSeq VADR models**
