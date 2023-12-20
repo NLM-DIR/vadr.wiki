@@ -10,6 +10,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 ---
 
 * [SARS-CoV-2 and other *Coronaviridae* RefSeq models](#corona)
+* [Influenza models](#flu)
 * [Mpox virus (MPXV) RefSeq model](#mpxv)
 * [RSV models](#rsv)
 * [Norovirus and other *Caliciviridae* RefSeq models](#calici)
@@ -24,6 +25,13 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [FTP page with current *Coronaviridae* model file (includes current SARS-CoV-2 models) gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/CURRENT)
 * [SARS-CoV-2 model bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-sarscov2) (includes set 1.2-1 (March 2021) and later)
 * [*Coronaviridae* model bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-corona) (includes set 1.2-1 (March 2021) and later)
+---
+## <a name="flu"></a>**Influenza virus (flu) VADR models**
+
+* See the [flu instruction page](https://github.com/ncbi/vadr/wiki/flu-annotation) for instructions and example usage.
+* [FTP page with current flu model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/CURRENT)
+* [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flu) for these models
+
 ---
 ## <a name="mpxv"></a>**Mpox virus (MPXV) RefSeq VADR models**
 

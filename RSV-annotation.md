@@ -31,9 +31,9 @@ in step 4 below.
 
 Steps for using VADR for RSV annotation:
 
-1. Download and install the latest version of VADR (v1.5.1), following the
+1. Download and install the latest version of VADR (v1.5.1 or later), following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
-   Alternatively, you can use the StaPH-B VADR 1.5.1
+   Alternatively, you can use the StaPH-B VADR 1.5.1 (or later)
    docker image created by Curtis Kapsak (docker image names:
    `staphb/vadr:1.5.1` and `staphb/vadr:latest`), available on 
    [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
@@ -124,17 +124,17 @@ When you execute the above command, you should see output similar to the followi
 # VADR 1.5.1 (Feb 2023)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # date:              Fri Feb 10 12:25:31 2023
-# $VADRBIOEASELDIR:  /panfs/pan1/infernal/notebook/23_0206_vadr_1p5p1_release/test-installs/install-1p5p1-1/Bio-Easel
-# $VADRBLASTDIR:     /panfs/pan1/infernal/notebook/23_0206_vadr_1p5p1_release/test-installs/install-1p5p1-1/ncbi-blast/bin
-# $VADREASELDIR:     /panfs/pan1/infernal/notebook/23_0206_vadr_1p5p1_release/test-installs/install-1p5p1-1/infernal/binaries
-# $VADRINFERNALDIR:  /panfs/pan1/infernal/notebook/23_0206_vadr_1p5p1_release/test-installs/install-1p5p1-1/infernal/binaries
-# $VADRMODELDIR:     /panfs/pan1/infernal/notebook/23_0206_vadr_1p5p1_release/test-installs/install-1p5p1-1/vadr-models-calici
-# $VADRSCRIPTSDIR:   /panfs/pan1/infernal/notebook/23_0206_vadr_1p5p1_release/test-installs/install-1p5p1-1/vadr
+# $VADRBIOEASELDIR:  /home/nawrocki/vadr-install-dir/Bio-Easel
+# $VADRBLASTDIR:     /home/nawrocki/vadr-install-dir/ncbi-blast/bin
+# $VADREASELDIR:     /home/nawrocki/vadr-install-dir/infernal/binaries
+# $VADRINFERNALDIR:  /home/nawrocki/vadr-install-dir/infernal/binaries
+# $VADRMODELDIR:     /home/nawrocki/vadr-install-dir/vadr-models-calici
+# $VADRSCRIPTSDIR:   /home/nawrocki/vadr-install-dir/vadr
 #
 # sequence file:                                                                  rsv.3.fa
 # output directory:                                                               my3
 # .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':  rsv [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                         /panfs/pan1/dnaorg/virseqannot/code/vadr-models-rsv-1.5-2 [--mdir]
+# model files are in directory <s>, not in $VADRMODELDIR:                         /usr/local/vadr-models-rsv-1.5-2 [--mdir]
 # turn off composition-based for blastx statistics with -comp_based_stats 0:      yes [--xnocomp]
 # replace stretches of Ns with expected nts, where possible:                      yes [-r]
 # split input file into chunks, run each chunk separately:                        yes [--split]
@@ -353,7 +353,7 @@ You can find information on two papers on VADR ([below](#reference)).
 The options used in the above command are the recommended set of
 options for RSV annotation.  These options are currently used by
 GenBank indexers when they run VADR for validating and annotating
-incoming MPXV sequence submissions. (All submissions are currently
+incoming RSV sequence submissions. (All submissions are currently
 manually reviewed, no automated processing/approval using VADR is in
 place for RSV sequences at this time.)  The options are each briefly
 explained in the table below. More information can be found
