@@ -113,7 +113,7 @@ When you execute the above command, you should see output similar to the followi
 # $VADREASELDIR:     /home/nawrocki/vadr-install-1.6.3/infernal/binaries
 # $VADRINFERNALDIR:  /home/nawrocki/vadr-install-1.6.3/infernal/binaries
 # $VADRMODELDIR:     /home/nawrocki/vadr-install-1.6.3/vadr-models-calici
-# $VADRSCRIPTSDIR:   /net/intdev/oblast01/infernal/git/nawrockie/vadr
+# $VADRSCRIPTSDIR:   /home/nawrocki/vadr-install-1.6.3/vadr
 #
 # sequence file:                                                                  flu.3.fa
 # output directory:                                                               my3
@@ -326,7 +326,7 @@ As of December 20, 2023, the VADR model library for flu annotation
  ([`vadr-models-flu-1.6.3-1` model
 file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.6.3-1/vadr-models-flu-1.6.3-1.tar.gz))
 includes 70 flu models covering influenza A, B, C and D types.
-For each type/segment/subtype, the table below lists the accessions the models are derived from (70 total accessions) and the gene and CDS product names foreach.
+For each type/segment/subtype, the table below lists the accessions the models are derived from (70 total accessions) and the gene and CDS product names for each.
 
 | type | seg | subtype    | accession  | gene       | CDS product |
 | ---- | --- | ---------- | ---------- | ---------- | ---------- |
@@ -395,14 +395,18 @@ For each type/segment/subtype, the table below lists the accessions the models a
 ### <a name="flan"></a>Most of the flu VADR models are based on FLAN reference sequences
 
 Currently, and for the past several years, influenza sequence
-submissions to GenBank are automatically processed by [FLAN](https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/) (FLu
-ANotation tool), with reference [below](#reference). The VADR flu models (v1.6.3-1) were derived from the
-FLAN reference sequences. There is more information on this in the 
-`00NOTES.txt` and `mapping-flan-to-genbank/00NOTES.txt` files included
-in the `vadr-models-flu-1.6.3-1.tar.gz` gzipped tarball. We are also
+submissions to GenBank are automatically processed by
+[FLAN](https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/) (FLu
+ANotation tool), with reference [below](#reference). The VADR flu
+models (v1.6.3-1) were derived from the FLAN reference sequences with
+some changes and additions to improve VADR performance. There is more
+information on this in the `00NOTES.txt` and
+`mapping-flan-to-genbank/00NOTES.txt` files included in the
+`vadr-models-flu-1.6.3-1.tar.gz` gzipped tarball. We are also
 preparing a manuscript describing the use of VADR for flu annotation
 that will include a discussion of how VADR models were created based
-on FLAN, and a comparison of flu annotation results using the two tools.
+on FLAN, and a comparison of flu annotation results using the two
+tools.
 
 ### <a name="changescm"></a>Changes made to covariance models (`flu.cm`)
 
