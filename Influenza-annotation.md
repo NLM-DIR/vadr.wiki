@@ -40,13 +40,12 @@ Steps for using VADR for flu annotation:
    (If you are using the docker image you can skip this step as the
    flu VADR models are included.)
 
-3. <a name="trim">Remove terminal ambiguous nucleotides from your
+3. <a name="trim"> Remove terminal ambiguous nucleotides from your
    input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
    script in `$VADRSCRIPTSDIR/miniscripts/`. GenBank processing of
    viral sequences typically includes removing ambiguous nucleotides from
    the beginning and ends of sequences, and also removing sequences
-   that are less than 150nt or more than 15,500nt (after trimming).
-   RSV sequences that are more than 15,500nt are longer than expected.
+   that are less than 60nt (after trimming).
 
    ***WARNING: the `fasta-trim-terminal-ambigs.pl` script will not
    exactly reproduce the trimming that the GenBank pipeline does in
@@ -395,9 +394,9 @@ For each type/segment/subtype, the table below lists the accessions the models a
 
 ### <a name="flan"></a>Most of the flu VADR models are based on FLAN reference sequences
 
-For the past ten years, and still currently, influenza sequence
-submissions to GenBank are automatically processed by FLAN (FLu
-ANotation tool). The VADR flu models (v1.6.3-1) were derived from the
+Currently, and for the past several years, influenza sequence
+submissions to GenBank are automatically processed by [FLAN](https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/) (FLu
+ANotation tool), with reference [below](#reference). The VADR flu models (v1.6.3-1) were derived from the
 FLAN reference sequences. There is more information on this in the 
 `00NOTES.txt` and `mapping-flan-to-genbank/00NOTES.txt` files included
 in the `vadr-models-flu-1.6.3-1.tar.gz` gzipped tarball. We are also
@@ -405,17 +404,10 @@ preparing a manuscript describing the use of VADR for flu annotation
 that will include a discussion of how VADR models were created based
 on FLAN, and a comparison of flu annotation results using the two tools.
 
-FLAN webserver: https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/
-
-FLAN reference: Bao Y, Bolotov P, Dernovoy D, Kiryutin B, Tatusova
-T. FLAN: a web server for influenza virus genome annotation. Nucleic
-Acids Res. 2007 Jul;35(Web Server issue):W280-4. doi:
-10.1093/nar/gkm354. Epub 2007 Jun 1. PMID: 17545199; PMCID: PMC1933127.
-
 ### <a name="changescm"></a>Changes made to covariance models (`flu.cm`)
 
-For two models, additional work (besides running VADR's `v-build.pl`
-program) were used to creat the covariance models in the `flu.cm`
+For two models, additional steps (besides running VADR's `v-build.pl`
+program) were needed to create optimally performing covariance models in the `flu.cm`
 file. The model tarball file includes the two `.stk` files used to
 build those models. These alignments were used as input the the
 `cmbuild` program of Infernal to create the models in `flu.cm`:
@@ -472,6 +464,8 @@ build those models. These alignments were used as input the the
 * The following article describes changes made to VADR for faster SARS-CoV-2 annotation, including the `-r` option:
   Eric P Nawrocki; *Faster SARS-CoV-2 sequence validation and annotation for GenBank using VADR.* NAR Genom Bioinform. Vol 5, Issue 1 (2023)
   https://doi.org/10.1093/nargab/lqad002
+
+* FLAN reference: Bao Y, Bolotov P, Dernovoy D, Kiryutin B, Tatusova T. *FLAN: a web server for influenza virus genome annotation.* Nucleic Acids Res. 2007 Jul;35(Web Server issue):W280-4. doi:10.1093/nar/gkm354. Epub 2007 Jun 1. PMID: 17545199; PMCID: PMC1933127.
 
 ---
 #### Questions, comments, feature or model requests? Send a mail to eric.nawrocki@nih.gov.

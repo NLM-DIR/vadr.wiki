@@ -1,5 +1,5 @@
 # [SARS-CoV-2 annotation](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)
-# [Influenza models](https://github.com/ncbi/vadr/wiki/influenza-annotation)
+# [Influenza annotation](https://github.com/ncbi/vadr/wiki/influenza-annotation)
 # [Mpox virus annotation](https://github.com/ncbi/vadr/wiki/Mpox-virus-annotation)
 # [RSV annotation](https://github.com/ncbi/vadr/wiki/RSV-annotation)
 # [Available VADR models and download instructions](https://github.com/ncbi/vadr/wiki/Available-VADR-model-files)
