@@ -38,9 +38,9 @@ Steps for using VADR for flu annotation:
    [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
    [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.6.3).
  
-2. Download the latest flu VADR models (version 1.6.3-1, gzipped
+2. Download the latest flu VADR models (version 1.6.3-2, gzipped
    tarball) from
-   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.6.3-1/vadr-models-flu-1.6.3-1.tar.gz),
+   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.6.3-2/vadr-models-flu-1.6.3-2.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
    directory name created (`<flu-models-dir-path>`) for step 3.
    (If you are using the docker image you can skip this step as the
@@ -86,7 +86,7 @@ The fasta file of those three sequences can be downloaded
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the flu model directory is in `/usr/local/vadr-models-flu-1.6.3-1`
+For this example, the flu model directory is in `/usr/local/vadr-models-flu-1.6.3-2`
 and the `pretrim.flu.3.fa` sequence file is in the current directory. We will create a new file
 `flu.3.fa` with trimmed sequences in the next step. 
 
@@ -320,7 +320,7 @@ explained in the table below. More information can be found
 |`--nomisc` | specify that features for failing sequences not be changed to `misc_feature`s in the output .tbl file |
 |`--alt_fail extrant5,extrant3` | specify that `extrant5` and `extrant3` alerts which are reported when one or more additional nucleotides compared with the reference is detected at the 5' or 3' ends, cause a sequence to fail |
 | `--mkey flu` | use the model files with prefix `flu` in the directory from `--mdir` |
-| `--mdir /usr/local/vadr-models-flu-1.6.3-1` | specify that the models to use are in directory /usr/local/vadr-models-flu-1.6.3-1 |
+| `--mdir /usr/local/vadr-models-flu-1.6.3-2` | specify that the models to use are in directory /usr/local/vadr-models-flu-1.6.3-2 |
 
 The `-r` option is also used for SARS-CoV-2 annotation with VADR, for more information on the option in that context, see
 this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--r-option)
@@ -329,8 +329,8 @@ this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--r-opti
 ## <a name="flumodel"></a>Influenza VADR model library
 
 As of December 20, 2023, the VADR model library for flu annotation
- ([`vadr-models-flu-1.6.3-1` model
-file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.6.3-1/vadr-models-flu-1.6.3-1.tar.gz))
+ ([`vadr-models-flu-1.6.3-2` model
+file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.6.3-2/vadr-models-flu-1.6.3-2.tar.gz))
 includes 70 flu models covering influenza A, B, C and D types.
 For each type/segment/subtype, the table below lists the accessions the models are derived from (70 total accessions) and the gene and CDS product names for each.
 
@@ -404,11 +404,11 @@ Currently, and for the past several years, influenza sequence
 submissions to GenBank are automatically processed by
 [FLAN](https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/) (FLu
 ANotation tool), with reference [below](#reference). The VADR flu
-models (v1.6.3-1) were derived from the FLAN reference sequences with
+models (v1.6.3-2) were derived from the FLAN reference sequences with
 some changes and additions to improve VADR performance. There is more
 information on this in the `00NOTES.txt` and
 `mapping-flan-to-genbank/00NOTES.txt` files included in the
-`vadr-models-flu-1.6.3-1.tar.gz` gzipped tarball. We are also
+`vadr-models-flu-1.6.3-2.tar.gz` gzipped tarball. We are also
 preparing a manuscript describing the use of VADR for flu annotation
 that will include a discussion of how VADR models were created based
 on FLAN, and a comparison of flu annotation results using the two
@@ -468,6 +468,10 @@ build those models. These alignments were used as input the the
 ---
 
 ## Reference <a name="reference"></a>
+* There is a preprint on using VADR for influenza annotation on bioRxiv:
+  Vincent C Calhoun, Eneida L Hatcher, Linda Yankie, Eric P Nawrocki; *Influenza sequence validation and annotation using VADR.*
+  https://www.biorxiv.org/content/10.1101/2024.03.21.585980v1
+
 * The recommended citation for using VADR is:
   Alejandro A Schäffer, Eneida L Hatcher, Linda Yankie, Lara Shonkwiler,
   J Rodney Brister, Ilene Karsch-Mizrachi, Eric P Nawrocki; *VADR:
