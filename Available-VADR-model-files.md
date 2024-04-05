@@ -28,7 +28,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 ---
 ## <a name="flu"></a>**Influenza virus (flu) VADR models**
 
-* See the [flu instruction page](https://github.com/ncbi/vadr/wiki/flu-annotation) for instructions and example usage.
+* See the [flu instruction page](https://github.com/ncbi/vadr/wiki/Influenza-annotation) for instructions and example usage.
 * [FTP page with current flu model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/CURRENT)
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flu) for these models
 
