@@ -286,7 +286,7 @@ then go over and make a new release from vadr's `develop` branch:
    $ cd vadr
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.2 develop
-     # 3 .pl, parse_blast.pl vadr.pm and vadr_seed.pm, README.md, INSTALL, RELEASE-NOTES, vadr-install.sh
+     # 3 .pl, miniscripts/*pl (1), parse_blast.pl vadr.pm and vadr_seed.pm, README.md, INSTALL, RELEASE-NOTES, vadr-install.sh
 ```
 
 And then update documentation and install script:
@@ -379,7 +379,7 @@ release branch.
 ```bash 
    $ cd vadr
    $ git checkout -b hotfix-0.04 master                 
-    # 3 .pl, parse_blast.pl vadr.pm and vadr_seed.pm, README.md, INSTALL, RELEASE-NOTES, vadr-install.sh
+    # 3 .pl, parse_blast.pl, miniscripts/*pl (1), vadr.pm and vadr_seed.pm, README.md, INSTALL, RELEASE-NOTES, vadr-install.sh
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
