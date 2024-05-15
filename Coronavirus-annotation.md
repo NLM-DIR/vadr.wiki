@@ -592,6 +592,7 @@ You can use VADR's `v-build.pl` program to build additional models of
 |Dec 23, 2021    | ***[1.4](https://github.com/ncbi/vadr/tree/vadr-1.4)***     | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | blastn usage changed to yield more acceleration with `-s` and more N-rich regions replaced with `-r` | <a name="build520"></a>
 |Jan 11, 2022    | ***[1.4.1](https://github.com/ncbi/vadr/tree/vadr-1.4.1)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | fixes bug that prevented some *dupregin* alerts (DUPLICATE_REGIONS) from being reported, TOO_MANY_MISC_FEATURES minimum raised from 3 to 4 misc_features | <a name="build526"></a>
 |Jul 11, 2022     | ***[1.4.2](https://github.com/ncbi/vadr/tree/vadr-1.4.2)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | modifies LOW_FEATURE_SIMILARITY* reporting for stem_loop.1 (reference positions 29728..29768) to sequences to pass with deletions in this feature | <a name="build561"></a>
+|May 15, 2024     | ***[1.6.3](https://github.com/ncbi/vadr/tree/vadr-1.6.3)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | updates VADR version to current release | <a name="build651"></a>
 
 ---
 ## References <a name="reference"></a>
