@@ -82,7 +82,7 @@ can skip this step to build the stable master branches.
    $ (cd infernal/hmmer; git checkout develop;)
 ```
 
-You'll also want to download the BLAST-2.10.0+ distribution with
+You'll also want to download the BLAST-2.12.0+ distribution with
 pre-compiled binaries either for Linux:
 ```bash
    $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.12.0/ncbi-blast-2.12.0+-x64-linux.tar.gz
