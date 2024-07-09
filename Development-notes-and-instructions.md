@@ -316,6 +316,13 @@ When you're finished merge the vadr release branch as follows:
    $ git branch -d release-0.2
       # and if you had pushed release-0.2 to origin:
    $ git push origin --delete release-0.2
+     # update the vadr-extra/MODEL-VERSIONS.txt file here: https://github.com/nawrockie/vadr-extra
+   $ cd PATH-TO/vadr-extra
+     # update vadr and model versions to latest
+   $ git commit -a -m "Bumps versions for vadr-0.2 release"
+   $ git push 
+   $ git tag -a -m "Tags vadr-extra for vadr 0.2 release" vadr-0.2
+   $ git push origin vadr-0.2
 ```
 
 ### <a name="git-release-yesdependencies"> </a> **Release process *with* new features in dependencies**
@@ -402,6 +409,13 @@ finishing procedure is just like a release:
     $ git branch -d hotfix-0.04
       # and if you had pushed hotfix-0.04 to origin:
     $ git push origin --delete hotfix-0.04
+     # update the vadr-extra/MODEL-VERSIONS.txt file here: https://github.com/nawrockie/vadr-extra
+   $ cd PATH-TO/vadr-extra
+     # update vadr and model versions to latest
+   $ git commit -a -m "Bumps versions for vadr-0.04 release"
+   $ git push 
+   $ git tag -a -m "Tags vadr-extra for vadr 0.04 release" vadr-0.04
+   $ git push origin vadr-0.04
 ```
 
 And make a tag in all the dependencies: 
