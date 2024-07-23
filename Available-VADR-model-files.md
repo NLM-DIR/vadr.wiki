@@ -86,9 +86,9 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flavi) for these models (includes set 1.2-1 (March 2021) and later)
 
 ---
-## <a name="hsv"></a>**Herpes Simplex (HSV-1 and HSV-2) virus (from Alex Greninger Lab, Univ of Washington)]**
-* These models were created by Jaydee Sereewit (HSV-1) and Jeffrey Furlong (HSV-2) in Alex Greninger's lab at University of Washington, Seattle
-* For instructions on downloading and using these models for HSV-1 or HSV-2 annotation see the [HSV model github repo](https://github.com/greninger-lab/vadr-models-hsv)
+## <a name="hsv"></a>**Herpes Simplex (HSV-1 and HSV-2) virus (from the Greninger Lab, Univ of Washington)**
+* These models were created by Jaydee Sereewit (HSV-1) and Jeffrey Furlong (HSV-2) in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for HSV-1 or HSV-2 annotation see the Greninger lab [HSV model github repo](https://github.com/greninger-lab/vadr-models-hsv).
 
 ---
 
