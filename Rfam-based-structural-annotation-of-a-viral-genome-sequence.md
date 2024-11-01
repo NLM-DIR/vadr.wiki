@@ -283,7 +283,7 @@ $ perl jiffy-infernal-hmmer-scripts/ali-pfam-add-x-rf.pl NC_001474.pfam > NC_001
 
 Next, extract the full length `SS_cons` annotation as a string and output it to a new text file:
 ```
-$ cat merge4.rf.pfam | grep SS_cons | awk '{ print $3 }' > merge.sscons
+$ cat merge4.pfam | grep SS_cons | awk '{ print $3 }' > merge.sscons
 ```
 
 And finally, add that `SS_cons` annotation to the `NC_001474` alignment and convert it
