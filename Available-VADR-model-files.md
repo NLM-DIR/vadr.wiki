@@ -15,6 +15,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [RSV models](#rsv)
 * [Norovirus and other *Caliciviridae* RefSeq models](#calici)
 * [Dengue virus and other *Flaviviridae* RefSeq models](#flavi)
+* [Human parainfluenza (HPIV) models, from the Greninger Lab, Univ of Washington](#hpiv)
 * [Human metapneumovirus (HMPV) models, from the Greninger Lab, Univ of Washington](#hmpv)
 * [Herpes Simplex Virus (HSV-1 and HSV-2) models, from the Greninger Lab, Univ of Washington](#hsv)
 * [Metazoan Cytochrome c oxidase I (COX1) models models](#cox1)
@@ -85,6 +86,11 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
   To use the *Flaviviridae* model set, you'll need to use the `--mkey flavi` option with `v-annotate.pl`.
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flaviviridae/CURRENT)
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flavi) for these models (includes set 1.2-1 (March 2021) and later)
+
+---
+## <a name="hpiv"></a>**Human parainfluenza virus (HPIV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for HPIV see the Greninger lab [HPIV model github repo](https://github.com/greninger-lab/vadr-models-hpiv).
 
 ---
 ## <a name="hmpv"></a>**Human metapneumovirus (HMPV) models, from the Greninger Lab, Univ of Washington**
