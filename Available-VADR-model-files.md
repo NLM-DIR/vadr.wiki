@@ -15,6 +15,10 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [RSV models](#rsv)
 * [Norovirus and other *Caliciviridae* RefSeq models](#calici)
 * [Dengue virus and other *Flaviviridae* RefSeq models](#flavi)
+* [Measles virus (MeV) models, from the Greninger Lab, Univ of Washington](#mev)
+* [Mumps virus (MuV) models, from the Greninger Lab, Univ of Washington](#muv)
+* [Rubella virus (RuV) models, from the Greninger Lab, Univ of Washington](#ruv)
+* [Seasonal human coronavirus (HCoV) models, from the Greninger Lab, Univ of Washington](#hcov)
 * [Human parainfluenza (HPIV) models, from the Greninger Lab, Univ of Washington](#hpiv)
 * [Human metapneumovirus (HMPV) models, from the Greninger Lab, Univ of Washington](#hmpv)
 * [Herpes Simplex Virus (HSV-1 and HSV-2) models, from the Greninger Lab, Univ of Washington](#hsv)
@@ -88,9 +92,28 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flavi) for these models (includes set 1.2-1 (March 2021) and later)
 
 ---
-## <a name="hpiv"></a>**Human parainfluenza virus (HPIV) models, from the Greninger Lab, Univ of Washington**
-* These models were created by Jeffrey Furlong in Alex Greninger's lab at University of Washington, Seattle.
-* For instructions on downloading and using these models for HPIV see the Greninger lab [HPIV model github repo](https://github.com/greninger-lab/vadr-models-hpiv).
+
+## <a name="mev"></a>**Measles virus (MeV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for MeV see the Greninger lab [MeV model github repo](https://github.com/greninger-lab/vadr-models-mev).
+
+---
+
+## <a name="muv"></a>**Mumps virus (MuV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for MuV see the Greninger lab [MuV model github repo](https://github.com/greninger-lab/vadr-models-muv).
+
+---
+
+## <a name="ruv"></a>**Rubella virus (RuV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for RuV see the Greninger lab [RuV model github repo](https://github.com/greninger-lab/vadr-models-ruv).
+
+---
+
+## <a name="hcov"></a>**Seasonal human coronavirus (HCoV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for HCoV see the Greninger lab [HCoV model github repo](https://github.com/greninger-lab/vadr-models-hcov).
 
 ---
 ## <a name="hmpv"></a>**Human metapneumovirus (HMPV) models, from the Greninger Lab, Univ of Washington**
