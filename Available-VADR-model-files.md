@@ -116,8 +116,15 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * For instructions on downloading and using these models for HCoV see the Greninger lab [HCoV model github repo](https://github.com/greninger-lab/vadr-models-hcov).
 
 ---
+
+## <a name="hpiv"></a>**Human parainfluenza virus (HPIV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for HPIV see the Greninger lab [HPIV model github repo](https://github.com/greninger-lab/vadr-models-hpiv).
+ 
+---
+
 ## <a name="hmpv"></a>**Human metapneumovirus (HMPV) models, from the Greninger Lab, Univ of Washington**
-* These models were created by Jeffrey Furlong in Alex Greninger's lab at University of Washington, Seattle.
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
 * For instructions on downloading and using these models for HMPV see the Greninger lab [HMPV model github repo](https://github.com/greninger-lab/vadr-models-hmpv).
 
 ---
