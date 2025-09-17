@@ -8,6 +8,7 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-options-related-to-model-files).
 
 ---
+Models developed at NLM/NCBI:
 
 * [SARS-CoV-2 and other *Coronaviridae* RefSeq models](#corona)
 * [Influenza models](#flu)
@@ -15,14 +16,18 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
 * [RSV models](#rsv)
 * [Norovirus and other *Caliciviridae* RefSeq models](#calici)
 * [Dengue virus and other *Flaviviridae* RefSeq models](#flavi)
-* [Measles virus (MeV) models, from the Greninger Lab, Univ of Washington](#mev)
-* [Mumps virus (MuV) models, from the Greninger Lab, Univ of Washington](#muv)
-* [Rubella virus (RuV) models, from the Greninger Lab, Univ of Washington](#ruv)
-* [Seasonal human coronavirus (HCoV) models, from the Greninger Lab, Univ of Washington](#hcov)
-* [Human parainfluenza (HPIV) models, from the Greninger Lab, Univ of Washington](#hpiv)
-* [Human metapneumovirus (HMPV) models, from the Greninger Lab, Univ of Washington](#hmpv)
-* [Herpes Simplex Virus (HSV-1 and HSV-2) models, from the Greninger Lab, Univ of Washington](#hsv)
 * [Metazoan Cytochrome c oxidase I (COX1) models models](#cox1)
+
+Models developed in collaboration with the Greninger Lab, Univ of Washington:
+
+* [Hepatitis A virus (HAV) models](#hav)
+* [Measles virus (MeV) models](#mev)
+* [Mumps virus (MuV) models](#muv)
+* [Rubella virus (RuV) models](#ruv)
+* [Seasonal human coronavirus (HCoV) models](#hcov)
+* [Human parainfluenza (HPIV) models](#hpiv)
+* [Human metapneumovirus (HMPV) models](#hmpv)
+* [Herpes Simplex Virus (HSV-1 and HSV-2) models](#hsv)
 
 ---
 ## <a name="corona"></a>**SARS-CoV-2 and other *Coronaviridae* RefSeq VADR models**
@@ -90,6 +95,12 @@ SARS-CoV-2 example on this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-
   To use the *Flaviviridae* model set, you'll need to use the `--mkey flavi` option with `v-annotate.pl`.
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flaviviridae/CURRENT)
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flavi) for these models (includes set 1.2-1 (March 2021) and later)
+
+---
+
+## <a name="hav"></a>**Hepatitis A virus (HAV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for HAV see the Greninger lab [HAV model github repo](https://github.com/greninger-lab/vadr-models-hav).
 
 ---
 
