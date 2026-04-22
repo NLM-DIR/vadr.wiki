@@ -40,9 +40,9 @@ Steps for using VADR for RSV annotation:
    [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
    [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.5.1).
  
-2. Download the latest RSV VADR models (version 1.5-2, gzipped
+2. Download the latest RSV VADR models (version 1.7-1, gzipped
    tarball) from
-   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/1.5-2/vadr-models-rsv-1.5-2.tar.gz),
+   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/1.7-1/vadr-models-rsv-1.7-1.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
    directory name created (`<rsv-models-dir-path>`) for step 3.
    (If you are using the docker image you can skip this step as the
@@ -96,7 +96,7 @@ The fasta file of those three sequences can be downloaded
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the RSV model directory is in `/usr/local/vadr-models-rsv-1.5-2`
+For this example, the RSV model directory is in `/usr/local/vadr-models-rsv-1.7-1`
 and the `pretrim.rsv.3.fa` sequence file is in the current directory. We will create a new file
 `rsv.3.fa` with trimmed sequences in the next step. 
 
@@ -113,7 +113,7 @@ right to see full command), which will create a new directory called
 `my3` into which VADR output files will be written.
 
 ```
-v-annotate.pl --split --cpu 4 -r --mkey rsv --xnocomp --mdir /usr/local/vadr-models-rsv-1.5-2 rsv.3.fa my3
+v-annotate.pl --split --cpu 4 -r --mkey rsv --xnocomp --mdir /usr/local/vadr-models-rsv-1.7-1 rsv.3.fa my3
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -134,7 +134,7 @@ When you execute the above command, you should see output similar to the followi
 # sequence file:                                                                  rsv.3.fa
 # output directory:                                                               my3
 # .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':  rsv [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                         /usr/local/vadr-models-rsv-1.5-2 [--mdir]
+# model files are in directory <s>, not in $VADRMODELDIR:                         /usr/local/vadr-models-rsv-1.7-1 [--mdir]
 # turn off composition-based for blastx statistics with -comp_based_stats 0:      yes [--xnocomp]
 # replace stretches of Ns with expected nts, where possible:                      yes [-r]
 # split input file into chunks, run each chunk separately:                        yes [--split]
@@ -367,7 +367,7 @@ explained in the table below. More information can be found
 |`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
 | `--mkey rsv` | use the model files with prefix `rsv` in the directory from `--mdir` |
 |`--xnocomp` | turn off composition-based stats for blastx, which seems to increase the length of RSV blastx alignments in some cases |
-| `--mdir /usr/local/vadr-models-rsv-1.5-2` | specify that the models to use are in directory /usr/local/vadr-models-rsv-1.5-2 |
+| `--mdir /usr/local/vadr-models-rsv-1.7-1` | specify that the models to use are in directory /usr/local/vadr-models-rsv-1.7-1 |
 
 The `-r` option is also used for SARS-CoV-2 annotation with VADR, for more information on the option in that context, see
 this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--r-option)
@@ -375,9 +375,9 @@ this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--r-opti
 ---
 ## <a name="rsvmodel"></a>RSV VADR model library
 
-As of January 31, 2023, the VADR model library for RSV annotation
- ([`vadr-models-rsv-1.5-2` model
-file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/1.5-2/vadr-models-rsv-1.5-2.tar.gz))
+As of April 22, 2026, the VADR model library for RSV annotation
+ ([`vadr-models-rsv-1.7-1` model
+file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/1.7-1/vadr-models-rsv-1.7-1.tar.gz))
 includes two RSV models. One model is based on 
 [`KY654518.1`](https://www.ncbi.nlm.nih.gov/nuccore/KY654518.1)
 a human RSV A GenBank sequence of length 15,277 nt. The other model
@@ -451,6 +451,25 @@ respectively, at given reference positions. These allow additional known
 diversity in the attachment glycoprotein to be appropriately handled
 (and not cause valid RSV sequences to fail due to these indels).
 
+In v1.7-1, additional alternative features were added to `rsv.minfo` for `KY654518` (RSV A) to
+accommodate SH extension and G truncation variants (accessions PZ246547, PZ246548, PZ295474,
+PZ295478, PZ295523):
+
+```
+FEATURE KY654518 type:"gene" coords:"4295..4489:+" ... alternative_ftr_set:"SH(gene)" alternative_ftr_set_subn:"SH(cds).1"
+FEATURE KY654518 type:"CDS"  coords:"4295..4489:+" ... alternative_ftr_set:"SH(cds)"
+FEATURE KY654518 type:"gene" coords:"4295..4504:+" ... alternative_ftr_set:"SH(gene)" alternative_ftr_set_subn:"SH(cds).2"
+FEATURE KY654518 type:"CDS"  coords:"4295..4504:+" ... alternative_ftr_set:"SH(cds)"
+FEATURE KY654518 type:"gene" coords:"4681..5607:+" ... alternative_ftr_set:"attachment(gene)" alternative_ftr_set_subn:"attachment(cds).1"
+FEATURE KY654518 type:"CDS"  coords:"4681..5607:+" ... alternative_ftr_set:"attachment(cds)"
+FEATURE KY654518 type:"gene" coords:"4681..5616:+" ... alternative_ftr_set:"attachment(gene)" alternative_ftr_set_subn:"attachment(cds).2"
+FEATURE KY654518 type:"CDS"  coords:"4681..5616:+" ... alternative_ftr_set:"attachment(cds)"
+```
+
+The `SH(cds).2` alternative (4295..4504:+) covers a 15-nt extension of the SH stop codon (TGA at
+model positions 4502..4504). The two new G alternatives cover early TAA stop codons at model
+positions 5605..5607 and 5614..5616 respectively. No changes were made to `MZ516105` (RSV B).
+
 ### <a name="changescm"></a>Changes made to covariance models (`rsv.cm`)
 
 In many RSV A genomes, there is a common deletion of length 72
@@ -459,7 +478,7 @@ position 5496, and there is a similar deletion in many RSV B genomes
 relative to MZ516105 of length 60 starting at position 5441. To allow
 VADR to better handle these deletions, especially at correctly
 aligning sequences to the model reference sequences, the CMs in the
-RSV 1.5-2 model file `rsv.cm` were built from alignments with two
+RSV 1.7-1 model file `rsv.cm` were built from alignments with two
 sequences each. The KY654518 CM was built from the `KY654518.2.stk`
 alignment (included in the model library) which includes 2 sequences:
 KY654518.1 and a modified version of KY654518.1 with a deletion of length 72 starting at
@@ -525,6 +544,10 @@ were manually added based on testing results):
 | `OK649616.1:4670..5566:+/4681..5649:+`   | [`OK649616.1`](https://www.ncbi.nlm.nih.gov/nuccore/OK649616.1)   | `4670..5566:+` | ` 299` | `4681..5649:+` | `G` | `attachment glcyoprotein` |
 | `M17212.1:16..912:+/4681..5649:+`        | [`M17212.1`](https://www.ncbi.nlm.nih.gov/nuccore/M17212.1)       |  `16..912:+` | ` 299` | `4681..5649:+` | `G` | `attachment glcyoprotein` |
 | `OM857351.1:7614..8180:+/7669..8235:+`   | [`OM857351.1`](https://www.ncbi.nlm.nih.gov/nuccore/OM857351.1)   |`7614..8180:+` | ` 189` | `7669..8235:+` | `M2-1` | `M2-1 protein` |
+| **proteins below were added in v1.7-1**  |                                                                   |               |        |                |     |                           |
+| `PZ246547:4184..4393:+/4295..4504:+`     | [`PZ246547`](https://www.ncbi.nlm.nih.gov/nuccore/PZ246547)       | `4184..4393:+` | `  69` | `4295..4504:+` | `SH` | `small hydrophobic protein` |
+| `PZ295474:4571..5497:+/4681..5607:+`     | [`PZ295474`](https://www.ncbi.nlm.nih.gov/nuccore/PZ295474)       | `4571..5497:+` | ` 308` | `4681..5607:+` | `G` | `attachment glycoprotein` |
+| `PZ295478:4572..5507:+/4681..5616:+`     | [`PZ295478`](https://www.ncbi.nlm.nih.gov/nuccore/PZ295478)       | `4572..5507:+` | ` 311` | `4681..5616:+` | `G` | `attachment glycoprotein` |
 
 ### MZ516105 (RSV B) `blastx` protein library
 
@@ -571,7 +594,7 @@ The protein validation stage of `v-annotate.pl` can use profile HMMs
 with `HMMER` instead of `blastx` by using the `--pv_hmmer`
 option. By default, `v-build.pl` will create 'profile' HMMs from the
 single sequence proteins encoded by CDS in the model sequence, in this
-case, KY654518.1 and MZ516105.1. For the rsv v1.5-2 model library, for
+case, KY654518.1 and MZ516105.1. For the rsv v1.7-1 model library, for
 both the RSV A and RSV B models, additional attachment glycoprotein
 profile HMMs corresponding to the different possible stop codon
 positions were created and the default glycoprotein profile HMM was
@@ -593,7 +616,7 @@ These profile HMMs were added to the default set created by
 `v-build.pl` (after removing the original attachment glycoprotein
 profile HMMs) to make the RSV profile HMM library file `rsv.hmm`. All
 files necessary for reproducing the construction of `rsv.hmm` are
-available in the `hmm-alignments` subdirectory in the RSV 1.5-2 model
+available in the `hmm-alignments` subdirectory in the RSV 1.7-1 model
 directory. The following commands will recreate the `rsv.hmm` file
 within that subdirectory:
 
@@ -610,7 +633,7 @@ A [tutorial based on building an RSV model
 library](#https://github.com/ncbi/vadr/blob/master/documentation/advbuild.md#top)
 is included in the VADR documentation. That tutorial includes a long
 discussion of how to build a model library and includes a procedure
-similar to the one taken to build the RSV `vadr-models-rsv-1.5-2`
+similar to the one taken to build the RSV `vadr-models-rsv-1.7-1`
 model set.
 
 ---
