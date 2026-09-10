@@ -32,7 +32,31 @@ Steps for using VADR for Zika annotation:
    Unpack it (`tar xfz <tarball.gz>`) and note the directory it creates
    (`<zika-models-dir>`).
 
-3. Run `v-annotate.pl` with the options in the next section.
+3. <a name="trim">Remove terminal ambiguous nucleotides from your
+   input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
+   script in `$VADRSCRIPTSDIR/miniscripts/`. GenBank processing of
+   viral sequences typically includes removing ambiguous nucleotides from
+   the beginning and ends of sequences, and also removing sequences
+   that are less than 50nt or more than 12,000nt (after trimming).
+   Zika sequences that are more than 12,000nt are longer than expected
+   (the RefSeq NC_035889 is 10,808nt).
+
+   ***WARNING: the `fasta-trim-terminal-ambigs.pl` script will not
+   exactly reproduce the trimming that the GenBank pipeline does in
+   some rare cases, but should fix the large majority of the
+   discrepancies you might see between local VADR results and GenBank
+   results.***
+
+   To remove terminal ambiguous nucleotides from your sequence file
+   `<input-fasta-file>` and to remove short and long sequences to create a new trimmed file
+   `<trimmed-fasta-file>`, execute:
+
+```
+$VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 12000 <input-fasta-file> > <trimmed-fasta-file>
+```
+
+4. Run `v-annotate.pl` on the trimmed fasta file, with the options in the
+   next section.
 
 ---
 ## <a name="options"></a>Recommended command-line options
@@ -41,7 +65,7 @@ Steps for using VADR for Zika annotation:
 v-annotate.pl -r --r_file <zika-models-dir>/zika.rpn.fa --nosub \
     --lowsim5ftr 15 --lowsim3ftr 15 \
     --mkey zika --mdir <zika-models-dir> \
-    <fasta file> <output directory>
+    <trimmed-fasta-file> <output directory>
 ```
 
 This matches the recommended usage in the model package's own `00README.txt`.
