@@ -8,6 +8,8 @@
  * [Most of the flu VADR models are based on FLAN reference sequences](#flan)
  * [Changes made to covariance models (`flu.cm`)](#changescm)
 
+## [Version history for GenBank submission processing](#versions)
+
 ## [Additional VADR documentation](#docs)
 
 ## [References](#reference)
@@ -18,14 +20,16 @@
 The steps below explain how to use VADR for flu sequence validation and
 annotation. Testing of VADR for flu is still ongoing and these recommendations are subject to change.
 
-**GenBank is not currently using VADR to
-automatically process flu sequence submissions like it does for
-[SARS-CoV-2](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)**.
-GenBank flu sequence submissions are currently validated and annotated
-using the [FLAN annotation
-tool](https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/). Our
-testing indicates that VADR and FLAN give identical results on most
-flu sequences. 
+**As of September 3, 2026, GenBank uses VADR to automatically process flu
+sequence submissions**, as it does for
+[SARS-CoV-2](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation),
+[norovirus and dengue virus](https://github.com/ncbi/vadr/wiki/Norovirus-dengue-and-COX1-version-history). Flu submissions were previously validated
+and annotated using the [FLAN annotation
+tool](https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/); a comparison of the
+two found that VADR and FLAN give identical results on most flu sequences
+([Calhoun *et al.*, Database 2024](https://doi.org/10.1093/database/baae091)).
+The VADR version and models used for submission processing are listed in the
+[version history](#versions) below. 
 
 Steps for using VADR for flu annotation:
 
@@ -72,7 +76,7 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 60 <input-fas
    below (the command is long so you will likely have to scroll to the right to view the entire command).
 
 ```
-v-annotate.pl --split --cpu 8 -r --atgonly --xnocomp --nomisc --forcegene --alt_fail extrant5,extrant3 --mkey flu --mdir <flu-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --split --cpu 4 -r --atgonly --xnocomp --nomisc --forcegene --alt_fail extrant5,extrant3 --mkey flu --mdir <flu-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
@@ -467,10 +471,24 @@ build those models. These alignments were used as input the the
 
 ---
 
+---
+
+## <a name="versions"> Version history for GenBank submission processing
+
+Dates are **deployment dates** -- when the build became live for GenBank
+submission processing -- which are not always the date the build was made.
+Version histories for the other viruses GenBank processes automatically are
+[here](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#versions)
+(SARS-CoV-2) and [here](https://github.com/ncbi/vadr/wiki/Norovirus-dengue-and-COX1-version-history) (norovirus, dengue, COX1).
+
+|date            | vadr version | models version | command-line options | models | notes |
+|----------------|--------------|----------------|----------------------|--------|-------|
+|Sep 3, 2026     | ***[1.7](https://github.com/ncbi/vadr/tree/vadr-1.7)*** | ***[1.7-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-1/)*** | `--split --cpu 4 -r --mkey flu --atgonly --alt_fail extrant5,extrant3 --xnocomp --nomisc --forcegene` | 48 fluA, 8 fluB, 7 fluC, 7 fluD | first version; GenBank begins automated VADR processing of flu submissions | <a name="build697"></a>
+
 ## Reference <a name="reference"></a>
-* There is a preprint on using VADR for influenza annotation on bioRxiv:
-  Vincent C Calhoun, Eneida L Hatcher, Linda Yankie, Eric P Nawrocki; *Influenza sequence validation and annotation using VADR.*
-  https://www.biorxiv.org/content/10.1101/2024.03.21.585980v1
+* The following article describes using VADR for influenza annotation, and compares VADR and FLAN results:
+  Vincent C Calhoun, Eneida L Hatcher, Linda Yankie, Eric P Nawrocki; *Influenza sequence validation and annotation using VADR.* Database, Volume 2024, baae091 (2024)
+  https://doi.org/10.1093/database/baae091
 
 * The recommended citation for using VADR is:
   Alejandro A Schäffer, Eneida L Hatcher, Linda Yankie, Lara Shonkwiler,

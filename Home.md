@@ -1,11 +1,18 @@
-# [SARS-CoV-2 annotation](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)
-# [Influenza annotation](https://github.com/ncbi/vadr/wiki/influenza-annotation)
-# [Mpox virus annotation](https://github.com/ncbi/vadr/wiki/Mpox-virus-annotation)
-# [RSV annotation](https://github.com/ncbi/vadr/wiki/RSV-annotation)
-# [Zika virus annotation](https://github.com/ncbi/vadr/wiki/Zika-virus-annotation)
-# [Available VADR models and download instructions](https://github.com/ncbi/vadr/wiki/Available-VADR-model-files)
-# [Rfam-based structural annotation of a viral genome sequence](https://github.com/ncbi/vadr/wiki/Rfam-based-structural-annotation-of-a-viral-genome-sequence)
-# [Development notes and instructions](https://github.com/ncbi/vadr/wiki/Development-notes-and-instructions)
+# VADR wiki
+
+VADR (Viral Annotation DefineR) is a tool for validation and annotation of virus
+sequence submissions to GenBank.
+
+Use the sidebar to navigate. This wiki covers:
+
+* **Annotation guides** — how to run VADR for SARS-CoV-2, influenza, mpox virus,
+  RSV and Zika virus.
+* **GenBank processing versions** — which VADR version, models and command-line
+  options GenBank has used, and when, for the viruses it processes
+  automatically.
+* **Models and reference** — available model files and download instructions,
+  Rfam-based structural annotation of a viral genome sequence, and development
+  notes.
 
 ---
 #### Questions, comments or feature requests? Send a mail to eric.nawrocki@nih.gov.

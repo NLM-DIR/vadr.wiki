@@ -579,6 +579,10 @@ You can use VADR's `v-build.pl` program to build additional models of
 
 ## <a name="versions"> Version history for GenBank submission processing
 
+Version histories for the other viruses GenBank processes automatically are
+[here](https://github.com/ncbi/vadr/wiki/Norovirus-dengue-and-COX1-version-history) (norovirus, dengue, COX1) and
+[here](https://github.com/ncbi/vadr/wiki/Influenza-annotation#versions) (influenza).
+
 |date            | vadr version                                            | models version | command-line options | models | notes |
 |----------------|---------------------------------------------------------|----------------|----------------------|--------|-------|
 |Jun 22, 2020    | ***[1.1](https://github.com/ncbi/vadr/tree/vadr-1.1)***     | ***[1.1-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.1-1/)***  | `--mxsize 64000 -s -r --nomisc --mkey NC_045512 --lowsimterm 2 --fstlowthr 0.0 --alt_fail lowscore,fsthicnf,fstlocnf` | NC_045512 | first version with `-s` and `-r` | <a name="build230"></a>

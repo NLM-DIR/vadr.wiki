@@ -16,10 +16,13 @@ Models developed at NLM/NCBI:
 * [RSV models](#rsv)
 * [Norovirus and other *Caliciviridae* RefSeq models](#calici)
 * [Dengue virus and other *Flaviviridae* RefSeq models](#flavi)
+* [Zika virus models](#zika)
 * [Metazoan Cytochrome c oxidase I (COX1) models models](#cox1)
 
 Models developed in collaboration with the Greninger Lab, Univ of Washington:
 
+* [Human enterovirus (EV) models](#ev)
+* [Human rhinovirus (HRV) models](#hrv)
 * [Hepatitis A virus (HAV) models](#hav)
 * [Measles virus (MeV) models](#mev)
 * [Mumps virus (MuV) models](#muv)
@@ -77,7 +80,7 @@ Models developed in collaboration with the Greninger Lab, Univ of Washington:
 * [this link](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/CURRENT/vadr-models-1.0-1.tar.gz)
   will download the specific set of models
   (vadr-models-1.0-1.tar.gz) used in the [manuscript describing VADR
-  v1.0](https://www.biorxiv.org/content/10.1101/852657v1). The construction of the v1.0 set of models is detailed
+  v1.0](https://doi.org/10.1186/s12859-020-3537-3). The construction of the v1.0 set of models is detailed
   [here](https://github.com/ncbi/vadr/blob/vadr-1.0/documentation/build.md#how-the-vadr-10-model-library-was-constructed-)
 
 ---
@@ -95,6 +98,27 @@ Models developed in collaboration with the Greninger Lab, Univ of Washington:
   To use the *Flaviviridae* model set, you'll need to use the `--mkey flavi` option with `v-annotate.pl`.
 * [FTP page with current model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flaviviridae/CURRENT)
 * [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-flavi) for these models (includes set 1.2-1 (March 2021) and later)
+
+---
+
+## <a name="zika"></a>**Zika virus VADR models**
+
+* See the [Zika virus instruction page](https://github.com/ncbi/vadr/wiki/Zika-virus-annotation) for instructions and example usage.
+* [FTP page with current Zika model file gzipped tarball](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/zika/CURRENT)
+* [Bitbucket repo](https://bitbucket.org/nawrockie/vadr-models-zika) for these models
+* Requires VADR v1.7.1 or later.
+
+---
+
+## <a name="ev"></a>**Human enterovirus (EV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for EV see the Greninger lab [EV model github repo](https://github.com/greninger-lab/vadr-models-ev).
+
+---
+
+## <a name="hrv"></a>**Human rhinovirus (HRV) models, from the Greninger Lab, Univ of Washington**
+* These models were created by Jeffrey Furlong and Stephanie Goya in Alex Greninger's lab at University of Washington, Seattle.
+* For instructions on downloading and using these models for HRV see the Greninger lab [HRV model github repo](https://github.com/greninger-lab/vadr-models-hrv).
 
 ---
 
