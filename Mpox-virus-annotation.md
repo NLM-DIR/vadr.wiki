@@ -389,7 +389,7 @@ section](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-)
 for more information on how to interpret VADR results and output,
 including information on file formats. 
 
-You can find information on the VADR 1.0 paper and a submitted manuscript that describes
+You can find information on the VADR 1.0 paper and a published article that describes
 some of the acceleration strategies that VADR uses for viruses with relatively long genomes ([below](#reference)).
 
 ### <a name="exampleoptions"></a>Explanation of options used in example command
