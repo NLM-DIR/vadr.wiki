@@ -298,10 +298,35 @@ And then update documentation and install script:
      # update RELEASE-NOTES.md: look at commit logs on github and at jira tracking ticket
      # update examples in documentation/*.md (version) 
      # update vadr-install.sh (versions of all software *and* models)
-     # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
+     # if any model version pin changed, ALSO:
+     #   - update model_size() in vadr-install.sh to the new size in bytes
+     #     (testfiles/do-check-model-sizes-network.sh reports the right value)
+     #   - regenerate the expected download lists, for all three platforms:
+     #       sh ./vadr-install.sh <platform> --dry-run | grep '^FETCH ' \
+     #         > testfiles/vadr-install.<platform>.dry-run.txt
+     #     and check the diff is exactly the intended change
+     # test vadr-install.sh. Before the release is tagged the archived release does not
+     #   exist yet, so for this test only, change the script to check out the vadr git
+     #   repo instead of fetching the archive.
+     #   *** That substitution is the ONLY one permitted, and this test MUST be re-run
+     #   against the real tags after tagging (see the check after the tag is pushed).
+     #   Do NOT work around a 404 or a missing tag to make the test pass: if a download
+     #   fails here, that IS the finding. ***
      # run anecdotal and large tests on installed version
    $ git commit -a -m "Updates install file and documentation for 0.2 release"
 ```
+Run the installer tests. The first two need no network. The third does, and it cannot run
+under `qsub` because SGE execution nodes have no internet:
+
+```bash
+   $ sh testfiles/do-install-dry-run-tests.sh      # expected download lists, all 3 platforms
+   $ sh testfiles/do-install-models-tests.sh       # --models selection and error cases
+   $ sh testfiles/do-check-model-sizes-network.sh  # every model URL: resolves, and size matches
+```
+All three must print "Success". A size FAIL from the third means `model_size()` is out of date:
+set it to the size the script reports and re-run. A URL FAIL means a version pin or the FTP
+layout is wrong; fix that before tagging, not after.
+
 When you're finished merge the vadr release branch as follows:
 
 ```bash 
@@ -309,6 +334,20 @@ When you're finished merge the vadr release branch as follows:
    $ git merge --no-ff -m "Merges release-0.2 branch into master" release-0.2
    $ git tag -a -m "Tags vadr 0.2 release" vadr-0.2
    $ git push origin vadr-0.2
+      # Now CHECK THE RELEASED INSTALLER FROM OUTSIDE, exactly as a user gets it.
+      # This is the check whose absence let 1.7.2 ship with an installer that could not
+      # complete: the sequip and Bio-Easel vadr-1.7.2 tags had never been created, and
+      # nothing noticed. It takes under a minute.
+   $ cd /tmp && rm -rf relcheck && mkdir relcheck && cd relcheck
+   $ wget https://raw.githubusercontent.com/ncbi/vadr/vadr-0.2/vadr-install.sh
+   $ sh ./vadr-install.sh linux --dry-run | grep '^FETCH ' | awk '{print $2}' \
+       | while read u; do c=`curl -sILo /dev/null -w '%{http_code}' "$u"`; \
+           [ "$c" = 200 ] || echo "FAIL $c $u"; done
+      # No output means every URL the released script fetches resolves. Any FAIL line
+      # names the URL to fix. Do NOT edit the downloaded script to make this pass.
+      # (-L matters: the GitHub archive URLs answer with a 301/302 redirect, so without
+      #  it 7 of the 16 URLs look like failures when they are fine.)
+      # --dry-run exists from 1.7.3 on; for older releases list the URLs by hand.
       # Now merge release branch back to develop...
    $ git checkout develop
    $ git merge --no-ff -m "Merges release-0.2 branch into develop" release-0.2
@@ -397,7 +436,20 @@ finishing procedure is just like a release:
 ```bash 
      # update examples in documentation/*.md (version) 
      # update vadr-install.sh (versions of all software *and* models)
-     # test vadr-install.sh (but change to checkout vadr git repo instead of archived release)
+     # if any model version pin changed, ALSO:
+     #   - update model_size() in vadr-install.sh to the new size in bytes
+     #     (testfiles/do-check-model-sizes-network.sh reports the right value)
+     #   - regenerate the expected download lists, for all three platforms:
+     #       sh ./vadr-install.sh <platform> --dry-run | grep '^FETCH ' \
+     #         > testfiles/vadr-install.<platform>.dry-run.txt
+     #     and check the diff is exactly the intended change
+     # test vadr-install.sh. Before the release is tagged the archived release does not
+     #   exist yet, so for this test only, change the script to check out the vadr git
+     #   repo instead of fetching the archive.
+     #   *** That substitution is the ONLY one permitted, and this test MUST be re-run
+     #   against the real tags after tagging (see the check after the tag is pushed).
+     #   Do NOT work around a 404 or a missing tag to make the test pass: if a download
+     #   fails here, that IS the finding. ***
     $ git checkout master              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into master" hotfix-0.04
     $ git push
