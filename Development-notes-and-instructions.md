@@ -307,7 +307,13 @@ And then update documentation and install script:
      #     and check the diff is exactly the intended change
      # test vadr-install.sh. Before the release is tagged the archived release does not
      #   exist yet, so for this test only, change the script to check out the vadr git
-     #   repo instead of fetching the archive.
+     #   repo instead of fetching the archive (the commented-out block in vadr-install.sh).
+     #   *** That block does `git clone` from github and `git checkout release-$VERSION`,
+     #   so the release branch must be PUSHED first, or the checkout fails and the test
+     #   cannot run at all:
+     #       git push -u origin release-<version>
+     #   Push the branch only: no tag, no merge. It is deleted after the merge anyway
+     #   (see "git push origin --delete release-<version>" below). ***
      #   *** That substitution is the ONLY one permitted, and this test MUST be re-run
      #   against the real tags after tagging (see the check after the tag is pushed).
      #   Do NOT work around a 404 or a missing tag to make the test pass: if a download
@@ -445,7 +451,13 @@ finishing procedure is just like a release:
      #     and check the diff is exactly the intended change
      # test vadr-install.sh. Before the release is tagged the archived release does not
      #   exist yet, so for this test only, change the script to check out the vadr git
-     #   repo instead of fetching the archive.
+     #   repo instead of fetching the archive (the commented-out block in vadr-install.sh).
+     #   *** That block does `git clone` from github and `git checkout release-$VERSION`,
+     #   so the release branch must be PUSHED first, or the checkout fails and the test
+     #   cannot run at all:
+     #       git push -u origin release-<version>
+     #   Push the branch only: no tag, no merge. It is deleted after the merge anyway
+     #   (see "git push origin --delete release-<version>" below). ***
      #   *** That substitution is the ONLY one permitted, and this test MUST be re-run
      #   against the real tags after tagging (see the check after the tag is pushed).
      #   Do NOT work around a 404 or a missing tag to make the test pass: if a download
