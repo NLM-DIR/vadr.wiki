@@ -321,17 +321,19 @@ And then update documentation and install script:
      # run anecdotal and large tests on installed version
    $ git commit -a -m "Updates install file and documentation for 0.2 release"
 ```
-Run the installer tests. The first two need no network. The third does, and it cannot run
-under `qsub` because SGE execution nodes have no internet:
+Run the installer release gate. It must be run with `--network`, and so cannot run under
+`qsub` (SGE execution nodes have no internet); run it on a login node:
 
 ```bash
-   $ sh testfiles/do-install-dry-run-tests.sh      # expected download lists, all 3 platforms
-   $ sh testfiles/do-install-models-tests.sh       # --models selection and error cases
-   $ sh testfiles/do-check-model-sizes-network.sh  # every model URL: resolves, and size matches
+   $ sh testfiles/do-install-release-gate.sh --network
 ```
-All three must print "Success". A size FAIL from the third means `model_size()` is out of date:
-set it to the size the script reports and re-run. A URL FAIL means a version pin or the FTP
-layout is wrong; fix that before tagging, not after.
+It runs three tests and prints a pass/FAIL line for each: `do-install-dry-run-tests.sh`
+(expected download lists, all 3 platforms), `do-install-models-tests.sh` (`--models` selection
+and error cases), and `do-check-model-sizes-network.sh` (every model URL resolves, and its size
+matches). Without `--network` the third is skipped. It must end with "Success". A size FAIL from
+`do-check-model-sizes-network.sh` means `model_size()` is out of date: set it to the size the
+script reports and re-run. A URL FAIL means a version pin or the FTP layout is wrong; fix that
+before tagging, not after.
 
 When you're finished merge the vadr release branch as follows:
 
