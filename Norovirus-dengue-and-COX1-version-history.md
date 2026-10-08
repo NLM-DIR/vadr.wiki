@@ -25,6 +25,7 @@ from the row above, the cell reads *no change*.
 |May 15, 2024    | ***[1.6.3](https://github.com/ncbi/vadr/tree/vadr-1.6.3)*** | calici-1.2-1 | ***adds `-r`*** | | <a name="noro-build651"></a>
 |March 12, 2026  | ***[1.7](https://github.com/ncbi/vadr/tree/vadr-1.7)*** | calici-1.2-1 | no change | | <a name="noro-build688"></a>
 |Sep 3, 2026     | 1.7 | ***[calici-1.7-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/caliciviridae/1.7-2/)*** | no change | | <a name="noro-build697"></a>
+|Oct 8, 2026     | ***[1.7.3](https://github.com/ncbi/vadr/tree/vadr-1.7.3)*** | calici-1.7-2 | no change | | <a name="noro-build709"></a>
 
 ### Dengue
 
@@ -41,6 +42,7 @@ from the row above, the cell reads *no change*.
 |Jul 11, 2022    | ***1.4.2*** | flavi-1.2-1 | no change | | <a name="dengue-build561"></a>
 |May 15, 2024    | ***1.6.3*** | flavi-1.2-1 | ***adds `-r`*** | | <a name="dengue-build651"></a>
 |March 12, 2026  | ***1.7*** | flavi-1.2-1 | no change | | <a name="dengue-build688"></a>
+|Oct 8, 2026     | ***1.7.3*** | flavi-1.2-1 | no change | | <a name="dengue-build709"></a>
 
 ### COX1
 
@@ -57,3 +59,4 @@ from the row above, the cell reads *no change*.
 |Jul 11, 2022    | ***1.4.2*** | cox1-1.2-1 | no change | | <a name="cox1-build561"></a>
 |May 15, 2024    | ***1.6.3*** | ***cox1-1.2-2*** | ***drops `--xlongest`; adds `-r --noflank`*** | | <a name="cox1-build651"></a>
 |March 12, 2026  | ***1.7*** | cox1-1.2-2 | no change | | <a name="cox1-build688"></a>
+|Oct 8, 2026     | ***1.7.3*** | cox1-1.2-2 | no change | | <a name="cox1-build709"></a>

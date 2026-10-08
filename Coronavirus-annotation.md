@@ -598,6 +598,7 @@ Version histories for the other viruses GenBank processes automatically are
 |Jul 11, 2022     | ***[1.4.2](https://github.com/ncbi/vadr/tree/vadr-1.4.2)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | modifies LOW_FEATURE_SIMILARITY* reporting for stem_loop.1 (reference positions 29728..29768) to sequences to pass with deletions in this feature | <a name="build561"></a>
 |May 15, 2024     | ***[1.6.3](https://github.com/ncbi/vadr/tree/vadr-1.6.3)*** | [1.3-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.3-2/) | unchanged | NC_045512 only | updates VADR version to current release | <a name="build651"></a>
 |March 12, 2026  | ***[1.7](https://github.com/ncbi/vadr/tree/vadr-1.7)*** | [1.6.3-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.6.3-1/) | unchanged | NC_045512 only | adds exception for deletion in BA.3.2 at NC_045512 reference positions 21968..22003 | <a name="build688"></a>
+|Oct 8, 2026     | ***[1.7.3](https://github.com/ncbi/vadr/tree/vadr-1.7.3)*** | [1.6.3-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/coronaviridae/1.6.3-1/) | unchanged | NC_045512 only | updates VADR version to current release | <a name="build709"></a>
 
 ---
 ## References <a name="reference"></a>

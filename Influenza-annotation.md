@@ -483,6 +483,7 @@ Version histories for the other viruses GenBank processes automatically are
 |date            | vadr version | models version | command-line options | models | notes |
 |----------------|--------------|----------------|----------------------|--------|-------|
 |Sep 3, 2026     | ***[1.7](https://github.com/ncbi/vadr/tree/vadr-1.7)*** | ***[1.7-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-1/)*** | `--split --cpu 4 -r --mkey flu --atgonly --alt_fail extrant5,extrant3 --xnocomp --nomisc --forcegene` | 48 fluA, 8 fluB, 7 fluC, 7 fluD | first version; GenBank begins automated VADR processing of flu submissions | <a name="build697"></a>
+|Oct 8, 2026     | ***[1.7.3](https://github.com/ncbi/vadr/tree/vadr-1.7.3)*** | ***[1.7-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-2/)*** | unchanged | 48 fluA, 8 fluB, 7 fluC, 7 fluD | adds a protein to the fluA segment 6 (N2 neuraminidase) blastx library, fixing false-positive *indf3pst* alerts on a rare C-terminal NA tail variant | <a name="build709"></a>
 
 ## Reference <a name="reference"></a>
 * The following article describes using VADR for influenza annotation, and compares VADR and FLAN results:
