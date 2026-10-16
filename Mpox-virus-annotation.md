@@ -1,6 +1,7 @@
-## [How to annotate Mpox virus (MPXV) sequences with VADR v1.5](#howto)
+## [How to annotate Mpox virus (MPXV) sequences with VADR 1.7.3](#howto)
 
-## [MPXV VADR model](#mpxvmodel)
+## [MPXV VADR models](#mpxvmodel)
+ * [Changes from the previous (1.4.2-1) MPXV models](#changes)
 
 ## [Example annotation of MPXV sequences](#example)
  * [How to interpret VADR alert and error messages](#howtointerpret)
@@ -11,7 +12,7 @@
 ## [References](#reference)
 
 ---
-## <a name="howto"></a>How to annotate MPXV sequences with VADR v1.5:
+## <a name="howto"></a>How to annotate MPXV sequences with VADR 1.7.3:
 
 The steps below explain how to use VADR for MPXV validation and
 annotation. These are only recommendations. Testing of VADR for MPXV
@@ -27,28 +28,36 @@ GenBank MPXV sequence submissions are still all manually reviewed,
 but indexers might use VADR as part of their analysis, using the command-line options listed
 in step 4 below.
 
-***WARNING: VADR is slow for long sequences like MPXV and in rare cases it can take
-30 minutes or more to annotate some MPXV sequences that differ from
-the RefSeq NC_063383 in certain ways. The vast majority of sequences should take less than one minute.***
+***WARNING: VADR is slower for long sequences like MPXV than for
+shorter viral genomes. In tests on 1415 recent GenBank MPXV genomes
+with the 1.7-2 models and the options in step 4, annotation took
+about 11 seconds per genome on average, compared with about 40 seconds
+per genome with the previous (1.4.2-1) models and options. Some
+sequences may still take longer.***
 
 Steps for using VADR for MPXV annotation:
 
-1. Download and install the latest version of VADR (v1.5), following the
+1. Download and install VADR 1.7.3 (or any later version), following the
    instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
-   Alternatively, you can use the StaPH-B VADR 1.5
-   docker image created by Curtis Kapsak (docker image names:
-   `staphb/vadr:1.5` and `staphb/vadr:latest`), available on 
+   The MPXV models in step 2 require VADR 1.7 or later.
+   Alternatively, you can use one of the StaPH-B VADR
+   docker images created by Curtis Kapsak (docker image name:
+   `staphb/vadr`), available on
    [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
-   [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
-   [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.5).
- 
-2. Download the latest MPXV VADR models (version 1.4.2-1, gzipped
+   [quay](https://quay.io/repository/staphb/vadr?tab=tags). The
+   [README files for the docker images are here](https://github.com/StaPH-B/docker-builds/tree/master/build-files/vadr).
+   Use an image with VADR 1.7 or later.
+
+   ***NOTE: the `vadr-install.sh` script for VADR 1.7.3, and the
+   StaPH-B MPXV docker images (with tags ending in `-mpxv`), include
+   the older 1.4.2-1 MPXV models. Download the 1.7-2 MPXV models in
+   step 2 even if you used either of these.***
+
+2. Download the latest MPXV VADR models (version 1.7-2, gzipped
    tarball) from
-   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/1.4.2-1/vadr-models-mpxv-1.4.2-1.tar.gz),
+   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/1.7-2/vadr-models-mpxv-1.7-2.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
-   directory name created (`<mpxv-models-dir-path>`) for step 3.
-   (If you are using the docker image you can skip this step as the
-   MPXV VADR models are included.)
+   directory name created (`<mpxv-models-dir-path>`) for step 4.
 
 3. <a name="trim">Remove terminal ambiguous nucleotides from your
    input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
@@ -79,47 +88,103 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 2
    and so is only recommended if you have at least 4 CPUs and 16Gb RAM
    available. To run on `<n>` CPUs instead, replace `--cpu 4` with
    `--cpu <n>`. To run single threaded on a single CPU remove the
-   `--cpu 4` option. The `--split` and `--cpu` options are
+   `--split --cpu 4` options. The `--split` and `--cpu` options are
    incompatible with `-p`.***
 
 ```
-v-annotate.pl --split --cpu 4 --glsearch --minimap2 -s -r --nomisc --mkey mpxv --r_lowsimok --r_lowsimxd 100 --r_lowsimxl 2000 --alt_pass discontn,dupregin --s_overhang 150 --mdir <mpxv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --nomisc --split --cpu 4 -r --glsearch --minimap2 -s --r_lowsimok --r_lowsimxd 100 --r_lowsimxl 5000 --alt_pass discontn,dupregin --s_overhang 1000 --lowsim5seq 30 --lowsim3seq 30 --xnumali 20 --mkey mpxv --mdir <mpxv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
 
 ---
-## <a name="mpxvmodel"></a>MPXV VADR model
+## <a name="mpxvmodel"></a>MPXV VADR models
 
-As of July 15, 2022, the VADR model library for Mpox annotation
- ([`vadr-models-mpxv-1.4.2-1` model
-file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/1.4.2-1/vadr-models-mpxv-1.4.2-1.tar.gz)
-includes a single MPXV model based on the
-[`NC_063383`](https://www.ncbi.nlm.nih.gov/nuccore/NC_063383.2)
-RefSeq sequence of length 197,209 nt.
+As of October 2026, the VADR model library for MPXV annotation
+([`vadr-models-mpxv-1.7-2` model
+file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/mpxv/1.7-2/vadr-models-mpxv-1.7-2.tar.gz))
+includes four models, one per MPXV clade:
 
-This model was created using the following command with VADR v1.4.2 on
-July 13, 2022:
+| model | clade | length (nt) | #CDS | reference |
+|-------|-------|-------------|------|-----------|
+| [`NC_063383`](https://www.ncbi.nlm.nih.gov/nuccore/NC_063383.1) | IIb | 197,209 | 180 | RefSeq (Nigeria, 2018) |
+| [`PP601206`](https://www.ncbi.nlm.nih.gov/nuccore/PP601206.1) | Ia | 196,806 | 180 | GenBank (Democratic Republic of the Congo, 2024), feature table repaired |
+| [`PP601216`](https://www.ncbi.nlm.nih.gov/nuccore/PP601216.1) | Ib | 195,613 | 180 | GenBank (Democratic Republic of the Congo, 2024), feature table repaired |
+| [`PV993193`](https://www.ncbi.nlm.nih.gov/nuccore/PV993193.1) | IIa | 199,364 | 178 | GenBank (Guinea, 2024), feature table repaired |
 
-```
-v-build.pl --forcelong -f --skipbuild NC_063383 NC_063383
-```
+#CDS is the number of CDS features in the model, including alternative
+CDS features: `NC_063383` has 2 for OPG036 (alternative start codons)
+and `PP601216` has 2 for OPG175 (alternative stop codons). For the
+three GenBank references, CDS features were added at loci that the
+GenBank record annotates as a gene and a misc_feature (or does not
+annotate), where an intact or repaired open reading frame exists. The
+`RELEASE-NOTES.txt` file in the model tarball lists each of these
+changes.
 
-Many of the output NC_063383 files were then renamed to use 'mpxv'
-instead of 'NC_063383'. Additionally, the first line of `mpxv.minfo` file was
-changed from 
+All four models have group `MPXV`, and the subgroup is the clade
+(`Ia`, `Ib`, `IIa` or `IIb`). `v-annotate.pl` classifies each input
+sequence to the best-matching model, so the model chosen is
+effectively the clade call. An INDEFINITE_CLASSIFICATION
+(`indfclas`) alert is reported for a sequence whose best and
+second-best models are from different clades and score closely. This
+alert does not cause a sequence to fail. Classification between clades
+is more accurate with a fix for overlapping blastn hits that is expected
+in a future VADR release.
 
-```
-MODEL NC_063383 blastdb:"NC_063383.vadr.protein.fa" length:"197209"
-```
+Each model has an `indfstrn_exc` exception on the `MODEL` line of
+`mpxv.minfo` for the inverted terminal repeats at the two ends of
+the genome, so that an indfstrn (INDEFINITE_STRAND) alert is not
+reported because of the repeated sequence (for example, positions
+1..6422 and 190788..197209 of `NC_063383`).
 
-to 
-```
-MODEL NC_063383 blastdb:"NC_063383.vadr.protein.fa" length:"197209" group:"Orthopoxvirus" subgroup:"Monkeypox_virus" indfstrn_exc:"1..6422:+;190788..197209:+;"
-```
+Some model features have exceptions so that alerts that are expected
+in normal MPXV sequences do not cause a sequence to fail:
 
-The `indfstrn_exc` part of the addition makes is that an indfstrn
-(indefinite strand) alert is not reported due to the repeated sequence
-at the beginning and end of the mpox genome 
-(positions 1 to 6422 and the complement of positions 190788 to 197209).
+* OPG047 (all four models), OPG174 and OPG176 (`NC_063383`), and OPG201
+  (`PP601206` and `PP601216`) are marked `misc_not_failure`: most
+  alerts that would normally be fatal in these features do not cause a
+  sequence to fail, and the affected CDS is instead annotated as a
+  misc_feature (see [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#mnf)). OPG201 contains a TA dinucleotide
+  repeat whose length varies between sequences and shifts the reading frame.
+* Low similarity exceptions (`lowsim_exc`) cover regions where
+  sequences commonly differ from the reference in repeat length: a
+  Thr-Asp repeat in OPG197 (clade I models), the (TAGAT)n repeat
+  between OPG021 and OPG022 (clade I models), an AT-rich repeat upstream
+  of OPG208 (`PV993193`, `PP601216` and `NC_063383`), and the tips of
+  the terminal hairpin loop (`PV993193`).
+* In `PP601216` (clade Ib), OPG153 has a frameshift exception (`fst_exc`)
+  over a poly-Asp repeat, and OPG164 has an insertion exception
+  (`insertn_exc`) over a short repeat where clade Ib assemblies often
+  carry a run of Ns.
+
+The `00README.txt` and `RELEASE-NOTES.txt` files in the model tarball
+have more details.
+
+The model source files are also available in the
+[`vadr-models-mpxv` repository](https://bitbucket.org/nawrockie/vadr-models-mpxv)
+(tag `vadr-models-mpxv-1.7-2`).
+
+### <a name="changes"></a>Changes from the previous (1.4.2-1) MPXV models
+
+The previous MPXV model library (1.4.2-1, July 2022) included a single
+clade IIb model based on `NC_063383`, with group `Orthopoxvirus` and
+subgroup `Monkeypox_virus`. The 1.7-x models (October 2026) add models
+for clades Ia, Ib and IIa, apply the per-gene fixes described above,
+and change the recommended `v-annotate.pl` options (adding
+`--minimap2`, `--s_overhang 1000`, `--lowsim5seq 30`,
+`--lowsim3seq 30` and `--xnumali 20`).
+
+In tests on 1415 recent GenBank MPXV genomes, the fraction of
+sequences with less than 3% Ns that passed changed from the 1.4.2-1
+models and options to the 1.7-2 models and options as follows:
+
+| clade | 1.4.2-1 pass rate | 1.7-2 pass rate |
+|-------|-------------------|-----------------|
+| Ia    | 0%                | 14%             |
+| Ib    | 0%                | 37%             |
+| IIa   | 0%                | 46%             |
+| IIb   | 41%               | 70%             |
+
+The mean annotation time per genome went from about 40 seconds to
+about 11 seconds.
 
 ---
 ## <a name="example">Example annotation of MPXV sequences
@@ -132,7 +197,8 @@ The fasta file of those three sequences can be downloaded
 
 (A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the MPXV model directory is in `/usr/local/vadr-models-mpxv-1.4.2-1`
+For this example, VADR 1.7.3 is installed in `/usr/local/vadr-install-1.7.3`,
+the MPXV model directory is in `/usr/local/vadr-models-mpxv-1.7-2`
 and the `pretrim.mpxv.3.fa` sequence file is in the current directory. We will create a new file
 `mpxv.3.fa` with trimmed sequences in the next step. 
 
@@ -149,7 +215,7 @@ right to see full command), which will create a new directory called
 `my3` into which VADR output files will be written.
 
 ```
-v-annotate.pl --split --cpu 4 --glsearch --minimap2 -s -r --nomisc --mkey mpxv --r_lowsimok --r_lowsimxd 100 --r_lowsimxl 2000 --alt_pass discontn,dupregin --s_overhang 150 --mdir /usr/local/vadr-models-mpxv-1.4.2-1 mpxv.3.fa my3
+v-annotate.pl --nomisc --split --cpu 4 -r --glsearch --minimap2 -s --r_lowsimok --r_lowsimxd 100 --r_lowsimxl 5000 --alt_pass discontn,dupregin --s_overhang 1000 --lowsim5seq 30 --lowsim3seq 30 --xnumali 20 --mkey mpxv --mdir /usr/local/vadr-models-mpxv-1.7-2 mpxv.3.fa my3
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -157,44 +223,49 @@ The options used are explained [further below](#exampleoptions).
 When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
 # v-annotate.pl :: classify and annotate sequences using a model library
-# VADR 1.5 (Sep 2022)
+# VADR 1.7.3 (Sep 2026)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Thu Sep 29 11:26:10 2022
-# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.5/Bio-Easel
-# $VADRBLASTDIR:     /usr/local/vadr-install-1.5/ncbi-blast/bin
-# $VADREASELDIR:     /usr/local/vadr-install-1.5/infernal/binaries
-# $VADRINFERNALDIR:  /usr/local/vadr-install-1.5/infernal/binaries
-# $VADRMINIMAP2DIR:  /usr/local/vadr-install-1.5/minimap2
-# $VADRMODELDIR:     /usr/local/vadr-install-1.5/vadr-models-calici
-# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.5/vadr
+# date:              Fri Oct 16 12:32:52 2026
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.7.3/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.7.3/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.7.3/infernal/binaries
+# $VADRFASTADIR:     /usr/local/vadr-install-1.7.3/fasta/bin
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.7.3/infernal/binaries
+# $VADRMINIMAP2DIR:  /usr/local/vadr-install-1.7.3/minimap2
+# $VADRMODELDIR:     /usr/local/vadr-install-1.7.3/vadr-models-mpxv
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.7.3/vadr
 #
-# sequence file:                                                                  mpxv.3.fa
-# output directory:                                                               my3
-# specify that alert codes in <s> do not cause FAILure:                           discontn,dupregin [--alt_pass]
-# .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':  mpxv [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                         /usr/local/vadr-models-mpxv-1.4.2-1 [--mdir]
-# in feature table for failed seqs, never change feature type to misc_feature:    yes [--nomisc]
-# align with glsearch from the FASTA package, not to a cm with cmalign:           yes [--glsearch]
-# use top-scoring HSP from blastn to seed the alignment:                          yes [-s]
-# for -s, set length of nt overhang for subseqs to align to <n>:                  150 [--s_overhang]
-# use minimap2 to derive seed and use it if >= length of blastn seed:             yes [--minimap2]
-# replace stretches of Ns with expected nts, where possible:                      yes [-r]
-# with -r, do not report lowsim{5,3,i}s within identified N-rich regions:         yes [--r_lowsimok]
-# w/--r_lowsimok, maximum length of N-rich region is <n>:                         2000 [--r_lowsimxl]
-# w/--r_lowsimok, max diff from expected length for N-rich region is <n>:         100 [--r_lowsimxd]
-# split input file into chunks, run each chunk separately:                        yes [--split]
-# parallelize across <n> CPU workers (requires --split or --glsearch):            4 [--cpu]
+# sequence file:                                                                    mpxv.3.fa
+# output directory:                                                                 my3
+# specify that alert codes in <s> do not cause FAILure:                             discontn,dupregin [--alt_pass]
+# .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':    mpxv [--mkey]
+# model files are in directory <s>, not in $VADRMODELDIR:                           /usr/local/vadr-models-mpxv-1.7-2 [--mdir]
+# in feature table for failed seqs, never change feature type to misc_feature:      yes [--nomisc]
+# lowsim5s/LOW_SIMILARITY_START minimum length is <n>:                              30 [--lowsim5seq]
+# lowsim3s/LOW_SIMILARITY_END minimum length is <n>:                                30 [--lowsim3seq]
+# align with glsearch from the FASTA package, not to a cm with cmalign:             yes [--glsearch]
+# number of alignments to keep in blastx output and consider if --xlongest is <n>:  20 [--xnumali]
+# use top-scoring HSP from blastn to seed the alignment:                            yes [-s]
+# for -s, set length of nt overhang for subseqs to align to <n>:                    1000 [--s_overhang]
+# use minimap2 to derive seed and use it if >= length of blastn seed:               yes [--minimap2]
+# replace stretches of Ns with expected nts, where possible:                        yes [-r]
+# with -r, do not report lowsim{5,3,i}s within identified N-rich regions:           yes [--r_lowsimok]
+# w/--r_lowsimok, maximum length of N-rich region is <n>:                           5000 [--r_lowsimxl]
+# w/--r_lowsimok, max diff from expected length for N-rich region is <n>:           100 [--r_lowsimxd]
+# split input file into chunks, run each chunk separately:                          yes [--split]
+# parallelize across <n> CPU workers (requires --split or --glsearch):              4 [--cpu]
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ```
 
 Next, `v-annotate.pl` will output information as it proceeds through different steps of the analysis:
 ```
-# Validating input                                                                                          ... done. [    0.4 seconds]
-# Splitting sequence file into chunks to run independently in parallel on 4 processors                      ... done. [    0.5 seconds]
+# Validating input                                                                                          ... done. [    0.2 seconds]
+# Splitting sequence file into chunks to run independently in parallel on 4 processors                      ... done. [    0.1 seconds]
 # Executing 3 scripts in parallel on 4 processors to process 3 partition(s) of all 3 sequence(s)            ... 
-#	   3 of    3 jobs finished (0.1 minutes spent waiting)
-# done. [   46.9 seconds]
-# Merging and finalizing output                                                                             ... done. [    3.1 seconds]
+#	   2 of    3 jobs finished (0.1 minutes spent waiting)
+#	   3 of    3 jobs finished (0.2 minutes spent waiting)
+# done. [   50.2 seconds]
+# Merging and finalizing output                                                                             ... done. [    0.5 seconds]
 ```
 
 With the `--split --cpu 4` options, the input fasta script is split up
@@ -208,25 +279,26 @@ The `v-annotate.pl` output then includes a summary of the classification of sequ
 ```
 # Summary of classified sequences:
 #
-#                                                 num   num   num
-#idx  model      group          subgroup         seqs  pass  fail
-#---  ---------  -------------  ---------------  ----  ----  ----
-1     NC_063383  Orthopoxvirus  Monkeypox_virus     3     2     1
-#---  ---------  -------------  ---------------  ----  ----  ----
--     *all*      -              -                   3     2     1
--     *none*     -              -                   0     0     0
-#---  ---------  -------------  ---------------  ----  ----  ----
+#                                  num   num   num
+#idx  model      group  subgroup  seqs  pass  fail
+#---  ---------  -----  --------  ----  ----  ----
+1     NC_063383  MPXV   IIb          3     3     0
+#---  ---------  -----  --------  ----  ----  ----
+-     *all*      -      -            3     3     0
+-     *none*     -      -            0     0     0
+#---  ---------  -----  --------  ----  ----  ----
 #
 # Summary of reported alerts:
 #
 #     alert     causes   short                            per    num   num  long
 #idx  code      failure  description                     type  cases  seqs  description
 #---  --------  -------  --------------------------  --------  -----  ----  -----------
-1     dupregin  no       DUPLICATE_REGIONS           sequence     73     3  similarity to a model region occurs more than once
-2     discontn  no       DISCONTINUOUS_SIMILARITY    sequence      3     3  not all hits are in the same order in the sequence and the homology model
-3     ambgntrp  no       N_RICH_REGION_NOT_REPLACED  sequence      4     3  N-rich region of unexpected length not replaced
-#---  --------  -------  --------------------------  --------  -----  ----  -----------
-4     indf3pst  yes      INDEFINITE_ANNOTATION_END    feature      1     1  protein-based alignment does not extend close enough to nucleotide-based alignment 3' endpoint
+1     indfclas  no       INDEFINITE_CLASSIFICATION   sequence      3     3  low score difference between best overall model and second best model (not in best model's subgroup)
+2     extrant5  no       EXTRA_SEQUENCE_START        sequence      1     1  extra sequence detected 5' of expected sequence start
+3     extrant3  no       EXTRA_SEQUENCE_END          sequence      2     2  extra sequence detected 3' of expected sequence end
+4     dupregin  no       DUPLICATE_REGIONS           sequence     73     3  similarity to a model region occurs more than once
+5     discontn  no       DISCONTINUOUS_SIMILARITY    sequence      3     3  not all hits are in the same order in the sequence and the homology model
+6     ambgntrp  no       N_RICH_REGION_NOT_REPLACED  sequence      4     3  N-rich region of unexpected length not replaced
 #---  --------  -------  --------------------------  --------  -----  ----  -----------
 ```
 And finally a list of the output files created:
@@ -242,46 +314,64 @@ And finally a list of the output files created:
 # list of alerts in the feature tables saved in:                  my3.vadr.alt.list
 # fasta file with passing sequences saved in:                     my3.vadr.pass.fa
 # fasta file with failing sequences saved in:                     my3.vadr.fail.fa
-# per-sequence tabular annotation summary file saved in:          my3.vadr.sqa
 # per-sequence tabular classification summary file saved in:      my3.vadr.sqc
+# per-model tabular summary file saved in:                        my3.vadr.mdl
+# per-sequence tabular annotation summary file saved in:          my3.vadr.sqa
 # per-feature tabular summary file saved in:                      my3.vadr.ftr
 # per-model-segment tabular summary file saved in:                my3.vadr.sgm
 # per-alert tabular summary file saved in:                        my3.vadr.alt
 # alert count tabular summary file saved in:                      my3.vadr.alc
-# per-model tabular summary file saved in:                        my3.vadr.mdl
 # alignment doctoring tabular summary file saved in:              my3.vadr.dcr
 # seed alignment summary file (-s) saved in:                      my3.vadr.sda
 # replaced stretches of Ns summary file (-r) saved in:            my3.vadr.rpn
 #
 # All output files created in directory ./my3/
 #
-# Elapsed time:  00:00:49.90
+# Elapsed time:  00:00:51.20
 #                hh:mm:ss
 # 
 [ok]
 ```
 
 Note that all the output files will be in the newly created `my3` directory.
-The `Summary of classified sequences` listed that two sequences passed and one failed.
-The file `my3.vadr.pass.list`, lists the two sequences that passed:
+The `Summary of classified sequences` listed that all three sequences
+were classified to the clade IIb model `NC_063383` and that all three passed.
+The file `my3.vadr.pass.list`, lists the three sequences that passed:
 ```
+ON803440.1
 ON853669.1
 ON843168.1
 ```
-and `my3.vadr.fail.list` lists the sequence that failed:
-```
-ON803440.1
-```
+and `my3.vadr.fail.list` is empty because no sequences failed.
 
 Also, FASTA-formatted sequence files for each the passing and failing
-sequences are `my3.vadr.pass.fa` and `my3.vadr.fail.fa`.
+sequences are `my3.vadr.pass.fa` and `my3.vadr.fail.fa` (here
+`my3.vadr.fail.fa` is empty).
 
-For the two sequences that passed, the annotation is available in the
-output `my3.vadr.pass.tbl` file and for the two sequences that failed the
-annotation is in the `my3.vadr.fail.tbl` file.
+The `Summary of reported alerts` lists six types of alerts, none of
+which cause a sequence to fail:
 
-Here is the output for the first sequence in the `my3.vadr.pass.tbl` 
-file: (with the middle of the table for each sequence removed for
+* `indfclas` (INDEFINITE_CLASSIFICATION) was reported for all three
+  sequences, because the score difference between the best model
+  (`NC_063383`, clade IIb) and the second-best model (`PV993193`,
+  clade IIa) was about 0.02 bits per nucleotide, below the default
+  threshold of 0.03 (`--indefclass`).
+* `extrant5` and `extrant3` (EXTRA_SEQUENCE_START and
+  EXTRA_SEQUENCE_END) report 5 or 11 extra nucleotides beyond the
+  ends of the `NC_063383` reference sequence.
+* `dupregin` and `discontn` are expected because of the repeated
+  sequence in MPXV genomes and do not cause failure because of the
+  `--alt_pass discontn,dupregin` option.
+* `ambgntrp` (N_RICH_REGION_NOT_REPLACED) reports N-rich regions that the
+  `-r` option did not replace with expected nucleotides.
+
+For the three sequences that passed, the annotation is available in the
+output `my3.vadr.pass.tbl` file. Sequences that fail would have their
+annotation in the `my3.vadr.fail.tbl` file, followed by a list of
+the ERRORs that caused them to fail (here `my3.vadr.fail.tbl` is empty).
+
+Here is the output for the second sequence in the `my3.vadr.pass.tbl` 
+file: (with the middle of the table removed for
 brevity)
 
 ```
@@ -304,74 +394,40 @@ brevity)
 
 ...snip...
 
-191058	192371	CDS
+190988	192301	gene
+			gene	OPG015
+190988	192301	CDS
 			product	Ankyrin repeat protein (39)
-			protein_id	ON843168.1-like_176
-192607	194373	gene
+			protein_id	ON853669.1_176
+192537	194303	gene
 			gene	OPG003
-192607	194373	CDS
+192537	194303	CDS
 			product	Ankyrin repeat protein (25)
-			protein_id	ON843168.1-like_177
-194463	195512	gene
+			protein_id	ON853669.1_177
+194393	195442	gene
 			gene	OPG002
-194463	195512	CDS
+194393	195442	CDS
 			product	Crm-B secreted TNF-alpha-receptor-like protein
-			protein_id	ON843168.1-like_178
-195639	196379	gene
+			protein_id	ON853669.1_178
+195569	196309	gene
 			gene	OPG001
-195639	196379	CDS
+195569	196309	CDS
 			product	Chemokine binding protein
-			protein_id	ON843168.1-like_179
-```
-
-And the sequence in the `my3.vadr.fail.tbl` (with the middle removed for brevity):
-```
->Feature ON803440.1
-1572	832	gene
-			gene	OPG001
-1572	832	CDS
-			product	Chemokine binding protein
-			protein_id	ON803440.1_1
-2748	1699	gene
-			gene	OPG002
-2748	1699	CDS
-			product	Crm-B secreted TNF-alpha-receptor-like protein
-			protein_id	ON803440.1_2
-4604	2838	gene
-			gene	OPG003
-4604	2838	CDS
-			product	Ankyrin repeat protein (25)
-			protein_id	ON803440.1_3
-
-...snip...
-192596	194362	CDS
-			product	Ankyrin repeat protein (25)
-			protein_id	ON803440.1_177
-194452	195501	gene
-			gene	OPG002
-194452	195501	CDS
-			product	Crm-B secreted TNF-alpha-receptor-like protein
-			protein_id	ON803440.1_178
-195628	196368	gene
-			gene	OPG001
-195628	196368	CDS
-			product	Chemokine binding protein
-			protein_id	ON803440.1_179
-
-Additional note(s) to submitter:
-ERROR: INDEFINITE_ANNOTATION_END: (CDS:CPXV166 protein) protein-based alignment does not extend close enough to nucleotide-based alignment 3' endpoint [30>8, valid stop codon in nucleotide-based prediction]; seq-coords:140165..140194:+; mdl-coords:140205..140205:+; mdl:NC_063383;
+			protein_id	ON853669.1_179
 ```
 
 Feature table format is described at https://www.ncbi.nlm.nih.gov/WebSub/html/help/feature-table.html.
 
-Note that the end of the `fail.tbl` file lists ERRORs for
-`ON803440.1`. In this case, the 3' end of the CPXV166 protein is not
-as similar as expected with the NC_063383 RefSeq protein.  This
-doesn't mean that there is a problem with a sequence, just that this
-is one possible difference with the RefSeq that **might** indicate a
-problem. It also might represent normal sequence divergence in the
-virus. Many of the VADR ERRORs are meant to highlight potential
-problems for manual review or regions of interest to the user. 
+In earlier versions of this example, which used VADR 1.5 and the
+1.4.2-1 MPXV models, `ON803440.1` failed because of an
+INDEFINITE_ANNOTATION_END (`indf3pst`) ERROR in the CPXV166 protein
+CDS (OPG159). With VADR 1.7.3 and the 1.7-2 models it passes. In
+general, a VADR ERROR doesn't mean that there is a problem with a
+sequence, just that there is a difference from the reference that
+**might** indicate a problem. It also might represent normal sequence
+divergence in the virus. Many of the VADR ERRORs are meant to
+highlight potential problems for manual review or regions of interest
+to the user.
 
 The annotation information is also available in other files with
 different formats, such as the `my3/my3.vadr.ftr` file, which may be
@@ -405,20 +461,23 @@ explained in the table below. More information can be found
 
 |option|explanation|
 |------|-----------|
+|`--nomisc` | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
 |`--split` | split input file into chunks of about 300Kb and run each chunk separately (300Kb can be changed to `<n>` by adding option `--nkb <n>`| 
 |`--cpu 4` | for input sequence files > 300Kb, run multi-threaded by parallelizing across up to 4 CPU workers (4 can be changed to `<n1>` with `--cpu <n1>`), requires `--split`|
-|`--glsearch` | use the glsearch program from the FASTA package for the alignment stage, required for MPXV annotation |
-|`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment, required for MPXV annotation |
 |`-r`| turn on the replace-N strategy: replace stretches of Ns with expected nucleotides, where possible |
+|`--glsearch` | use the glsearch program from the FASTA package for the alignment stage, required for MPXV annotation |
 |`--minimap2` | use the minimap2 program to derive seeds and use them instead of blastn-based seeds if they are longer |
-|`--nomisc` | specify that features for failing sequences not be changed to misc_features in the output .tbl file |
-| `--mkey mpxv` | use the model files with prefix `mpxv` in the directory from `--mdir` |
+|`-s`| turn on the seed acceleration heuristic: use the max length ungapped region from blastn to seed the alignment, required for MPXV annotation |
 |`--r_lowsimok` | do not report LOW_SIMILARITY* errors due to N-rich regions |
-|`--r_lowsimxl 2000` | for `--r_lowsimok`, LOW_SIMILARITY* errors will not be reported only for low similarity regions of at most 2000nt |
-|`--r_lowsimxd 100` | for `--r_lowsimok`, LOW_SIMILARITY* errors will not be reported only for low similarity regions in which the difference in expected length compared to the model RefSeq is at most 100nt |
-| `--alt_pass discont,dupregin` | specify that discontn and dupregion alerts that occur due to repetitive regions, which are common in MPXV sequences, do NOT cause a sequence to fail |
-| `--s_overhang 150` | specify that the number of nucleotides overlap between the seed and flanking regions aligned with glsearch be 150 nt |
-| `--mdir /usr/local/vadr-models-mpxv-1.4.2-1` | specify that the models to use are in directory /usr/local/vadr-models-mpxv-1.4.2-1 |
+|`--r_lowsimxd 100` | for `--r_lowsimok`, LOW_SIMILARITY* errors will not be reported only for low similarity regions in which the difference in expected length compared to the model reference is at most 100nt (default: 200nt) |
+|`--r_lowsimxl 5000` | for `--r_lowsimok`, LOW_SIMILARITY* errors will not be reported only for low similarity regions of at most 5000nt (5000 is the default; it is listed explicitly) |
+| `--alt_pass discontn,dupregin` | specify that discontn and dupregin alerts that occur due to repetitive regions, which are common in MPXV sequences, do NOT cause a sequence to fail |
+| `--s_overhang 1000` | for `-s`, set the length of the flanking sequence (overhang) on each side of the seed region that is realigned with glsearch to 1000 nt (default: 100 nt). On MPXV genomes this prevents most UNJOINABLE_SUBSEQ_ALIGNMENTS (unjoinbl) failures and avoids very slow alignments, and it is the main reason annotation is faster than with the previous recommended options |
+| `--lowsim5seq 30` | only report LOW_SIMILARITY_START (lowsim5s) alerts for low similarity regions at the 5' end of a sequence that are at least 30 nt long (default: 15 nt) |
+| `--lowsim3seq 30` | only report LOW_SIMILARITY_END (lowsim3s) alerts for low similarity regions at the 3' end of a sequence that are at least 30 nt long (default: 15 nt) |
+| `--xnumali 20` | keep at most 20 alignments per query in the blastx output used for protein validation. 20 is the default in VADR 1.7.3, so this option has no effect with that version. It is included so that later VADR versions with a different default do not report spurious hits to the genes that are duplicated in the inverted terminal repeats |
+| `--mkey mpxv` | use the model files with prefix `mpxv` in the directory from `--mdir` |
+| `--mdir /usr/local/vadr-models-mpxv-1.7-2` | specify that the models to use are in directory /usr/local/vadr-models-mpxv-1.7-2 |
 
 The `-r` option is also used for SARS-CoV-2 annotation with VADR, for more information on the option in that context, see
 this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--r-option)
