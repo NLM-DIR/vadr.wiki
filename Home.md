@@ -6,7 +6,8 @@ sequence submissions to GenBank.
 Use the sidebar to navigate. This wiki covers:
 
 * **Annotation guides** — how to run VADR for SARS-CoV-2, influenza, mpox virus,
-  RSV and Zika virus.
+  RSV, Zika virus and
+  ebolaviruses.
 * **GenBank processing versions** — which VADR version, models and command-line
   options GenBank has used, and when, for the viruses it processes
   automatically.

@@ -14,7 +14,7 @@
 
 **GenBank is not currently using VADR to
 automatically process Zika sequence submissions like it does for
-[SARS-CoV-2](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)**.
+[SARS-CoV-2](https://github.com/NLM-DIR/vadr/wiki/Coronavirus-annotation)**.
 GenBank Zika sequence submissions are still all manually reviewed, but
 curators may use VADR as part of that review, running `v-annotate.pl` on the
 command line with options like those below.
@@ -22,7 +22,7 @@ command line with options like those below.
 Steps for using VADR for Zika annotation:
 
 1. Download and install VADR **v1.7.1 or later**, following the instructions on this
-   [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
+   [page](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md).
    **v1.7.1 is the first version that works with the Zika models**; earlier versions
    cannot parse the model info file at all.
 
@@ -119,13 +119,13 @@ required R2DT templates (`zika-linear`, `zika-circular`) under `r2dt-templates/`
 `vadr-install.sh` installs them so that `--draw_r2dt` works without any manual step.
 
 Add `--draw_r2dt` to the command above to produce the drawings. See
-[r2dt-drawing.md](https://github.com/ncbi/vadr/blob/master/documentation/r2dt-drawing.md)
-and [r2dt-templates.md](https://github.com/ncbi/vadr/blob/master/documentation/r2dt-templates.md)
+[r2dt-drawing.md](https://github.com/NLM-DIR/vadr/blob/master/documentation/r2dt-drawing.md)
+and [r2dt-templates.md](https://github.com/NLM-DIR/vadr/blob/master/documentation/r2dt-templates.md)
 for details.
 
 ---
 ## <a name="docs"></a>Additional VADR documentation
 
-* [VADR README](https://github.com/ncbi/vadr/blob/master/README.md)
-* [Alert and error message documentation](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md)
-* [`v-annotate.pl` documentation](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md)
+* [VADR README](https://github.com/NLM-DIR/vadr/blob/master/README.md)
+* [Alert and error message documentation](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md)
+* [`v-annotate.pl` documentation](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md)

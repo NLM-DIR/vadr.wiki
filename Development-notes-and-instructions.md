@@ -16,13 +16,13 @@
 # **Installation instructions for users** <a name="install-user"> </a>
 
 The file
-[vadr-install.sh](https://github.com/ncbi/vadr/blob/develop/vadr-install.sh)
+[vadr-install.sh](https://github.com/NLM-DIR/vadr/blob/develop/vadr-install.sh)
 is an executable shell script that will install VADR and its
 dependencies and then output important instructions for updating your
 environment variables so you can run the vadr scripts.
 
 More detailed instructions can be found in VADR's
-[install.md](https://github.com/ncbi/vadr/blob/develop/documentation/install.md)
+[install.md](https://github.com/NLM-DIR/vadr/blob/develop/documentation/install.md)
 
 ---
 # **Installation instructions for developers** <a name="install-dev"> </a>
@@ -46,7 +46,12 @@ VADR depends on several other repositories at github:
 
 Further, Bio-Easel, infernal and hmmer also depend on [easel](https://github.com/EddyRivasLab/easel).
 
-vadr also requires NCBI BLAST version 2.12.0+.
+vadr also requires NCBI BLAST version 2.17.0+ (the version
+`vadr-install.sh` installs), and the FASTA and minimap2 packages. The
+simplest way to get all of these, and the model libraries, is to run
+`vadr-install.sh` (see the [installation
+instructions](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md)).
+The steps below instead set up development clones of each repository.
 
 To clone a vadr repository for the first time, and get it set up *for
 development* follow the steps below. 
@@ -56,7 +61,7 @@ in. Below, you will define the $VADRINSTALLDIR environment variable to this
 directory. That directory is referred to as !PATH-TO-VADR-INSTALL-DIR! below:
 ```bash
    $ cd !PATH-TO-VADR-INSTALL-DIR!
-   $ git clone https://github.com/ncbi/vadr.git
+   $ git clone https://github.com/NLM-DIR/vadr.git
    $ git clone https://github.com/nawrockie/sequip.git
    $ git clone https://github.com/nawrockie/Bio-Easel.git
    $ (cd Bio-Easel; mkdir src; cd src; git clone https://github.com/EddyRivasLab/easel.git easel)
@@ -82,45 +87,45 @@ can skip this step to build the stable master branches.
    $ (cd infernal/hmmer; git checkout develop;)
 ```
 
-You'll also want to download the BLAST-2.12.0+ distribution with
+You'll also want to download the BLAST-2.17.0+ distribution with
 pre-compiled binaries either for Linux:
 ```bash
-   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.12.0/ncbi-blast-2.12.0+-x64-linux.tar.gz
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-x64-linux.tar.gz
 ``` 
 or for Mac/OSX:
 ```bash
-   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.12.0/ncbi-blast-2.12.0+-x64-macosx.tar.gz
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-x64-macosx.tar.gz
 ```
 
 And then unpack it:
 ```bash
    $ tar xfz blast.tar.gz
    $ rm blast.tar.gz
-   $ mv ncbi-blast-2.12.0+ ncbi-blast
+   $ mv ncbi-blast-2.17.0+ ncbi-blast
 ```
 
 And you'll want to download the VADR virus libraries:
 ```bash
-   $ curl -k -L -o vadr-models-flavi-1.2-1.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flaviviridae/1.2-1/vadr-models-flavi-1.2-1.tar.gz
-   $ tar xfz vadr-models-flavi-1.2-1.tar.gz
-   $ rm vadr-models-flavi-1.2-1.tar.gz
-   $ curl -k -L -o vadr-models-calici-1.2-1.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/caliciviridae/1.2-1/vadr-models-calici-1.2-1.tar.gz
-   $ tar xfz vadr-models-calici-1.2-1.tar.gz
-   $ rm vadr-models-calici-1.2-1.tar.gz
+   $ curl -k -L -o vadr-models-flavi-1.7-3.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flaviviridae/1.7-3/vadr-models-flavi-1.7-3.tar.gz
+   $ tar xfz vadr-models-flavi-1.7-3.tar.gz
+   $ rm vadr-models-flavi-1.7-3.tar.gz
+   $ curl -k -L -o vadr-models-calici-1.7-2.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/caliciviridae/1.7-2/vadr-models-calici-1.7-2.tar.gz
+   $ tar xfz vadr-models-calici-1.7-2.tar.gz
+   $ rm vadr-models-calici-1.7-2.tar.gz
 ```
 
 And optionally, the VADR cox1 models:
 ```bash
-   $ curl -k -L -o vadr-models-cox1-1.2-1.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/1.2-1/vadr-models-cox1-1.2-1.tar.gz
-   $ tar xfz vadr-models-cox1-1.2-1.tar.gz
-   $ rm vadr-models-cox1-1.2-1.tar.gz
+   $ curl -k -L -o vadr-models-cox1-1.2-2.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/cox1/1.2-2/vadr-models-cox1-1.2-2.tar.gz
+   $ tar xfz vadr-models-cox1-1.2-2.tar.gz
+   $ rm vadr-models-cox1-1.2-2.tar.gz
 ```
 
 And optionally, the VADR SARS-CoV-2 models:
 ```bash
-   $ curl -k -L -o vadr-models-sarscov2-1.3-2.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.3-2/vadr-models-sarscov2-1.3-2.tar.gz
-   $ tar xfz vadr-models-sarscov2-1.3-2.tar.gz
-   $ rm vadr-models-sarscov2-1.3-2.tar.gz
+   $ curl -k -L -o vadr-models-sarscov2-1.6.3-1.tar.gz https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/sarscov2/1.6.3-1/vadr-models-sarscov2-1.6.3-1.tar.gz
+   $ tar xfz vadr-models-sarscov2-1.6.3-1.tar.gz
+   $ rm vadr-models-sarscov2-1.6.3-1.tar.gz
 ```
 
 ## **steps for building** <a name="build"> </a>
@@ -347,7 +352,7 @@ When you're finished merge the vadr release branch as follows:
       # complete: the sequip and Bio-Easel vadr-1.7.2 tags had never been created, and
       # nothing noticed. It takes under a minute.
    $ cd /tmp && rm -rf relcheck && mkdir relcheck && cd relcheck
-   $ wget https://raw.githubusercontent.com/ncbi/vadr/vadr-0.2/vadr-install.sh
+   $ wget https://raw.githubusercontent.com/NLM-DIR/vadr/vadr-0.2/vadr-install.sh
    $ sh ./vadr-install.sh linux --dry-run | grep '^FETCH ' | awk '{print $2}' \
        | while read u; do c=`curl -sILo /dev/null -w '%{http_code}' "$u"`; \
            [ "$c" = 200 ] || echo "FAIL $c $u"; done

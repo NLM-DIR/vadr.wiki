@@ -24,29 +24,34 @@ annotation. Testing of VADR for RSV is still ongoing and these recommendations a
 
 **GenBank is not currently using VADR to
 automatically process RSV sequence submissions like it does for
-[SARS-CoV-2](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)**.
+[SARS-CoV-2](https://github.com/NLM-DIR/vadr/wiki/Coronavirus-annotation)**.
 GenBank RSV sequence submissions are still all manually reviewed,
-but indexers typically use VADR as part of their analysis, using the command-line options listed
+but curators typically use VADR as part of their analysis, using the command-line options listed
 in step 4 below.
 
 Steps for using VADR for RSV annotation:
 
 1. Download and install the latest version of VADR (v1.5.1 or later), following the
-   instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
-   Alternatively, you can use the StaPH-B VADR 1.5.1 (or later)
-   docker image created by Curtis Kapsak (docker image names:
-   `staphb/vadr:1.5.1` and `staphb/vadr:latest`), available on 
+   instructions on this [page](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md).
+   Alternatively, you can use one of the StaPH-B VADR
+   docker images created by Curtis Kapsak (docker image name:
+   `staphb/vadr`), available on
    [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
-   [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
-   [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.5.1).
+   [quay](https://quay.io/repository/staphb/vadr?tab=tags). The
+   [README files for the docker images are here](https://github.com/StaPH-B/docker-builds/tree/master/build-files/vadr).
+   Use an image with VADR 1.5.1 or later.
  
-2. Download the latest RSV VADR models (version 1.7-1, gzipped
+2. The `vadr-install.sh` script installs the current RSV VADR models
+   (version 1.7-1 for VADR 1.8) in the directory
+   `$VADRINSTALLDIR/vadr-models-rsv`. If you installed VADR that way,
+   use that directory as `<rsv-models-dir-path>` in step 4. Otherwise,
+   download the latest RSV VADR models (version 1.7-1, gzipped
    tarball) from
    [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/1.7-1/vadr-models-rsv-1.7-1.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
-   directory name created (`<rsv-models-dir-path>`) for step 3.
-   (If you are using the docker image you can skip this step as the
-   RSV VADR models are included.)
+   directory name created (`<rsv-models-dir-path>`) for step 4.
+   (If you are using a docker image that includes the
+   RSV VADR models, you can skip this step.)
 
 3. <a name="trim">Remove terminal ambiguous nucleotides from your
    input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
@@ -94,9 +99,10 @@ RSV sequences from GenBank using the above command and options.
 The fasta file of those three sequences can be downloaded
 [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/pretrim.rsv.3.fa).
 
-(A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
+(A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the RSV model directory is in `/usr/local/vadr-models-rsv-1.7-1`
+For this example, VADR 1.8 is installed in `/usr/local/vadr-install-1.8`,
+the RSV model directory is in `/usr/local/vadr-models-rsv-1.7-1`
 and the `pretrim.rsv.3.fa` sequence file is in the current directory. We will create a new file
 `rsv.3.fa` with trimmed sequences in the next step. 
 
@@ -121,15 +127,15 @@ The options used are explained [further below](#exampleoptions).
 When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
 # v-annotate.pl :: classify and annotate sequences using a model library
-# VADR 1.5.1 (Feb 2023)
+# VADR 1.8 (Dec 2026)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Fri Feb 10 12:25:31 2023
-# $VADRBIOEASELDIR:  /home/nawrocki/vadr-install-dir/Bio-Easel
-# $VADRBLASTDIR:     /home/nawrocki/vadr-install-dir/ncbi-blast/bin
-# $VADREASELDIR:     /home/nawrocki/vadr-install-dir/infernal/binaries
-# $VADRINFERNALDIR:  /home/nawrocki/vadr-install-dir/infernal/binaries
-# $VADRMODELDIR:     /home/nawrocki/vadr-install-dir/vadr-models-calici
-# $VADRSCRIPTSDIR:   /home/nawrocki/vadr-install-dir/vadr
+# date:              Wed Dec  9 19:23:56 2026
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.8/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.8/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.8/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.8/infernal/binaries
+# $VADRMODELDIR:     /usr/local/vadr-install-1.8/vadr-models-calici
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.8/vadr
 #
 # sequence file:                                                                  rsv.3.fa
 # output directory:                                                               my3
@@ -145,11 +151,11 @@ When you execute the above command, you should see output similar to the followi
 Next, `v-annotate.pl` will output information as it proceeds through different steps of the analysis:
 ```
 # Validating input                                                                                          ... done. [    0.1 seconds]
-# Splitting sequence file into chunks to run independently in parallel on 4 processors                      ... done. [    0.4 seconds]
+# Splitting sequence file into chunks to run independently in parallel on 4 processors                      ... done. [    0.1 seconds]
 # Executing 3 scripts in parallel on 4 processors to process 3 partition(s) of all 3 sequence(s)            ... 
-#	   3 of    3 jobs finished (0.1 minutes spent waiting)
-# done. [   64.9 seconds]
-# Merging and finalizing output                                                                             ... done. [    0.8 seconds]
+#	   3 of    3 jobs finished (0.0 minutes spent waiting)
+# done. [   66.1 seconds]
+# Merging and finalizing output                                                                             ... done. [    0.2 seconds]
 ```
 
 With the `--split --cpu 4` options, the input fasta script is split up
@@ -173,17 +179,17 @@ The `v-annotate.pl` output then includes a summary of the classification of sequ
 #
 # Summary of reported alerts:
 #
-#     alert     causes   short                              per    num   num  long
-#idx  code      failure  description                       type  cases  seqs  description
-#---  --------  -------  -----------------------------  -------  -----  ----  -----------
-1     ambgnt3f  no       AMBIGUITY_AT_FEATURE_END       feature      1     1  final nucleotide of non-CDS feature is an ambiguous nucleotide
-2     ambgnt3c  no       AMBIGUITY_AT_CDS_END           feature      1     1  final nucleotide of CDS is an ambiguous nucleotide
-#---  --------  -------  -----------------------------  -------  -----  ----  -----------
-3     unexleng  yes      UNEXPECTED_LENGTH              feature      1     1  length of complete coding (CDS or mat_peptide) feature is not a multiple of 3
-4     cdsstopn  yes      CDS_HAS_STOP_CODON             feature      1     1  in-frame stop codon exists 5' of stop position predicted by homology to reference
-5     fsthicft  yes      POSSIBLE_FRAMESHIFT_HIGH_CONF  feature      1     1  high confidence possible frameshift in CDS (frame not restored before end)
-6     indf5pst  yes      INDEFINITE_ANNOTATION_START    feature      1     1  protein-based alignment does not extend close enough to nucleotide-based alignment 5' endpoint
-#---  --------  -------  -----------------------------  -------  -----  ----  -----------
+#     alert     causes   short                              per    num   num  non-   seqs   seqs  long
+#idx  code      failure  description                       type  cases  seqs  fatal  fail  alone  description
+#---  --------  -------  -----------------------------  -------  -----  ----  -----  ----  -----  -----------
+1     ambgnt3f  no       AMBIGUITY_AT_FEATURE_END       feature      1     1  all       0      0  final nucleotide of non-CDS feature is an ambiguous nucleotide
+2     ambgnt3c  no       AMBIGUITY_AT_CDS_END           feature      1     1  all       0      0  final nucleotide of CDS is an ambiguous nucleotide
+#---  --------  -------  -----------------------------  -------  -----  ----  -----  ----  -----  -----------
+3     unexleng  yes      UNEXPECTED_LENGTH              feature      1     1  -         1      0  length of complete coding (CDS or mat_peptide) feature is not a multiple of 3
+4     cdsstopn  yes      CDS_HAS_STOP_CODON             feature      1     1  -         1      0  in-frame stop codon exists 5' of stop position predicted by homology to reference
+5     fsthicft  yes      POSSIBLE_FRAMESHIFT_HIGH_CONF  feature      1     1  -         1      0  high confidence possible frameshift in CDS (frame not restored before end)
+6     indf5pst  yes      INDEFINITE_ANNOTATION_START    feature      1     1  -         1      0  protein-based alignment does not extend close enough to nucleotide-based alignment 5' endpoint
+#---  --------  -------  -----------------------------  -------  -----  ----  -----  ----  -----  -----------
 ```
 And finally a list of the output files created:
 ```
@@ -198,19 +204,20 @@ And finally a list of the output files created:
 # list of alerts in the feature tables saved in:                  my3.vadr.alt.list
 # fasta file with passing sequences saved in:                     my3.vadr.pass.fa
 # fasta file with failing sequences saved in:                     my3.vadr.fail.fa
-# per-sequence tabular annotation summary file saved in:          my3.vadr.sqa
 # per-sequence tabular classification summary file saved in:      my3.vadr.sqc
+# per-model tabular summary file saved in:                        my3.vadr.mdl
+# per-sequence tabular annotation summary file saved in:          my3.vadr.sqa
 # per-feature tabular summary file saved in:                      my3.vadr.ftr
+# per-CDS protein validation hit tabular summary file saved in:   my3.vadr.fcd
 # per-model-segment tabular summary file saved in:                my3.vadr.sgm
 # per-alert tabular summary file saved in:                        my3.vadr.alt
 # alert count tabular summary file saved in:                      my3.vadr.alc
-# per-model tabular summary file saved in:                        my3.vadr.mdl
 # alignment doctoring tabular summary file saved in:              my3.vadr.dcr
 # replaced stretches of Ns summary file (-r) saved in:            my3.vadr.rpn
 #
 # All output files created in directory ./my3/
 #
-# Elapsed time:  00:01:06.44
+# Elapsed time:  00:01:06.45
 #                hh:mm:ss
 # 
 [ok]
@@ -232,7 +239,7 @@ Also, FASTA-formatted sequence files for each the passing and failing
 sequences are `my3.vadr.pass.fa` and `my3.vadr.fail.fa`.
 
 For the two sequences that passed, the annotation is available in the
-output `my3.vadr.pass.tbl` file and for the two sequences that failed the
+output `my3.vadr.pass.tbl` file and for the sequence that failed the
 annotation is in the `my3.vadr.fail.tbl` file.
 
 Here is the output for the first sequence in the `my3.vadr.pass.tbl` 
@@ -312,7 +319,7 @@ And the sequence in the `my3.vadr.fail.tbl` (with the middle removed for brevity
 
 Additional note(s) to submitter:
 ERROR: CDS_HAS_STOP_CODON: (CDS:RNA-dependent RNA polymerase) in-frame stop codon exists 5' of stop position predicted by homology to reference [TGA, shifted S:4649,M:4649]; seq-coords:10403..10405:+; mdl-coords:10407..10409:+; mdl:KY654518;
-ERROR: POSSIBLE_FRAMESHIFT_HIGH_CONF: (CDS:RNA-dependent RNA polymerase) high confidence possible frameshift in CDS (frame not restored before end) [cause:delete,S:10384,M:10388(1); frame:1(3); length:1827:(4670); shifted_avgpp:0.974; exp_avgpp:0.968;]; seq-coords:10385..15054:+; mdl-coords:10388..15058:+; mdl:KY654518;
+ERROR: POSSIBLE_FRAMESHIFT_HIGH_CONF: (CDS:RNA-dependent RNA polymerase) high confidence possible frameshift in CDS (frame not restored before end) [cause:delete,S:10384,M:10388(1); frame:1(3); length:1827:(4670); shifted_avgpp:0.974; exp_avgpp:0.968; annotated_frame:1;]; seq-coords:10385..15054:+; mdl-coords:10388..15058:+; mdl:KY654518;
 ERROR: INDEFINITE_ANNOTATION_START: (CDS:RNA-dependent RNA polymerase) protein-based alignment does not extend close enough to nucleotide-based alignment 5' endpoint [1826>5]; seq-coords:8558..10383:+; mdl-coords:8561..8561:+; mdl:KY654518;
 ERROR: UNEXPECTED_LENGTH: (CDS:RNA-dependent RNA polymerase) length of complete coding (CDS or mat_peptide) feature is not a multiple of 3 [6497]; seq-coords:8558..15054:+; mdl-coords:8561..15058:+; mdl:KY654518;
 ```
@@ -339,10 +346,10 @@ easier to parse for some applications.
 For examples of alerts/errors and more information on how to interpret the
 VADR output related to those alerts in the output feature tables, `.alt.list`
 file and the GenBank submission portal detailed error report `.tsv`
-files, see [this vadr documentation page](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md).
+files, see [this vadr documentation page](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md).
 
 See the vadr [README documentation
-section](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-)
+section](https://github.com/NLM-DIR/vadr/blob/master/README.md#vadr-documentation-)
 for more information on how to interpret VADR results and output,
 including information on file formats. 
 
@@ -352,12 +359,12 @@ You can find information on two papers on VADR ([below](#reference)).
 
 The options used in the above command are the recommended set of
 options for RSV annotation.  These options are currently used by
-GenBank indexers when they run VADR for validating and annotating
+GenBank curators when they run VADR for validating and annotating
 incoming RSV sequence submissions. (All submissions are currently
 manually reviewed, no automated processing/approval using VADR is in
 place for RSV sequences at this time.)  The options are each briefly
 explained in the table below. More information can be found
-[here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
+[here](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
 
 
 |option|explanation|
@@ -370,7 +377,7 @@ explained in the table below. More information can be found
 | `--mdir /usr/local/vadr-models-rsv-1.7-1` | specify that the models to use are in directory /usr/local/vadr-models-rsv-1.7-1 |
 
 The `-r` option is also used for SARS-CoV-2 annotation with VADR, for more information on the option in that context, see
-this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--r-option)
+this [page](https://github.com/NLM-DIR/vadr/wiki/Coronavirus-annotation#the--r-option)
 
 ---
 ## <a name="rsvmodel"></a>RSV VADR model library
@@ -397,7 +404,7 @@ v-build.pl MZ516105 MZ516105
 The files in the two output directories `KY654518` and `MZ516105` were
 then combined to make a model 'library' for RSV (consisting of two
 models) as explained
-[here](https://github.com/ncbi/vadr/blob/master/documentation/build.md#building-a-vadr-model-library)
+[here](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#building-a-vadr-model-library)
 with the exception that `rsv` was used as the root for naming the
 library files instead of `my.vadr`. 
 
@@ -630,7 +637,7 @@ cat KY*hmm MZ*hmm > rsv.hmm
 ## <a name="tutorial"></a>Link to related RSV model building tutorial
 
 A [tutorial based on building an RSV model
-library](#https://github.com/ncbi/vadr/blob/master/documentation/advbuild.md#top)
+library](#https://github.com/NLM-DIR/vadr/blob/master/documentation/advbuild.md#top)
 is included in the VADR documentation. That tutorial includes a long
 discussion of how to build a model library and includes a procedure
 similar to the one taken to build the RSV `vadr-models-rsv-1.7-1`
@@ -640,39 +647,39 @@ model set.
 
 ## <a name="docs"> Additional VADR documentation
 
-* [VADR README](https://github.com/ncbi/vadr/blob/master/README.md#top)
-* [VADR installation instructions](https://github.com/ncbi/vadr/blob/master/documentation/install.md#top)
-  * [Installation using `vadr-install.sh`](https://github.com/ncbi/vadr/blob/master/documentation/install.md#install)
-  * [Setting environment variables](https://github.com/ncbi/vadr/blob/master/documentation/install.md#environment)
-  * [Verifying successful installation](https://github.com/ncbi/vadr/blob/master/documentation/install.md#tests)
-  * [Further information](https://github.com/ncbi/vadr/blob/master/documentation/install.md#further)
-* [`v-build.pl` example usage and command-line options](https://github.com/ncbi/vadr/blob/master/documentation/build.md#top)
-  * [`v-build.pl` example usage](https://github.com/ncbi/vadr/blob/master/documentation/build.md#exampleusage)
-  * [`v-build.pl` command-line options](https://github.com/ncbi/vadr/blob/master/documentation/build.md#options)
-  * [Building a VADR model library](https://github.com/ncbi/vadr/blob/master/documentation/build.md#library)
-  * [How the VADR 1.0 model library was constructed](https://github.com/ncbi/vadr/blob/master/documentation/build.md#1.0library)
-* [`v-annotate.pl` example usage, command-line options and alert information](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#top)
-  * [`v-annotate.pl` example usage](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#exampleusage)
-  * [`v-annotate.pl` command-line options](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#options)
-  * [Basic Information on `v-annotate.pl` alerts](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#alerts)
-  * [Additional information on `v-annotate.pl` alerts](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#alerts2)
-* [***Advanced tutorial: building an RSV model library***](https://github.com/ncbi/vadr/blob/master/documentation/advbuild.md#top)
-* [Explanations and examples of `v-annotate.pl` detailed alert and error messages](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#top)
-  * [Output fields with detailed alert and error messages](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#files)
-  * [Explanation of sequence and model coordinate fields in `.alt` files](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#coords)
-  * [`toy50` toy model used in examples of alert messages](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#toy)
-  * [Examples of different alert types and corresponding `.alt` output](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#examples)
-  * [Posterior probability annotation in VADR output Stockholm alignments](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#pp)
-* [VADR output file formats](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#top)
-  * [VADR output files created by all VADR scripts](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#generic)
-  * [`v-build.pl` output files](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#build)
-  * [`v-annotate.pl` output files](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#annotate)
-  * [VADR `coords` coordinate string format](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#coords)
-  * [VADR sequence naming conventions](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#seqnames)
-* [Available VADR model files (github wiki)](https://github.com/ncbi/vadr/wiki/Available-VADR-model-files)
-* [SARS-CoV-2 annotation (github wiki)](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)
-* [Rfam-based structural annotation of a viral genome sequence for use with VADR (github wiki)](https://github.com/ncbi/vadr/wiki/Rfam-based-structural-annotation-of-a-viral-genome-sequence)
-* [Development notes and instructions (github wiki)](https://github.com/ncbi/vadr/wiki/Development-notes-and-instructions)
+* [VADR README](https://github.com/NLM-DIR/vadr/blob/master/README.md#top)
+* [VADR installation instructions](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#top)
+  * [Installation using `vadr-install.sh`](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#install)
+  * [Setting environment variables](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#environment)
+  * [Verifying successful installation](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#tests)
+  * [Further information](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#further)
+* [`v-build.pl` example usage and command-line options](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#top)
+  * [`v-build.pl` example usage](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#exampleusage)
+  * [`v-build.pl` command-line options](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#options)
+  * [Building a VADR model library](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#library)
+  * [How the VADR 1.0 model library was constructed](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#1.0library)
+* [`v-annotate.pl` example usage, command-line options and alert information](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#top)
+  * [`v-annotate.pl` example usage](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#exampleusage)
+  * [`v-annotate.pl` command-line options](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#options)
+  * [Basic Information on `v-annotate.pl` alerts](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#alerts)
+  * [Additional information on `v-annotate.pl` alerts](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#alerts2)
+* [***Advanced tutorial: building an RSV model library***](https://github.com/NLM-DIR/vadr/blob/master/documentation/advbuild.md#top)
+* [Explanations and examples of `v-annotate.pl` detailed alert and error messages](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#top)
+  * [Output fields with detailed alert and error messages](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#files)
+  * [Explanation of sequence and model coordinate fields in `.alt` files](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#coords)
+  * [`toy50` toy model used in examples of alert messages](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#toy)
+  * [Examples of different alert types and corresponding `.alt` output](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#examples)
+  * [Posterior probability annotation in VADR output Stockholm alignments](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#pp)
+* [VADR output file formats](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#top)
+  * [VADR output files created by all VADR scripts](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#generic)
+  * [`v-build.pl` output files](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#build)
+  * [`v-annotate.pl` output files](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#annotate)
+  * [VADR `coords` coordinate string format](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#coords)
+  * [VADR sequence naming conventions](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#seqnames)
+* [Available VADR model files (github wiki)](https://github.com/NLM-DIR/vadr/wiki/Available-VADR-model-files)
+* [SARS-CoV-2 annotation (github wiki)](https://github.com/NLM-DIR/vadr/wiki/Coronavirus-annotation)
+* [Rfam-based structural annotation of a viral genome sequence for use with VADR (github wiki)](https://github.com/NLM-DIR/vadr/wiki/Rfam-based-structural-annotation-of-a-viral-genome-sequence)
+* [Development notes and instructions (github wiki)](https://github.com/NLM-DIR/vadr/wiki/Development-notes-and-instructions)
 
 ---
 

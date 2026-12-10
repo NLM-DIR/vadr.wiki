@@ -13,19 +13,19 @@ from the row above, the cell reads *no change*.
 
 |date            | vadr version | models version | command-line options | notes |
 |----------------|--------------|----------------|----------------------|-------|
-|Jun 22, 2020    | ***[1.1](https://github.com/ncbi/vadr/tree/vadr-1.1)*** | ***[1.1-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/1.1-1/)*** | `--group Norovirus` | | <a name="noro-build230"></a>
-|Jul 28, 2020    | ***[1.1.1](https://github.com/ncbi/vadr/tree/vadr-1.1.1)*** | 1.1-1 | no change | | <a name="noro-build275"></a>
-|Dec 3,  2020    | ***[1.1.2](https://github.com/ncbi/vadr/tree/vadr-1.1.2)*** | 1.1-1 | ***`--group Norovirus --nomisc --noprotid`*** | | <a name="noro-build307"></a>
-|Feb 19, 2021    | ***[1.1.3](https://github.com/ncbi/vadr/tree/vadr-1.1.3)*** | 1.1-1 | no change | | <a name="noro-build351"></a>
-|Apr 13, 2021    | ***[1.2](https://github.com/ncbi/vadr/tree/vadr-1.2)*** | ***[calici-1.2-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/caliciviridae/1.2-1/)*** | no change | | <a name="noro-build393"></a>
-|Aug 5,  2021    | ***[1.3](https://github.com/ncbi/vadr/tree/vadr-1.3)*** | calici-1.2-1 | ***`--split --cpu 1 --group Norovirus --nomisc --noprotid`*** | | <a name="noro-build454"></a>
-|Dec 23, 2021    | ***[1.4](https://github.com/ncbi/vadr/tree/vadr-1.4)*** | calici-1.2-1 | no change | | <a name="noro-build520"></a>
-|Jan 11, 2022    | ***[1.4.1](https://github.com/ncbi/vadr/tree/vadr-1.4.1)*** | calici-1.2-1 | no change | | <a name="noro-build526"></a>
-|Jul 11, 2022    | ***[1.4.2](https://github.com/ncbi/vadr/tree/vadr-1.4.2)*** | calici-1.2-1 | no change | | <a name="noro-build561"></a>
-|May 15, 2024    | ***[1.6.3](https://github.com/ncbi/vadr/tree/vadr-1.6.3)*** | calici-1.2-1 | ***adds `-r`*** | | <a name="noro-build651"></a>
-|March 12, 2026  | ***[1.7](https://github.com/ncbi/vadr/tree/vadr-1.7)*** | calici-1.2-1 | no change | | <a name="noro-build688"></a>
+|Jun 22, 2020    | ***[1.1](https://github.com/NLM-DIR/vadr/tree/vadr-1.1)*** | ***[1.1-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/1.1-1/)*** | `--group Norovirus` | | <a name="noro-build230"></a>
+|Jul 28, 2020    | ***[1.1.1](https://github.com/NLM-DIR/vadr/tree/vadr-1.1.1)*** | 1.1-1 | no change | | <a name="noro-build275"></a>
+|Dec 3,  2020    | ***[1.1.2](https://github.com/NLM-DIR/vadr/tree/vadr-1.1.2)*** | 1.1-1 | ***`--group Norovirus --nomisc --noprotid`*** | | <a name="noro-build307"></a>
+|Feb 19, 2021    | ***[1.1.3](https://github.com/NLM-DIR/vadr/tree/vadr-1.1.3)*** | 1.1-1 | no change | | <a name="noro-build351"></a>
+|Apr 13, 2021    | ***[1.2](https://github.com/NLM-DIR/vadr/tree/vadr-1.2)*** | ***[calici-1.2-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/caliciviridae/1.2-1/)*** | no change | | <a name="noro-build393"></a>
+|Aug 5,  2021    | ***[1.3](https://github.com/NLM-DIR/vadr/tree/vadr-1.3)*** | calici-1.2-1 | ***`--split --cpu 1 --group Norovirus --nomisc --noprotid`*** | | <a name="noro-build454"></a>
+|Dec 23, 2021    | ***[1.4](https://github.com/NLM-DIR/vadr/tree/vadr-1.4)*** | calici-1.2-1 | no change | | <a name="noro-build520"></a>
+|Jan 11, 2022    | ***[1.4.1](https://github.com/NLM-DIR/vadr/tree/vadr-1.4.1)*** | calici-1.2-1 | no change | | <a name="noro-build526"></a>
+|Jul 11, 2022    | ***[1.4.2](https://github.com/NLM-DIR/vadr/tree/vadr-1.4.2)*** | calici-1.2-1 | no change | | <a name="noro-build561"></a>
+|May 15, 2024    | ***[1.6.3](https://github.com/NLM-DIR/vadr/tree/vadr-1.6.3)*** | calici-1.2-1 | ***adds `-r`*** | | <a name="noro-build651"></a>
+|March 12, 2026  | ***[1.7](https://github.com/NLM-DIR/vadr/tree/vadr-1.7)*** | calici-1.2-1 | no change | | <a name="noro-build688"></a>
 |Sep 3, 2026     | 1.7 | ***[calici-1.7-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/caliciviridae/1.7-2/)*** | no change | | <a name="noro-build697"></a>
-|Oct 8, 2026     | ***[1.7.3](https://github.com/ncbi/vadr/tree/vadr-1.7.3)*** | calici-1.7-2 | no change | | <a name="noro-build709"></a>
+|Oct 8, 2026     | ***[1.7.3](https://github.com/NLM-DIR/vadr/tree/vadr-1.7.3)*** | calici-1.7-2 | no change | | <a name="noro-build709"></a>
 
 ### Dengue
 

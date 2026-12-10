@@ -22,8 +22,8 @@ annotation. Testing of VADR for flu is still ongoing and these recommendations a
 
 **As of September 3, 2026, GenBank uses VADR to automatically process flu
 sequence submissions**, as it does for
-[SARS-CoV-2](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation),
-[norovirus and dengue virus](https://github.com/ncbi/vadr/wiki/Norovirus-dengue-and-COX1-version-history). Flu submissions were previously validated
+[SARS-CoV-2](https://github.com/NLM-DIR/vadr/wiki/Coronavirus-annotation),
+[norovirus and dengue virus](https://github.com/NLM-DIR/vadr/wiki/Norovirus-dengue-and-COX1-version-history). Flu submissions were previously validated
 and annotated using the [FLAN annotation
 tool](https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/); a comparison of the
 two found that VADR and FLAN give identical results on most flu sequences
@@ -33,22 +33,27 @@ The VADR version and models used for submission processing are listed in the
 
 Steps for using VADR for flu annotation:
 
-1. Download and install the latest version of VADR (v1.6.3 or later), following the
-   instructions on this [page](https://github.com/ncbi/vadr/blob/master/documentation/install.md).
-   Alternatively, you can use the StaPH-B VADR 1.6.3
-   docker image created by Curtis Kapsak (docker image names:
-   `staphb/vadr:1.6.3` and `staphb/vadr:latest`), available on 
+1. Download and install the latest version of VADR (v1.7 or later), following the
+   instructions on this [page](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md).
+   Alternatively, you can use one of the StaPH-B VADR
+   docker images created by Curtis Kapsak (docker image name:
+   `staphb/vadr`), available on
    [dockerhub](https://hub.docker.com/r/staphb/vadr/tags) and
-   [quay](https://quay.io/repository/staphb/vadr?tab=tags). A brief
-   [README for the docker image is here](https://github.com/StaPH-B/docker-builds/tree/master/vadr/1.6.3).
+   [quay](https://quay.io/repository/staphb/vadr?tab=tags). The
+   [README files for the docker images are here](https://github.com/StaPH-B/docker-builds/tree/master/build-files/vadr).
+   Use an image with VADR 1.7 or later.
  
-2. Download the latest flu VADR models (version 1.7-1 gzipped
+2. The `vadr-install.sh` script installs the current flu VADR models
+   (version 1.7-2 for VADR 1.8) in the directory
+   `$VADRINSTALLDIR/vadr-models-flu`. If you installed VADR that way,
+   use that directory as `<flu-models-dir-path>` in step 4. Otherwise,
+   download the latest flu VADR models (version 1.7-2 gzipped
    tarball) from
-   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-1/vadr-models-flu-1.7-1.tar.gz),
+   [here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-2/vadr-models-flu-1.7-2.tar.gz),
    unpack them (e.g. `tar xfz <tarball.gz>`). Note the path to the
-   directory name created (`<flu-models-dir-path>`) for step 3.
-   (If you are using the docker image you can skip this step as the
-   flu VADR models are included.)
+   directory name created (`<flu-models-dir-path>`) for step 4.
+   (If you are using a docker image that includes the
+   flu VADR models, you can skip this step.)
 
 3. <a name="trim"> Remove terminal ambiguous nucleotides from your
    input fasta sequence file using the `fasta-trim-terminal-ambigs.pl`
@@ -83,14 +88,15 @@ v-annotate.pl --split --cpu 4 -r --atgonly --xnocomp --nomisc --forcegene --alt_
 ## <a name="example">Example annotation of flu sequences
 
 This section shows output from an example `v-annotate.pl` annotation of three
-flu sequences GenBank using the above command and options.
+flu sequences from GenBank using the above command and options.
 
 The fasta file of those three sequences can be downloaded
-[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/rsv/pretrim.rsv.3.fa).
+[here](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/pretrim.flu.3.fa).
 
-(A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
+(A similar example for norovirus sequences, which may contain more details on certain aspects, is [here](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#v-annotatepl-example-usage-).)
 
-For this example, the flu model directory is in `/usr/local/vadr-models-flu-1.7-1`
+For this example, VADR 1.8 is installed in `/usr/local/vadr-install-1.8`,
+the flu model directory is in `/usr/local/vadr-models-flu-1.7-2`
 and the `pretrim.flu.3.fa` sequence file is in the current directory. We will create a new file
 `flu.3.fa` with trimmed sequences in the next step. 
 
@@ -107,7 +113,7 @@ right to see full command), which will create a new directory called
 `my3` into which VADR output files will be written.
 
 ```
-v-annotate.pl --split --cpu 8 -r --atgonly --xnocomp --nomisc --forcegene --alt_fail extrant5,extrant3 --mkey flu --mdir /usr/local/vadr-models-flu-1.7-1 flu.3.fa my3
+v-annotate.pl --split --cpu 8 -r --atgonly --xnocomp --nomisc --forcegene --alt_fail extrant5,extrant3 --mkey flu --mdir /usr/local/vadr-models-flu-1.7-2 flu.3.fa my3
 ```
 
 The options used are explained [further below](#exampleoptions).
@@ -115,38 +121,39 @@ The options used are explained [further below](#exampleoptions).
 When you execute the above command, you should see output similar to the following block that lists relevant environment variable values, and input arguments and options:
 ```
 # v-annotate.pl :: classify and annotate sequences using a model library
-# VADR 1.6.3 (Dec 2023)
+# VADR 1.8 (Dec 2026)
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# date:              Wed Dec 20 11:31:39 2023
-# $VADRBIOEASELDIR:  /home/nawrocki/vadr-install-1.6.3/Bio-Easel
-# $VADRBLASTDIR:     /home/nawrocki/vadr-install-1.6.3/ncbi-blast/bin
-# $VADREASELDIR:     /home/nawrocki/vadr-install-1.6.3/infernal/binaries
-# $VADRINFERNALDIR:  /home/nawrocki/vadr-install-1.6.3/infernal/binaries
-# $VADRMODELDIR:     /home/nawrocki/vadr-install-1.6.3/vadr-models-calici
-# $VADRSCRIPTSDIR:   /home/nawrocki/vadr-install-1.6.3/vadr
+# date:              Wed Dec  9 19:23:49 2026
+# $VADRBIOEASELDIR:  /usr/local/vadr-install-1.8/Bio-Easel
+# $VADRBLASTDIR:     /usr/local/vadr-install-1.8/ncbi-blast/bin
+# $VADREASELDIR:     /usr/local/vadr-install-1.8/infernal/binaries
+# $VADRINFERNALDIR:  /usr/local/vadr-install-1.8/infernal/binaries
+# $VADRMODELDIR:     /usr/local/vadr-install-1.8/vadr-models-calici
+# $VADRSCRIPTSDIR:   /usr/local/vadr-install-1.8/vadr
 #
-# sequence file:                                                                  flu.3.fa
-# output directory:                                                               my3
-# only consider ATG a valid start codon:                                          yes [--atgonly]
-# specify that alert codes in <s> cause FAILure:                                  extrant5,extrant3 [--alt_fail]
-# .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':  flu [--mkey]
-# model files are in directory <s>, not in $VADRMODELDIR:                         /usr/local/vadr-models-flu-1.7-1 [--mdir]
-# in feature table for failed seqs, never change feature type to misc_feature:    yes [--nomisc]
-# turn off composition-based for blastx statistics with -comp_based_stats 0:      yes [--xnocomp]
-# replace stretches of Ns with expected nts, where possible:                      yes [-r]
-# split input file into chunks, run each chunk separately:                        yes [--split]
-# parallelize across <n> CPU workers (requires --split or --glsearch):            8 [--cpu]
+# sequence file:                                                                      flu.3.fa
+# output directory:                                                                   my3
+# only consider ATG a valid start codon:                                              yes [--atgonly]
+# specify that alert codes in <s> cause FAILure:                                      extrant5,extrant3 [--alt_fail]
+# .cm, .minfo, blastn .fa files in $VADRMODELDIR start with key <s>, not 'vadr':      flu [--mkey]
+# model files are in directory <s>, not in $VADRMODELDIR:                             /usr/local/vadr-models-flu-1.7-2 [--mdir]
+# in feature table for failed seqs, never change feature type to misc_feature:        yes [--nomisc]
+# in feature table, add 'gene' qualifiers in model info file to CDS and mat_peptide:  yes [--forcegene]
+# turn off composition-based for blastx statistics with -comp_based_stats 0:          yes [--xnocomp]
+# replace stretches of Ns with expected nts, where possible:                          yes [-r]
+# split input file into chunks, run each chunk separately:                            yes [--split]
+# parallelize across <n> CPU workers (requires --split or --glsearch):                8 [--cpu]
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ```
 
 Next, `v-annotate.pl` will output information as it proceeds through different steps of the analysis:
 ```
-# Validating input                                                                                          ... done. [    0.4 seconds]
-# Splitting sequence file into chunks to run independently in parallel on 8 processors                      ... done. [    0.5 seconds]
+# Validating input                                                                                          ... done. [    0.2 seconds]
+# Splitting sequence file into chunks to run independently in parallel on 8 processors                      ... done. [    0.1 seconds]
 # Executing 3 scripts in parallel on 8 processors to process 3 partition(s) of all 3 sequence(s)            ... 
-#	   3 of    3 jobs finished (0.1 minutes spent waiting)
-# done. [   10.1 seconds]
-# Merging and finalizing output                                                                             ... done. [    0.9 seconds]
+#	   3 of    3 jobs finished (0.0 minutes spent waiting)
+# done. [    5.3 seconds]
+# Merging and finalizing output                                                                             ... done. [    0.1 seconds]
 ```
 
 With the `--split --cpu 8` options, the input fasta script is split up
@@ -161,22 +168,22 @@ The `v-annotate.pl` output then includes a summary of the classification of sequ
 #                                      num   num   num
 #idx  model      group      subgroup  seqs  pass  fail
 #---  ---------  ---------  --------  ----  ----  ----
-1     AY191501   fluB-seg6  -            1     0     1
+1     AY191501   fluB-seg6  -            1     1     0
 2     CY005979   fluA-seg4  H13          1     1     0
 3     NC_036618  fluD-seg4  -            1     1     0
 #---  ---------  ---------  --------  ----  ----  ----
--     *all*      -          -            3     2     1
+-     *all*      -          -            3     3     0
 -     *none*     -          -            0     0     0
 #---  ---------  ---------  --------  ----  ----  ----
 #
 # Summary of reported alerts:
 #
-#     alert     causes   short                   per    num   num  long
-#idx  code      failure  description            type  cases  seqs  description
-#---  --------  -------  ------------------  -------  -----  ----  -----------
-1     cdsstopn  yes*     CDS_HAS_STOP_CODON  feature      1     1  in-frame stop codon exists 5' of stop position predicted by homology to reference
-2     cdsstopp  yes*     CDS_HAS_STOP_CODON  feature      1     1  stop codon in protein-based alignment
-#---  --------  -------  ------------------  -------  -----  ----  -----------
+#     alert     causes   short                   per    num   num  non-   seqs   seqs  long
+#idx  code      failure  description            type  cases  seqs  fatal  fail  alone  description
+#---  --------  -------  ------------------  -------  -----  ----  -----  ----  -----  -----------
+1     cdsstopn  yes      CDS_HAS_STOP_CODON  feature      1     1  mnf:1     0      0  in-frame stop codon exists 5' of stop position predicted by homology to reference
+2     cdsstopp  yes      CDS_HAS_STOP_CODON  feature      1     1  mnf:1     0      0  stop codon in protein-based alignment
+#---  --------  -------  ------------------  -------  -----  ----  -----  ----  -----  -----------
 ```
 And finally a list of the output files created:
 ```
@@ -191,45 +198,45 @@ And finally a list of the output files created:
 # list of alerts in the feature tables saved in:                  my3.vadr.alt.list
 # fasta file with passing sequences saved in:                     my3.vadr.pass.fa
 # fasta file with failing sequences saved in:                     my3.vadr.fail.fa
-# per-sequence tabular annotation summary file saved in:          my3.vadr.sqa
 # per-sequence tabular classification summary file saved in:      my3.vadr.sqc
+# per-model tabular summary file saved in:                        my3.vadr.mdl
+# per-sequence tabular annotation summary file saved in:          my3.vadr.sqa
 # per-feature tabular summary file saved in:                      my3.vadr.ftr
+# per-CDS protein validation hit tabular summary file saved in:   my3.vadr.fcd
 # per-model-segment tabular summary file saved in:                my3.vadr.sgm
 # per-alert tabular summary file saved in:                        my3.vadr.alt
 # alert count tabular summary file saved in:                      my3.vadr.alc
-# per-model tabular summary file saved in:                        my3.vadr.mdl
 # alignment doctoring tabular summary file saved in:              my3.vadr.dcr
 # replaced stretches of Ns summary file (-r) saved in:            my3.vadr.rpn
 #
 # All output files created in directory ./my3/
 #
-# Elapsed time:  00:00:12.12
+# Elapsed time:  00:00:05.77
 #                hh:mm:ss
 # 
 [ok]
 ```
 
 Note that all the output files will be in the newly created `my3` directory.
-The `Summary of classified sequences` listed that two sequences passed and one failed.
-The file `my3.vadr.pass.list`, lists the two sequences that passed:
+The `Summary of classified sequences` listed that all three sequences passed.
+The file `my3.vadr.pass.list` lists the three sequences that passed:
 ```
 MF147925.1
+MH606682.1
 ON166841.1
 ```
-and `my3.vadr.fail.list` lists the sequence that failed:
-```
-MH606682.1
-```
+and `my3.vadr.fail.list` is empty because no sequences failed.
 
 Also, FASTA-formatted sequence files for each the passing and failing
-sequences are `my3.vadr.pass.fa` and `my3.vadr.fail.fa`.
+sequences are `my3.vadr.pass.fa` and `my3.vadr.fail.fa` (here
+`my3.vadr.fail.fa` is empty).
 
-For the two sequences that passed, the annotation is available in the
-output `my3.vadr.pass.tbl` file and for the two sequences that failed the
-annotation is in the `my3.vadr.fail.tbl` file.
+For the three sequences that passed, the annotation is available in the
+output `my3.vadr.pass.tbl` file. Sequences that fail would have their
+annotation in the `my3.vadr.fail.tbl` file, followed by a list of
+the ERRORs that caused them to fail (here `my3.vadr.fail.tbl` is empty).
 
-Here is the output for the first sequence in the `my3.vadr.pass.tbl` 
-file:
+Here is the `my3.vadr.pass.tbl` file:
 
 ```
 >Feature MF147925.1
@@ -237,56 +244,79 @@ file:
 			gene	HA
 42	1739	CDS
 			product	hemagglutinin
+			gene	HA
 			function	receptor binding and fusion protein
 			protein_id	MF147925.1_1
 42	95	sig_peptide
+			gene	HA
 			protein_id	MF147925.1_1
 96	1067	mat_peptide
 			product	HA1
+			gene	HA
 			protein_id	MF147925.1_1
 1068	1736	mat_peptide
 			product	HA2
+			gene	HA
 			protein_id	MF147925.1_1
+>Feature MH606682.1
+35	337	gene
+			gene	NB
+35	337	misc_feature
+			note	similar to NB protein
+42	1442	gene
+			gene	NA
+42	1442	CDS
+			product	neuraminidase
+			gene	NA
+			protein_id	MH606682.1_1
 >Feature ON166841.1
 <1	1936	gene
 			gene	HEF
 <1	1936	CDS
 			product	hemagglutinin-esterase precursor
+			gene	HEF
 			codon_start	2
 			protein_id	ON166841.1_1
 ```
 
-And the sequence in the `my3.vadr.fail.tbl`:
-```
->Feature MH606682.1
-35	337	gene
-			gene	NB
-35	337	CDS
-			product	NB protein
-			protein_id	MH606682.1_1
-42	1442	gene
-			gene	NA
-42	1442	CDS
-			product	neuraminidase
-			protein_id	MH606682.1_2
-
-Additional note(s) to submitter:
-ERROR: CDS_HAS_STOP_CODON: (CDS:NB protein) in-frame stop codon exists 5' of stop position predicted by homology to reference [TGA, shifted S:108,M:108]; seq-coords:227..229:+; mdl-coords:239..241:+; mdl:AY191501;
-ERROR: CDS_HAS_STOP_CODON: (CDS:NB protein) stop codon in protein-based alignment [-]; seq-coords:227..229:+; mdl-coords:239..241:+; mdl:AY191501;
-```
-
 Feature table format is described at https://www.ncbi.nlm.nih.gov/WebSub/html/help/feature-table.html.
 
-Note that the end of the `fail.tbl` file lists ERRORs for
-`MH606682.1`. In this case, the NB protein coding region has a stop
-codon 108 nucleotides earlier than expected.  To investigate issues
-like these further, it can be helpful to add the `--keep` option to
-`v-annotate.pl` which results in additional output files being
-created, including alignment files.
+Because of the `--forcegene` option, each CDS, sig_peptide and
+mat_peptide feature includes a `gene` qualifier.
 
-`ERROR` lines such as this are meant to highlight potential problems
-for manual review or regions of interest to the user, but they do not
-necessarily mean that there is a problem with the sequence.
+The `Summary of reported alerts` lists two alerts, `cdsstopn` and
+`cdsstopp` (both CDS_HAS_STOP_CODON), which are fatal alerts (`causes
+failure` is `yes`), but the `non-fatal` column (`mnf:1`) and the
+`seqs fail` column (`0`) show that in this example neither alert caused
+a sequence to fail. The `my3.vadr.alt` file shows that both alerts are
+for the NB protein CDS of `MH606682.1` and that neither is fatal (`no`
+in the `fail` column) (scroll to the right to see the full lines):
+
+```
+#      seq                   ftr   ftr         ftr  alert           alert                      seq  seq         mdl  mdl  alert 
+#idx   name        model     type  name        idx  code      fail  description             coords  len      coords  len  detail
+#----  ----------  --------  ----  ----------  ---  --------  ----  ------------------  ----------  ---  ----------  ---  ------
+# 
+2.1.1  MH606682.1  AY191501  CDS   NB_protein    2  cdsstopn  no    CDS_HAS_STOP_CODON  227..229:+    3  239..241:+    3  in-frame stop codon exists 5' of stop position predicted by homology to reference [TGA, shifted S:108,M:108]
+2.1.2  MH606682.1  AY191501  CDS   NB_protein    2  cdsstopp  no    CDS_HAS_STOP_CODON  227..229:+    3  239..241:+    3  stop codon in protein-based alignment [-]
+```
+
+The NB protein coding region has a stop codon 108 nucleotides
+earlier than expected. In the flu models, the influenza B segment 6
+NB gene and CDS (from model `AY191501`) are non-essential features
+(`misc_not_failure:"1"` in the `flu.minfo` file; see
+[here](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#mnf)),
+so instead of causing `MH606682.1` to fail, these alerts cause the NB
+CDS to be annotated as a `misc_feature` with the note `similar to NB
+protein` in the `pass.tbl` file above. (With versions of the flu
+models before 1.6.3-2, `MH606682.1` failed because of these two
+alerts.) To investigate issues like these further, it can be helpful
+to add the `--keep` option to `v-annotate.pl` which results in
+additional output files being created, including alignment files.
+
+A VADR alert or ERROR doesn't necessarily mean that there is a
+problem with a sequence. Many are meant to highlight potential
+problems for manual review or regions of interest to the user.
 
 The annotation information is also available in other files with
 different formats, such as the `my3/my3.vadr.ftr` file, which may be
@@ -297,10 +327,10 @@ easier to parse for some applications.
 For examples of alerts/errors and more information on how to interpret the
 VADR output related to those alerts in the output feature tables, `.alt.list`
 file and the GenBank submission portal detailed error report `.tsv`
-files, see [this vadr documentation page](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md).
+files, see [this vadr documentation page](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md).
 
 See the vadr [README documentation
-section](https://github.com/ncbi/vadr/blob/master/README.md#vadr-documentation-)
+section](https://github.com/NLM-DIR/vadr/blob/master/README.md#vadr-documentation-)
 for more information on how to interpret VADR results and output,
 including information on file formats. 
 
@@ -311,7 +341,7 @@ You can find information on two papers on VADR ([below](#reference)).
 The options used in the above command are the recommended set of
 options for flu annotation. The options are each briefly
 explained in the table below. More information can be found
-[here](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
+[here](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#v-annotatepl-command-line-options),
 
 
 |option|explanation|
@@ -323,18 +353,19 @@ explained in the table below. More information can be found
 |`--xnocomp` | turn off composition-based stats for blastx, which seems to increase the length of flu blastx alignments in some cases |
 |`--nomisc` | specify that features for failing sequences not be changed to `misc_feature`s in the output .tbl file |
 |`--alt_fail extrant5,extrant3` | specify that `extrant5` and `extrant3` alerts which are reported when one or more additional nucleotides compared with the reference is detected at the 5' or 3' ends, cause a sequence to fail |
+|`--forcegene` | in the feature table, add `gene` qualifiers from the model info file to CDS and mat_peptide features, which are normally omitted |
 | `--mkey flu` | use the model files with prefix `flu` in the directory from `--mdir` |
-| `--mdir /usr/local/vadr-models-flu-1.7-1` | specify that the models to use are in directory /usr/local/vadr-models-flu-1.7-1 |
+| `--mdir /usr/local/vadr-models-flu-1.7-2` | specify that the models to use are in directory /usr/local/vadr-models-flu-1.7-2 |
 
 The `-r` option is also used for SARS-CoV-2 annotation with VADR, for more information on the option in that context, see
-this [page](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#the--r-option)
+this [page](https://github.com/NLM-DIR/vadr/wiki/Coronavirus-annotation#the--r-option)
 
 ---
 ## <a name="flumodel"></a>Influenza VADR model library
 
-As of February 23, 2026, the VADR model library for flu annotation
- ([`vadr-models-flu-1.7-1` model
-file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-1/vadr-models-flu-1.7-1.tar.gz))
+As of October 8, 2026, the VADR model library for flu annotation
+ ([`vadr-models-flu-1.7-2` model
+file](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-2/vadr-models-flu-1.7-2.tar.gz))
 includes 70 flu models covering influenza A, B, C and D types.
 For each type/segment/subtype, the table below lists the accessions the models are derived from (70 total accessions) and the gene and CDS product names for each.
 
@@ -408,11 +439,11 @@ For many years prior to September 2026, influenza sequence
 submissions to GenBank were automatically processed by
 [FLAN](https://www.ncbi.nlm.nih.gov/genomes/FLU/annotation/) (FLu
 ANotation tool), with reference [below](#reference). The VADR flu
-models (v1.7-1) were derived from the FLAN reference sequences with
+models (v1.7-2) were derived from the FLAN reference sequences with
 some changes and additions to improve VADR performance. There is more
 information on this in the `00NOTES.txt` and
 `mapping-flan-to-genbank/00NOTES.txt` files included in the
-`vadr-models-flu-1.7-1.tar.gz` gzipped tarball. [Calhoun *et al.*,
+`vadr-models-flu-1.7-2.tar.gz` gzipped tarball. [Calhoun *et al.*,
 Database 2024](https://doi.org/10.1093/database/baae091) describes how the
 VADR flu models were created based on FLAN, and compares flu annotation
 results using the two tools.
@@ -434,39 +465,39 @@ build those models. These alignments were used as input the the
 
 ## <a name="docs"> Additional VADR documentation
 
-* [VADR README](https://github.com/ncbi/vadr/blob/master/README.md#top)
-* [VADR installation instructions](https://github.com/ncbi/vadr/blob/master/documentation/install.md#top)
-  * [Installation using `vadr-install.sh`](https://github.com/ncbi/vadr/blob/master/documentation/install.md#install)
-  * [Setting environment variables](https://github.com/ncbi/vadr/blob/master/documentation/install.md#environment)
-  * [Verifying successful installation](https://github.com/ncbi/vadr/blob/master/documentation/install.md#tests)
-  * [Further information](https://github.com/ncbi/vadr/blob/master/documentation/install.md#further)
-* [`v-build.pl` example usage and command-line options](https://github.com/ncbi/vadr/blob/master/documentation/build.md#top)
-  * [`v-build.pl` example usage](https://github.com/ncbi/vadr/blob/master/documentation/build.md#exampleusage)
-  * [`v-build.pl` command-line options](https://github.com/ncbi/vadr/blob/master/documentation/build.md#options)
-  * [Building a VADR model library](https://github.com/ncbi/vadr/blob/master/documentation/build.md#library)
-  * [How the VADR 1.0 model library was constructed](https://github.com/ncbi/vadr/blob/master/documentation/build.md#1.0library)
-* [`v-annotate.pl` example usage, command-line options and alert information](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#top)
-  * [`v-annotate.pl` example usage](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#exampleusage)
-  * [`v-annotate.pl` command-line options](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#options)
-  * [Basic Information on `v-annotate.pl` alerts](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#alerts)
-  * [Additional information on `v-annotate.pl` alerts](https://github.com/ncbi/vadr/blob/master/documentation/annotate.md#alerts2)
-* [***Advanced tutorial: building an RSV model library***](https://github.com/ncbi/vadr/blob/master/documentation/advbuild.md#top)
-* [Explanations and examples of `v-annotate.pl` detailed alert and error messages](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#top)
-  * [Output fields with detailed alert and error messages](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#files)
-  * [Explanation of sequence and model coordinate fields in `.alt` files](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#coords)
-  * [`toy50` toy model used in examples of alert messages](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#toy)
-  * [Examples of different alert types and corresponding `.alt` output](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#examples)
-  * [Posterior probability annotation in VADR output Stockholm alignments](https://github.com/ncbi/vadr/blob/master/documentation/alerts.md#pp)
-* [VADR output file formats](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#top)
-  * [VADR output files created by all VADR scripts](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#generic)
-  * [`v-build.pl` output files](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#build)
-  * [`v-annotate.pl` output files](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#annotate)
-  * [VADR `coords` coordinate string format](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#coords)
-  * [VADR sequence naming conventions](https://github.com/ncbi/vadr/blob/master/documentation/formats.md#seqnames)
-* [Available VADR model files (github wiki)](https://github.com/ncbi/vadr/wiki/Available-VADR-model-files)
-* [SARS-CoV-2 annotation (github wiki)](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation)
-* [Rfam-based structural annotation of a viral genome sequence for use with VADR (github wiki)](https://github.com/ncbi/vadr/wiki/Rfam-based-structural-annotation-of-a-viral-genome-sequence)
-* [Development notes and instructions (github wiki)](https://github.com/ncbi/vadr/wiki/Development-notes-and-instructions)
+* [VADR README](https://github.com/NLM-DIR/vadr/blob/master/README.md#top)
+* [VADR installation instructions](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#top)
+  * [Installation using `vadr-install.sh`](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#install)
+  * [Setting environment variables](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#environment)
+  * [Verifying successful installation](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#tests)
+  * [Further information](https://github.com/NLM-DIR/vadr/blob/master/documentation/install.md#further)
+* [`v-build.pl` example usage and command-line options](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#top)
+  * [`v-build.pl` example usage](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#exampleusage)
+  * [`v-build.pl` command-line options](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#options)
+  * [Building a VADR model library](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#library)
+  * [How the VADR 1.0 model library was constructed](https://github.com/NLM-DIR/vadr/blob/master/documentation/build.md#1.0library)
+* [`v-annotate.pl` example usage, command-line options and alert information](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#top)
+  * [`v-annotate.pl` example usage](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#exampleusage)
+  * [`v-annotate.pl` command-line options](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#options)
+  * [Basic Information on `v-annotate.pl` alerts](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#alerts)
+  * [Additional information on `v-annotate.pl` alerts](https://github.com/NLM-DIR/vadr/blob/master/documentation/annotate.md#alerts2)
+* [***Advanced tutorial: building an RSV model library***](https://github.com/NLM-DIR/vadr/blob/master/documentation/advbuild.md#top)
+* [Explanations and examples of `v-annotate.pl` detailed alert and error messages](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#top)
+  * [Output fields with detailed alert and error messages](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#files)
+  * [Explanation of sequence and model coordinate fields in `.alt` files](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#coords)
+  * [`toy50` toy model used in examples of alert messages](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#toy)
+  * [Examples of different alert types and corresponding `.alt` output](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#examples)
+  * [Posterior probability annotation in VADR output Stockholm alignments](https://github.com/NLM-DIR/vadr/blob/master/documentation/alerts.md#pp)
+* [VADR output file formats](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#top)
+  * [VADR output files created by all VADR scripts](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#generic)
+  * [`v-build.pl` output files](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#build)
+  * [`v-annotate.pl` output files](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#annotate)
+  * [VADR `coords` coordinate string format](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#coords)
+  * [VADR sequence naming conventions](https://github.com/NLM-DIR/vadr/blob/master/documentation/formats.md#seqnames)
+* [Available VADR model files (github wiki)](https://github.com/NLM-DIR/vadr/wiki/Available-VADR-model-files)
+* [SARS-CoV-2 annotation (github wiki)](https://github.com/NLM-DIR/vadr/wiki/Coronavirus-annotation)
+* [Rfam-based structural annotation of a viral genome sequence for use with VADR (github wiki)](https://github.com/NLM-DIR/vadr/wiki/Rfam-based-structural-annotation-of-a-viral-genome-sequence)
+* [Development notes and instructions (github wiki)](https://github.com/NLM-DIR/vadr/wiki/Development-notes-and-instructions)
 
 ---
 
@@ -477,13 +508,13 @@ build those models. These alignments were used as input the the
 Dates are **deployment dates** -- when the build became live for GenBank
 submission processing -- which are not always the date the build was made.
 Version histories for the other viruses GenBank processes automatically are
-[here](https://github.com/ncbi/vadr/wiki/Coronavirus-annotation#versions)
-(SARS-CoV-2) and [here](https://github.com/ncbi/vadr/wiki/Norovirus-dengue-and-COX1-version-history) (norovirus, dengue, COX1).
+[here](https://github.com/NLM-DIR/vadr/wiki/Coronavirus-annotation#versions)
+(SARS-CoV-2) and [here](https://github.com/NLM-DIR/vadr/wiki/Norovirus-dengue-and-COX1-version-history) (norovirus, dengue, COX1).
 
 |date            | vadr version | models version | command-line options | models | notes |
 |----------------|--------------|----------------|----------------------|--------|-------|
-|Sep 3, 2026     | ***[1.7](https://github.com/ncbi/vadr/tree/vadr-1.7)*** | ***[1.7-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-1/)*** | `--split --cpu 4 -r --mkey flu --atgonly --alt_fail extrant5,extrant3 --xnocomp --nomisc --forcegene` | 48 fluA, 8 fluB, 7 fluC, 7 fluD | first version; GenBank begins automated VADR processing of flu submissions | <a name="build697"></a>
-|Oct 8, 2026     | ***[1.7.3](https://github.com/ncbi/vadr/tree/vadr-1.7.3)*** | ***[1.7-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-2/)*** | unchanged | 48 fluA, 8 fluB, 7 fluC, 7 fluD | adds a protein to the fluA segment 6 (N2 neuraminidase) blastx library, fixing false-positive *indf3pst* alerts on a rare C-terminal NA tail variant | <a name="build709"></a>
+|Sep 3, 2026     | ***[1.7](https://github.com/NLM-DIR/vadr/tree/vadr-1.7)*** | ***[1.7-1](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-1/)*** | `--split --cpu 4 -r --mkey flu --atgonly --alt_fail extrant5,extrant3 --xnocomp --nomisc --forcegene` | 48 fluA, 8 fluB, 7 fluC, 7 fluD | first version; GenBank begins automated VADR processing of flu submissions | <a name="build697"></a>
+|Oct 8, 2026     | ***[1.7.3](https://github.com/NLM-DIR/vadr/tree/vadr-1.7.3)*** | ***[1.7-2](https://ftp.ncbi.nlm.nih.gov/pub/nawrocki/vadr-models/flu/1.7-2/)*** | unchanged | 48 fluA, 8 fluB, 7 fluC, 7 fluD | adds a protein to the fluA segment 6 (N2 neuraminidase) blastx library, fixing false-positive *indf3pst* alerts on a rare C-terminal NA tail variant | <a name="build709"></a>
 
 ## Reference <a name="reference"></a>
 * The following article describes using VADR for influenza annotation, and compares VADR and FLAN results:
